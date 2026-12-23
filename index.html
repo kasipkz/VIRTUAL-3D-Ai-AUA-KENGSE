@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a0d">
-<title>AUA AI Creative Studio - 5 Көмекші</title>
+<title>AUA AI Creative Studio - 5 Көмекші - Жаңа Кеңсе!</title>
 <style>
 :root{--bg:#090a0d;--panel:#12151b;--gold:#d9ae55;--gold2:#f4d58a;--text:#f5f2ea;--muted:#9ba1ad;--line:#2b303a;--green:#79c99b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#282318 0,#090a0d 42%);color:var(--text);font:15px/1.45 system-ui,sans-serif}
@@ -18,9 +18,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .hero{border:1px solid #5a4828;border-radius:22px;background:linear-gradient(120deg,#211b10,#12151b 60%);padding:20px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"AUA";position:absolute;right:10px;bottom:-32px;font-size:112px;font-weight:900;color:#d9ae5509;pointer-events:none}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(23px,5vw,35px);line-height:1.13;margin:8px 0}.hero p{color:#c1c2c6;max-width:600px;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 .btn{border:1px solid var(--gold);border-radius:12px;padding:10px 14px;background:var(--gold);color:#17130b;font-weight:750}.btn.secondary{background:transparent;color:var(--gold2)}.btn.ghost{border-color:var(--line);background:#1a1e26;color:var(--text)}.btn:disabled{opacity:.45}
 .layout{display:grid;grid-template-columns:1.35fr .85fr;gap:15px}.panel{background:linear-gradient(145deg,#151920,#101319);border:1px solid var(--line);border-radius:19px;padding:15px;min-width:0}.panel h3{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
-.office{height:320px;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#514025 0,#1b1b1d 43%,#0b0d12 100%);position:relative;border:1px solid #393124}.office canvas{width:100%;height:100%;display:block}.office-hint{position:absolute;left:10px;bottom:9px;color:#d8c69e;font-size:10px;background:#090a0dcc;padding:5px 8px;border-radius:8px;pointer-events:none}
+.office{height:360px;border-radius:15px;overflow:hidden;background:linear-gradient(180deg,#fdf6e3 0,#f5e8c8 60%,#e8d5a0 100%);position:relative;border:2px solid #d9ae55}.office canvas{width:100%;height:100%;display:block}.office-hint{position:absolute;left:10px;bottom:9px;color:#5a4828;font-size:10px;background:#fffccf;padding:5px 8px;border-radius:8px;pointer-events:none;font-weight:700}
+.roomBanner{position:absolute;top:10px;left:10px;right:10px;background:#111111ee;color:#fff;border-radius:12px;padding:10px 12px;display:none;z-index:10}.roomBanner.show{display:block}.roomBanner b{color:#f4d58a}
 .agents{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:11px}.agent{border:1px solid var(--line);background:#171b22;border-radius:12px;padding:9px 5px;text-align:center;color:var(--text);min-width:0}.agent.active{border-color:var(--gold);background:#282216}.avatar{width:48px;height:48px;margin:0 auto 5px;border-radius:50%;object-fit:cover;border:2px solid #9a7941;display:block}.agent b{display:block;font-size:11px}.agent small{display:block;font-size:9px;color:var(--muted);line-height:1.2;margin-top:2px}
 .agent-info{margin-top:10px;padding:10px 12px;background:#0d1117;border:1px solid #262d38;border-radius:12px;color:#c5c8ce;font-size:12px}.agent-info strong{color:var(--gold2)}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.roomBtn{border:1px solid #5a4828;background:#fff8e1;color:#5a4828;border-radius:10px;padding:8px 4px;font-size:10px;font-weight:700;text-align:center}.roomBtn.active{background:#d9ae55;color:#111}
 .workflow{display:grid;gap:8px}.step{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#151920}.num{width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:grid;place-items:center;background:#2c2518;color:var(--gold2);font-size:12px;font-weight:800}.step b{font-size:12px;display:block}.step small{font-size:10px;color:var(--muted)}.tag{margin-left:auto;font-size:9px;color:var(--gold2);border:1px solid #594728;padding:3px 6px;border-radius:20px;white-space:nowrap}
 .section{margin-top:15px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.section-head h3{margin:0}
 .tabs{display:flex;gap:7px;overflow:auto;padding-bottom:3px;margin:16px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:#13171e;color:#b8bdc6;border-radius:10px;padding:8px 11px;font-size:12px}.tab.active{border-color:var(--gold);color:var(--gold2);background:#241e13}
@@ -36,29 +38,37 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 #fullView{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;padding:16px}
 #fullView.show{display:flex}.fullCard{background:#fff;color:#111;border-radius:24px;max-width:400px;width:100%;overflow:hidden;text-align:center;animation:pop .3s}@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
 footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.office{height:280px}.agents{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.agent{padding:8px 2px}.avatar{width:38px;height:38px}.agent b{font-size:10px}.agent small{font-size:8px}.app{padding:13px 11px 35px}.hero{padding:17px}.grid2{grid-template-columns:1fr}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.office{height:300px}.agents{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.rooms{grid-template-columns:repeat(5,1fr)}.agent{padding:8px 2px}.avatar{width:38px;height:38px}.agent b{font-size:10px}.agent small{font-size:8px}.app{padding:13px 11px 35px}.hero{padding:17px}.grid2{grid-template-columns:1fr}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo" id="secretLogo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>Виртуалды шығармашылық команда • 5 көмекші • 3 дауыс! 💖👦🎤</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
-<section class="hero"><div class="stripe"></div><div class="eyebrow">YOUR AI CREATIVE TEAM</div><h2>Идеядан дайын контентке дейін.</h2><p>Бес виртуалды маман бір командада: Айсұлтан - бала дауысы, Мөлдір, Сяо Сяо, Медина - Айгүлдің дауысы, Ержан - ер дауысы!</p><div class="hero-actions"><button class="btn" onclick="switchTab('ideas')">✦ Идея ойлап табу - Айсұлтан</button><button class="btn secondary" onclick="switchTab('script')">Сценарийге өту - Мөлдір →</button><button class="btn ghost" onclick="speakAll()">🎤 Бәрін сөйлету!</button></div></section>
+<header><div class="brand"><div class="logo" id="secretLogo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>Жаңа кеңсе! • 5 көмекші • Әрқайсына жеке бөлме! 🏢</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
+<section class="hero"><div class="stripe"></div><div class="eyebrow">YOUR AI CREATIVE TEAM</div><h2>Идеядан дайын контентке дейін.</h2><p>Бес виртуалды маман бір командада: Айсұлтан - идея, Мөлдір - сценарий, Ержан - видео, Сяо Сяо - монтаж, Медина - жариялау! Әрқайсын бас - өз бөлмесіне кіресің!</p><div class="hero-actions"><button class="btn" onclick="switchTab('ideas')">✦ Идея ойлап табу - Айсұлтан</button><button class="btn secondary" onclick="switchTab('script')">Сценарийге өту - Мөлдір →</button><button class="btn ghost" onclick="speakAll()">🎤 Бәрін сөйлету!</button></div></section>
 <div class="layout">
-<section class="panel"><h3>3D виртуалды кеңсе - ТІРІ! 💧☕🪟🎤</h3><p class="sub">Көмекшілер өз орындарында отырады! Басын бас - сөйлейді!</p><div class="office" id="office"><div class="office-hint">3D тірі кеңсе · Көмекшіні бас - сөйлейді!</div></div>
+<section class="panel"><h3>🏢 3D виртуалды кеңсе - ЖАҢА! Жарық, алтын AUA студиясы!</h3><p class="sub">Көмекшіні бас - өз бөлмесіне кіреді! Тышқанмен / саусақпен айналдыр!</p><div class="office" id="office"><div class="roomBanner" id="roomBanner"><b id="roomTitle">Басты зал</b><br><span id="roomDesc">Бәрі бірге отыр!</span><br><button onclick="goToHall()" style="margin-top:6px;background:#f4d58a;border:none;border-radius:8px;padding:6px 10px;font-weight:700">⬅️ Залға қайту</button></div><div class="office-hint">3D кеңсе · Көмекшіні бас - бөлмесіне кір!</div></div>
+<div class="rooms">
+<button class="roomBtn" onclick="goToRoom(0)">💡 Айсұлтан<br>Идея бөлмесі</button>
+<button class="roomBtn" onclick="goToRoom(1)">📝 Мөлдір<br>Сценарий</button>
+<button class="roomBtn" onclick="goToRoom(2)">🎥 Ержан<br>Түсірілім</button>
+<button class="roomBtn" onclick="goToRoom(3)">🎞️ Сяо Сяо<br>Монтаж</button>
+<button class="roomBtn" onclick="goToRoom(4)">🚀 Медина<br>Жариялау</button>
+</div>
 <div class="agents" id="agents">
-<button class="agent active" data-agent="0" onclick="showFull(0);speakAgent(0)"><img src="aisultan.jpg" class="avatar"><b>Айсұлтан</b><small>💡 Идеяшы</small></button>
-<button class="agent" data-agent="1" onclick="showFull(1);speakAgent(1)"><img src="moldir.jpg" class="avatar"><b>Мөлдір</b><small>📝 Сценарист</small></button>
-<button class="agent" data-agent="2" onclick="showFull(2);speakAgent(2)"><img src="erzhan.jpg" class="avatar"><b>Ержан</b><small>🎤 Жүргізуші</small></button>
-<button class="agent" data-agent="3" onclick="showFull(3);speakAgent(3)"><img src="xiaoxiao.jpg" class="avatar"><b>笑笑</b><small>🎬 Продюсер</small></button>
-<button class="agent" data-agent="4" onclick="showFull(4);speakAgent(4)"><img src="medina.jpg" class="avatar"><b>Медина</b><small>📱 Жариялаушы</small></button>
+<button class="agent active" data-agent="0" onclick="showFull(0);speakAgent(0);goToRoom(0)"><img src="aisultan.jpg" class="avatar"><b>Айсұлтан</b><small>💡 Идеяшы</small></button>
+<button class="agent" data-agent="1" onclick="showFull(1);speakAgent(1);goToRoom(1)"><img src="moldir.jpg" class="avatar"><b>Мөлдір</b><small>📝 Сценарист</small></button>
+<button class="agent" data-agent="2" onclick="showFull(2);speakAgent(2);goToRoom(2)"><img src="erzhan.jpg" class="avatar"><b>Ержан</b><small>🎤 Жүргізуші</small></button>
+<button class="agent" data-agent="3" onclick="showFull(3);speakAgent(3);goToRoom(3)"><img src="xiaoxiao.jpg" class="avatar"><b>笑笑</b><small>🎬 Монтаж</small></button>
+<button class="agent" data-agent="4" onclick="showFull(4);speakAgent(4);goToRoom(4)"><img src="medina.jpg" class="avatar"><b>Медина</b><small>📱 Жариялаушы</small></button>
 </div><div class="agent-info" id="agentInfo"><strong>Айсұлтан · Идеяшы</strong><br>Тақырып пен аудиторияға қарай видео идеяларын ұсынады.</div></section>
 <section class="panel"><h3>Өндіріс барысы</h3><p class="sub">Әр қадам сенің мақұлдауыңнан кейін орындалады.</p><div class="workflow">
-<div class="step"><span class="num">1</span><div><b>Идея - Айсұлтан</b><small>Тақырып және формат</small></div><span class="tag" id="s1">БАСТАЛДЫ</span></div>
-<div class="step"><span class="num">2</span><div><b>Сценарий - Мөлдір</b><small>Кадр, мәтін, диктор</small></div><span class="tag" id="s2">КҮТУДЕ</span></div>
-<div class="step"><span class="num">3</span><div><b>Видео - Ержан + 笑笑</b><small>Камера 0.5x, ақ қорап, монтаж</small></div><span class="tag" id="s3">КҮТУДЕ</span></div>
-<div class="step"><span class="num">4</span><div><b>Жариялау - Медина</b><small>TikTok · Instagram · YouTube</small></div><span class="tag" id="s4">КҮТУДЕ</span></div>
-</div><div class="notice" id="voiceStatus">3 дауыс қосылды! Айсұлтан - бала, қыздар - Айгүл, Ержан - ер дауысы!</div></section>
+<div class="step"><span class="num">1</span><div><b>Идея - Айсұлтан</b><small>Идея бөлмесі</small></div><span class="tag" id="s1">БАСТАЛДЫ</span></div>
+<div class="step"><span class="num">2</span><div><b>Сценарий - Мөлдір</b><small>Сценарий бөлмесі</small></div><span class="tag" id="s2">КҮТУДЕ</span></div>
+<div class="step"><span class="num">3</span><div><b>Видео - Ержан</b><small>Түсірілім бөлмесі</small></div><span class="tag" id="s3">КҮТУДЕ</span></div>
+<div class="step"><span class="num">3b</span><div><b>Монтаж - 笑笑</b><small>Монтаж бөлмесі</small></div><span class="tag" id="s3b">КҮТУДЕ</span></div>
+<div class="step"><span class="num">4</span><div><b>Жариялау - Медина</b><small>Жариялау бөлмесі</small></div><span class="tag" id="s4">КҮТУДЕ</span></div>
+</div><div class="notice" id="voiceStatus">3 дауыс! Айсұлтан - бала, қыздар - Айгүл, Ержан - ер дауысы!</div></section>
 </div>
 <nav class="tabs">
 <button class="tab active" data-tab="ideas">💡 Идеялар - Айсұлтан</button><button class="tab" data-tab="script">📝 Сценарий - Мөлдір</button><button class="tab" data-tab="production">🎥 Видео - Ержан + 笑笑</button><button class="tab" data-tab="publish">🚀 Жариялау - Медина</button><button class="tab" data-tab="settings" id="settingsTab" style="display:none">⚙️ Баптау</button><button class="tab" data-tab="stats">📊 Нәтиже</button>
@@ -78,7 +88,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div class="approval"><button class="btn" onclick="approve('script')">✓ Сценарийді мақұлдау</button><button class="btn secondary" onclick="switchTab('production')">Өндіріске жіберу →</button></div>
 </section>
 <section class="panel view" id="production">
-<h3>Видео өндірісі - Ержан + 笑笑</h3><p class="sub">Ержан сөйлейді, 笑笑 басқарады. Камера 0.5x - дене түгел сияды! Ақ қорап + қара текст!</p>
+<h3>Видео өндірісі - Ержан + 笑笑</h3><p class="sub">Ержан сөйлейді, 笑笑 монтаждайды. Камера 0.5x - дене түгел сияды! Ақ қорап + қара текст!</p>
 <div class="field"><label>Суфлер мәтіні</label><textarea id="lines" rows="5" maxlength="3000" placeholder="Әңгімеңді түгел жаз...">Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!</textarea></div>
 <div id="linesCount" class="sub">0 / 3000 әріп • 0 сөз</div>
 <div id="timeAdvice" class="notice">Мәтін жаз - Мөлдір өзі қай уақытты таңдау керегін талдап береді! 🤖</div>
@@ -125,7 +135,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <button class="btn" onclick="saveStats()">Сақтау және AI талдау - Медина</button>
 <div class="output section" id="report">Есеп осында шығады.</div><div class="output section" id="history">Әзірге нәтиже жоқ.</div>
 </section>
-<footer>AUA AI CREATIVE STUDIO · 5 көмекші: Айсұлтан · Мөлдір · Ержан · 笑笑 · Медина · 3 дауыс! 💖👦🎤</footer>
+<footer>AUA AI CREATIVE STUDIO · Айсұлтан · Мөлдір · Ержан · 笑笑 · Медина · Жаңа кеңсе! 🏢</footer>
 </div>
 <div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700;font-size:16px">Жұмысты бастау ▶</button><button onclick="speakAgent(currentFull)" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:14px;font-weight:700;margin-top:8px">🎤 Сөйлету!</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
 <script>
@@ -178,28 +188,42 @@ async function speakAgent(i){
   if(window.talkAvatar) window.talkAvatar(i);
 }
 async function speakLinesAigul(){ let t=$('lines').value.trim(); if(!t){ alert('Алдымен мәтін жаз!'); return; } await speakWithAigul(t); }
-function speakLines(){ let t=$('lines').value.trim(); if(!t){ alert('Алдымен мәтін жаз!'); return; } speakText(t, 0.9, 1); }
 function speakAll(){ let i=0; function next(){ if(i>=5) return; speakAgent(i); i++; setTimeout(next, 4000); } next(); }
 async function askAI(prompt){let res=await fetch(workerUrl(""),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:prompt})});let txt=await res.text();let data;try{data=JSON.parse(txt)}catch(e){throw new Error('Google көп адам')}if(data.candidates&&data.candidates[0])return data.candidates[0].content.parts[0].text;if(data.error)throw new Error(data.error);return txt;}
 const agentData=[
 ["Айсұлтан · Идеяшы","Тақырып пен аудиторияға қарай видео идеяларын ұсынады."],
 ["Мөлдір · Сценарист","Идеяны кіріспе, негізгі бөлім, қорытынды және диктор мәтініне бөледі."],
 ["Ержан · Жүргізуші","Камера алдында сөйлейді! Видеоңның жүзі!"],
-["笑笑 · Продюсер","Видео өндірісін басқарады. Камера 0.5x, ақ қорап, монтаж - бәрі менде!"],
+["笑笑 · Монтажшы","Видео өндірісін басқарады. Монтаж - бәрі менде!"],
 ["Медина · Жариялаушы","Тақырып, сипаттама, хэштег және жариялау мәтінін дайындайды."]
 ];
 const fullData=[
 {img:'aisultan.jpg',name:'Айсұлтан',role:'💡 Идеяшы',msg:'Сәлем! Мен Айсұлтан! Тақырып айт - мен саған 5 бомба идея табамын! 👍',tab:'ideas',btn:'Идея табу ▶'},
 {img:'moldir.jpg',name:'Мөлдір',role:'📝 Сценарист',msg:'Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын! ✍️',tab:'script',btn:'Сценарий жазу ▶'},
-{img:'erzhan.jpg',name:'Ержан',role:'🎤 Жүргізуші',msg:'Мен Ержан! Камера қос, мен сөйлеймін! 🎵',tab:'production',btn:'Камераны қосу 📸'},
-{img:'xiaoxiao.jpg',name:'笑笑',role:'🎬 Продюсер',msg:'Мен 笑笑! Бәрін мен басқарамын! Видеоңды керемет қылып шығарамын! ✨',tab:'production',btn:'Видео жасау 🎬'},
+{img:'erzhan.jpg',name:'Ержан',role:'🎥 Режиссер',msg:'Мен Ержан! Камера қос, мен сөйлеймін! 🎵',tab:'production',btn:'Камераны қосу 📸'},
+{img:'xiaoxiao.jpg',name:'笑笑',role:'🎞️ Монтажшы',msg:'Мен Сяо Сяо! Бәрін мен монтаждаймын! Видеоңды керемет қылып шығарамын! ✨',tab:'production',btn:'Видео жасау 🎬'},
 {img:'medina.jpg',name:'Медина',role:'📱 Жариялаушы',msg:'Мен Медина! Видеоңды ТикТокқа, Инстаграмға саламын! 💖',tab:'publish',btn:'Жариялауға өту 📱'},
+];
+const roomsInfo=[
+{title:'💡 Айсұлтан - Идея бөлмесі',desc:'Шам, идея тақтасы! Тақырып айт - идея табамын!',tab:'ideas'},
+{title:'📝 Мөлдір - Сценарий бөлмесі',desc:'Дәптер, қалам! Идеяны сценарийге айналдырамын!',tab:'script'},
+{title:'🎥 Ержан - Түсірілім бөлмесі',desc:'Камера, жарық! Камера қос - сөйлеймін!',tab:'production'},
+{title:'🎞️ Сяо Сяо - Монтаж бөлмесі',desc:'Екі монитор! Монтаж жасап жатырмын!',tab:'production'},
+{title:'🚀 Медина - Жариялау бөлмесі',desc:'ТикТок, Инстаграм, Ютуб! Жариялаймын!',tab:'publish'},
 ];
 let currentFull=0;
 function showFull(i){currentFull=i;let d=fullData[i];$('fullImg').src=d.img;$('fullName').textContent=d.name;$('fullRole').textContent=d.role;$('fullMsg').textContent=d.msg;$('fullBtn').textContent=d.btn;$('fullView').classList.add('show');selectAgent(i);}
 function closeFull(){$('fullView').classList.remove('show');}
 function goToTask(){closeFull();switchTab(fullData[currentFull].tab);}
 function selectAgent(i){document.querySelectorAll('.agent').forEach((a,j)=>a.classList.toggle('active',i===j));let d=agentData[i];$('agentInfo').innerHTML='<strong>'+d[0]+'</strong><br>'+d[1];if(window.selectAvatar)window.selectAvatar(i);}
+function goToRoom(i){
+  let r=roomsInfo[i];
+  $('roomTitle').textContent=r.title; $('roomDesc').textContent=r.desc; $('roomBanner').classList.add('show');
+  document.querySelectorAll('.roomBtn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  selectAgent(i);
+  if(window.focusRoom) window.focusRoom(i);
+}
+function goToHall(){ $('roomBanner').classList.remove('show'); document.querySelectorAll('.roomBtn').forEach(b=>b.classList.remove('active')); if(window.focusHall) window.focusHall(); }
 let settingsUnlocked=false;
 function switchTab(id){
   if(id==='settings' && !settingsUnlocked){
@@ -258,7 +282,6 @@ let title=$('postTitle').value||'Жаңа видео';let desc=$('postDesc').val
 if(window.finishTask) window.finishTask(4);
 }
 function approve(kind){if(kind==='script'){$('s2').textContent='МАҚҰЛДАНДЫ';alert('Сценарий мақұлданды. Өндіріске өте аласың.');}if(kind==='video'){$('s3').textContent='МАҚҰЛДАНДЫ';alert('Өндіріс жоспары мақұлданды.');}if(kind==='publish'){$('s4').textContent='МАҚҰЛДАНДЫ';alert('Жариялау мәтіні мақұлданды. Медина дайын!');}}
-function downloadText(name,content){let blob=new Blob([content],{type:'text/plain;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
 async function copyText(txt){
   if(!txt || !txt.trim() || txt.includes('осы жерде')){ alert('Алдымен мәтінді дайында!'); return; }
   try{ await navigator.clipboard.writeText(txt); alert('✅ Көшірілді! Енді ТикТокқа / Инстаграмға барып қоя сал! 📋'); }
@@ -303,57 +326,69 @@ async function saveStats(){let name=$('videoName').value.trim();if(!name){$('vid
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const host=document.getElementById('office');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0c0e13); scene.fog=new THREE.Fog(0x0c0e13,9,22);
-// ✅ Камера алдына қойылды - беттері көрінеді!
-const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100); camera.position.set(0,5.5,-10.5);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xfdf6e3); scene.fog=new THREE.Fog(0xfdf6e3,10,24);
+const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100); camera.position.set(0,4.5,-9);
 const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; host.prepend(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.target.set(0,1.2,0); controls.minDistance=6; controls.maxDistance=14; controls.maxPolarAngle=Math.PI/2.05;
-scene.add(new THREE.HemisphereLight(0xcbd8ef,0x382a18,2.2));
-const key=new THREE.DirectionalLight(0xffdfaa,3); key.position.set(4,8,5); key.castShadow=true; scene.add(key);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(7.5,64),new THREE.MeshStandardMaterial({color:0x1a1d24,roughness:.7})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(4.4,.03,8,100),new THREE.MeshBasicMaterial({color:0x9c7538})); ring.rotation.x=Math.PI/2; ring.position.y=.01; scene.add(ring);
-const back=new THREE.Mesh(new THREE.BoxGeometry(11,3.5,.2),new THREE.MeshStandardMaterial({color:0x141923})); back.position.set(0,1.75,-4.2); scene.add(back);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.target.set(0,1.2,0); controls.minDistance=4; controls.maxDistance=16; controls.maxPolarAngle=Math.PI/2.05;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a6d3b,2.4));
+const key=new THREE.DirectionalLight(0xfff2cc,2.5); key.position.set(4,8,-5); key.castShadow=true; scene.add(key);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:.8})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+// 🏢 Артқы қабырға - AUA алтын жазу!
 function box(w,h,d,color,x,y,z,emissive=0){ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:emissive?0.6:0})); m.position.set(x,y,z); m.castShadow=true; scene.add(m); return m; }
-function label(text,x,y,z,color='#f4d58a'){
-  const c=document.createElement('canvas'); c.width=256; c.height=80; const g=c.getContext('2d'); g.fillStyle='rgba(0,0,0,0.7)'; g.fillRect(0,0,256,80); g.fillStyle=color; g.font='bold 42px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,128,42);
-  const tex=new THREE.CanvasTexture(c); const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.45),new THREE.MeshBasicMaterial({map:tex,transparent:true})); m.position.set(x,y,z); scene.add(m); return m;
+function label(text,x,y,z,color='#8a6d3b',w=2.6,h=.55,bg='rgba(255,255,255,0.9)'){
+  const c=document.createElement('canvas'); c.width=512; c.height=110; const g=c.getContext('2d'); g.fillStyle=bg; g.fillRect(0,0,512,110); g.fillStyle=color; g.font='bold 52px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,256,56);
+  const tex=new THREE.CanvasTexture(c); const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true})); m.position.set(x,y,z); scene.add(m); return m;
 }
-box(7.5,.16,1.6,0x2e2a24,0,.65,0.2);
-for(let i=0;i<5;i++){ const mon=new THREE.Mesh(new THREE.BoxGeometry(.7,.48,.045),new THREE.MeshStandardMaterial({color:0x17222a,emissive:0x173c49,emissiveIntensity:.7})); mon.position.set((i-2)*1.35,.98,-0.2); scene.add(mon); }
-box(.7,1.1,.7,0x3a7bd5,-5.2,.55,1.5); box(.5,.2,.5,0x9fd8ff,-5.2,1.2,1.5); label('💧 СУ',-5.2,2,1.5,'#9fd8ff');
-box(.9,1,.8,0x6b4423,5.2,.5,1.5); box(.3,.35,.3,0x111111,5.2,1.2,1.5); label('☕ КОФЕ',5.2,2,1.5,'#f4d58a');
-const win=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),new THREE.MeshBasicMaterial({color:0x87CEEB})); win.position.set(-3.5,2,-4.05); scene.add(win); label('🪟 ДЕМАЛУ',-3.5,3.1,-4,'#a7e8ff');
-box(1.4,2.2,.2,0x8B5CF6,4.8,1.1,-3.8); label('🚽 ТУАЛЕТ',4.8,2.6,-3.8,'#d8b4fe');
-box(2,.5,1,0x2d4a3e,0,.25,3.2); label('🛋️ ДЕМАЛУ',0,1,3.2,'#79c99b');
+const back=new THREE.Mesh(new THREE.BoxGeometry(13,4,.2),new THREE.MeshStandardMaterial({color:0xfffaf0})); back.position.set(0,2,4.5); scene.add(back);
+label('AUA  AI  CREATIVE  STUDIO',0,2.8,4.35,'#b8860b',6,0.9,'rgba(255,255,255,0)');
+label('💡 IDEA  •  📝 SCRIPT  •  🎥 VIDEO  •  🎞️ EDIT  •  🚀 POST',0,2.1,4.35,'#5a4828',6,0.45,'rgba(255,255,255,0)');
+label('AI КОМАНДА',-5.2,2.2,4.35,'#fff',2,0.6,'rgba(17,17,17,0.9)');
+label('✅ Идея  ✅ Сценарий  ✅ Видео  ✅ Монтаж  ✅ Жариялау',5.2,2.2,4.35,'#5a4828',2.6,0.6,'rgba(255,248,225,0.95)');
+// 🪑 Үлкен үстел - ортада!
+box(8,.18,1.8,0x8B5A2B,0,.65,0.2);
+for(let i=0;i<5;i++){ const mon=new THREE.Mesh(new THREE.BoxGeometry(.75,.5,.05),new THREE.MeshStandardMaterial({color:0x17222a,emissive:0x173c49,emissiveIntensity:.7})); mon.position.set((i-2)*1.45,.95,0.6); mon.rotation.y=Math.PI; scene.add(mon); }
+// 🏠 5 БӨЛМЕ - артқы жағында, әрқайсына өз түсі!
+const roomDefs=[
+{ x:-5.5, z:-2.5, color:0xFFD93D, label:'💡 ИДЕЯ' },
+{ x:-2.7, z:-3.2, color:0xFF9EBB, label:'📝 СЦЕНАРИЙ' },
+{ x:0, z:-3.5, color:0x87CEEB, label:'🎥 ТҮСІРІЛІМ' },
+{ x:2.7, z:-3.2, color:0xB19CD9, label:'🎞️ МОНТАЖ' },
+{ x:5.5, z:-2.5, color:0x98FB98, label:'🚀 ЖАРИЯЛАУ' },
+];
+roomDefs.forEach(r=>{
+  box(2.2,2.2,.15,r.color,r.x,1.1,r.z);
+  label(r.label,r.x,2.6,r.z+0.12,'#111',1.9,0.45,'rgba(255,255,255,0.95)');
+});
+box(.7,1.1,.7,0x3a7bd5,-6.2,.55,1.5); label('💧 СУ',-6.2,1.7,1.5,'#1e6fd9',1.2,0.4);
+box(.9,1,.8,0x6b4423,6.2,.5,1.5); label('☕ КОФЕ',6.2,1.7,1.5,'#8B5A2B',1.2,0.4);
+box(2.2,.5,1,0x2d4a3e,0,.25,3.8); label('🛋️ ДЕМАЛУ',0,1,3.8,'#79c99b',1.6,0.4);
 const names=['Айсұлтан','Мөлдір','Ержан','笑笑','Медина'];
 const bodyColors=[0x3a7bd5,0xFF6B9D,0x222222,0xFF8C00,0x8B5CF6];
 const avatars=[];
 const stations={
-  desk:[[-2.7,0.9],[-1.35,0.9],[0,0.9],[1.35,0.9],[2.7,0.9]],
-  water:[[-5.2,1.5],[-4.6,1.9],[-5.5,0.8],[-4.5,0.6],[-5.2,2.2]],
-  coffee:[[5.2,1.5],[4.6,1.9],[5.5,0.8],[4.5,0.6],[5.2,2.2]],
-  window:[[-3.5,-2.8],[-2.8,-2.8],[-4.2,-2.8],[-3.0,-3.2],[-4.0,-3.2]],
-  toilet:[[4.8,-2.8],[4.2,-2.8],[5.4,-2.8],[4.5,-3.2],[5.1,-3.2]],
-  sofa:[[-1.2,3.2],[-0.6,3.4],[0,3.4],[0.6,3.4],[1.2,3.2]]
+  desk:[[-2.9,0.9],[-1.45,0.9],[0,0.9],[1.45,0.9],[2.9,0.9]],
+  rooms:[[-5.5,-1.2],[-2.7,-1.9],[0,-2.2],[2.7,-1.9],[5.5,-1.2]],
+  water:[[-6.2,1.5],[-5.6,1.9],[-6.5,0.8],[-5.4,0.6],[-6.2,2.2]],
+  coffee:[[6.2,1.5],[5.6,1.9],[6.5,0.8],[5.4,0.6],[6.2,2.2]],
+  sofa:[[2.8,3.8],[3.2,3.8],[3.6,3.8],[4.0,3.8],[3.0,4.2]]
 };
 for(let i=0;i<5;i++){
   const g=new THREE.Group();
-  const chair=new THREE.Mesh(new THREE.BoxGeometry(.6,.15,.6),new THREE.MeshStandardMaterial({color:0x333333}));
-  chair.position.set(0,.45,-.15); g.add(chair);
-  const chairBack=new THREE.Mesh(new THREE.BoxGeometry(.6,.8,.12),new THREE.MeshStandardMaterial({color:0x333333}));
-  chairBack.position.set(0,.85,-.45); g.add(chairBack);
+  const chair=new THREE.Mesh(new THREE.BoxGeometry(.6,.15,.6),new THREE.MeshStandardMaterial({color:0x5a4828}));
+  chair.position.set(0,.45,.15); g.add(chair);
+  const chairBack=new THREE.Mesh(new THREE.BoxGeometry(.6,.8,.12),new THREE.MeshStandardMaterial({color:0x5a4828}));
+  chairBack.position.set(0,.85,.45); g.add(chairBack);
   const body=new THREE.Mesh(new THREE.CylinderGeometry(.30,.38,.65,20),new THREE.MeshStandardMaterial({color:bodyColors[i],roughness:.6}));
   body.position.y=0.95; body.castShadow=true; g.add(body);
   const armMat=new THREE.MeshStandardMaterial({color:bodyColors[i],roughness:.6});
-  const armL=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,10),armMat); armL.position.set(-.38,1.05,.25); armL.rotation.x=-1; g.add(armL);
-  const armR=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,10),armMat); armR.position.set(.38,1.05,.25); armR.rotation.x=-1; g.add(armR);
-  const legL=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.5,10),new THREE.MeshStandardMaterial({color:0x1a1a1a})); legL.position.set(-.15,.45,.25); legL.rotation.x=1.2; g.add(legL);
-  const legR=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.5,10),new THREE.MeshStandardMaterial({color:0x1a1a1a})); legR.position.set(.15,.45,.25); legR.rotation.x=1.2; g.add(legR);
+  const armL=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,10),armMat); armL.position.set(-.38,1.05,-.25); armL.rotation.x=1; g.add(armL);
+  const armR=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,10),armMat); armR.position.set(.38,1.05,-.25); armR.rotation.x=1; g.add(armR);
+  const legL=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.5,10),new THREE.MeshStandardMaterial({color:0x1a1a1a})); legL.position.set(-.15,.45,-.25); legL.rotation.x=-1.2; g.add(legL);
+  const legR=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.5,10),new THREE.MeshStandardMaterial({color:0x1a1a1a})); legR.position.set(.15,.45,-.25); legR.rotation.x=-1.2; g.add(legR);
   const head=new THREE.Mesh(new THREE.SphereGeometry(.42,24,20),new THREE.MeshStandardMaterial({color:0xd0a17d,roughness:.6}));
   head.position.y=1.75; head.castShadow=true; g.add(head);
   const hair=new THREE.Mesh(new THREE.SphereGeometry(.43,20,12,0,Math.PI*2,0,Math.PI*.55),new THREE.MeshStandardMaterial({color:0x211b18,roughness:.9}));
   hair.position.y=1.85; g.add(hair);
-  // ✅ ӘДЕМІ МУЛЬТ БЕТ - постер емес! Бұзылмайды!
   const faceCanvas=document.createElement('canvas'); faceCanvas.width=256; faceCanvas.height=256;
   const fg=faceCanvas.getContext('2d');
   fg.fillStyle='#FFD9B3'; fg.fillRect(0,0,256,256);
@@ -366,7 +401,7 @@ for(let i=0;i<5;i++){
   fg.strokeStyle='#111'; fg.lineWidth=8; fg.beginPath(); fg.arc(128,145,55,0.15*Math.PI,0.85*Math.PI); fg.stroke();
   const faceTex=new THREE.CanvasTexture(faceCanvas); faceTex.colorSpace=THREE.SRGBColorSpace;
   const face=new THREE.Mesh(new THREE.CircleGeometry(.35,24),new THREE.MeshBasicMaterial({map:faceTex}));
-  face.position.set(0,1.75,-.32); face.rotation.y=Math.PI; g.add(face);
+  face.position.set(0,1.75,-.32); g.add(face);
   const mouth=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0x8b0000}));
   mouth.position.set(0,1.58,-.38); mouth.scale.set(1,.4,0.5); g.add(mouth);
   const c=document.createElement('canvas'); c.width=256; c.height=128; const ctx=c.getContext('2d');
@@ -374,9 +409,9 @@ for(let i=0;i<5;i++){
   const bubble=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.75),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
   bubble.position.set(0,2.65,0); g.add(bubble);
   g.position.set(stations.desk[i][0],0,stations.desk[i][1]);
-  g.rotation.y=Math.PI;
+  g.rotation.y=0;
   scene.add(g);
-  avatars.push({g,legL,legR,armL,armR,mouth,bubble,ctx,tex,canvas:c,state:'work',target:null,wait:5000+Math.random()*5000,emoji:'💻',name:names[i],talking:0,working:true});
+  avatars.push({g,legL,legR,armL,armR,mouth,bubble,ctx,tex,canvas:c,state:'work',target:null,wait:6000+Math.random()*5000,emoji:'💻',name:names[i],talking:0,working:true,inRoom:false});
 }
 function setBubble(av, text){
   const ctx=av.ctx; ctx.clearRect(0,0,256,128);
@@ -388,25 +423,23 @@ function setBubble(av, text){
   ctx.fillText(lines[1].trim(),128,85);
   av.tex.needsUpdate=true;
 }
-const startMsgs=['Идея ойлап тұрм!','Сценарий жазып жатырмын','Камера дайын!','Түсірілім жоспары дайын','Жариялауға дайын!'];
+const startMsgs=['Идея ойлап тұрм!','Сценарий жазып жатырмын','Камера дайын!','Монтаж жасап жатырмын!','Жариялауға дайын!'];
 avatars.forEach((av,i)=>setBubble(av,startMsgs[i]));
 function pickNewTask(av){
-  if(av.working){ return; }
+  if(av.working || av.inRoom){ return; }
   const idx=avatars.indexOf(av);
   const r=Math.random(); let task,pos,msg;
   if(r<0.45){ task='work'; pos=stations.desk[idx]; msg=startMsgs[idx]; }
   else if(r<0.60){ task='water'; pos=stations.water[idx]; msg='Су ішіп келемін'; }
   else if(r<0.75){ task='coffee'; pos=stations.coffee[idx]; msg='Кофе ішіп келемін'; }
-  else if(r<0.85){ task='window'; pos=stations.window[idx]; msg='Демалып тұрмын'; }
-  else if(r<0.93){ task='toilet'; pos=stations.toilet[idx]; msg='Қазір келемін'; }
   else { task='sofa'; pos=stations.sofa[idx]; msg='Сәл демалайын'; }
   av.state=task; av.target={x:pos[0],z:pos[1]};
   setBubble(av,msg);
-  if(task==='work') av.g.rotation.y=Math.PI;
+  if(task==='work') av.g.rotation.y=0;
 }
 function assignTask(idx, msg){
   let av = avatars[idx]; if(!av) return;
-  av.working = true;
+  av.working = true; av.inRoom=false;
   av.target = { x: stations.desk[idx][0], z: stations.desk[idx][1] };
   av.state = 'work';
   setBubble(av, msg || startMsgs[idx]);
@@ -415,16 +448,39 @@ function finishTask(idx){
   let av = avatars[idx]; if(!av) return;
   av.working = false;
   setBubble(av, 'Бітті! ✅');
-  setTimeout(()=>{ if(!av.working) pickNewTask(av); }, 3000);
+  setTimeout(()=>{ if(!av.working && !av.inRoom) pickNewTask(av); }, 3000);
 }
 window.assignTask = assignTask;
 window.finishTask = finishTask;
 window.talkAvatar=(idx)=>{ if(avatars[idx]) avatars[idx].talking=120; };
+// 🚪 БӨЛМЕГЕ КІРУ!
+let camTarget={x:0,y:1.2,z:0};
+let camPos={x:0,y:4.5,z:-9};
+window.focusRoom=(idx)=>{
+  let av=avatars[idx]; if(!av) return;
+  av.inRoom=true; av.working=true;
+  av.target={x:stations.rooms[idx][0],z:stations.rooms[idx][1]};
+  av.state='room';
+  camPos={x:stations.rooms[idx][0],y:3.2,z:stations.rooms[idx][1]+4.5};
+  camTarget={x:stations.rooms[idx][0],y:1.2,z:stations.rooms[idx][1]};
+  setBubble(av, startMsgs[idx]);
+};
+window.focusHall=()=>{
+  avatars.forEach((av,i)=>{ av.inRoom=false; av.working=false; av.target={x:stations.desk[i][0],z:stations.desk[i][1]}; });
+  camPos={x:0,y:4.5,z:-9}; camTarget={x:0,y:1.2,z:0};
+};
 let lastTime=Date.now();
 window.selectAvatar=(idx)=>{ avatars.forEach((a,i)=>{ a.g.scale.setScalar(i===idx?1.08:1); }); };
 function animate(){
   requestAnimationFrame(animate);
   const now=Date.now(); const dt=Math.min(50,now-lastTime); lastTime=now;
+  // Камера жайлап жылжиды!
+  camera.position.x += (camPos.x-camera.position.x)*0.05;
+  camera.position.y += (camPos.y-camera.position.y)*0.05;
+  camera.position.z += (camPos.z-camera.position.z)*0.05;
+  controls.target.x += (camTarget.x-controls.target.x)*0.08;
+  controls.target.y += (camTarget.y-controls.target.y)*0.08;
+  controls.target.z += (camTarget.z-controls.target.z)*0.08;
   avatars.forEach((av,i)=>{
     const g=av.g;
     if(av.talking>0){ av.talking--; av.mouth.scale.y=0.4+Math.abs(Math.sin(now*0.03))*0.8; av.mouth.scale.x=1+Math.abs(Math.sin(now*0.03))*0.3; }
@@ -435,12 +491,12 @@ function animate(){
       if(dist>0.15){
         const speed=0.028;
         g.position.x+=dx/dist*speed; g.position.z+=dz/dist*speed;
-        g.rotation.y=Math.atan2(dx,dz)+Math.PI;
-        const s=Math.sin(now*0.02+i)*0.35; av.legL.rotation.x=1.2+s; av.legR.rotation.x=1.2-s;
+        g.rotation.y=Math.atan2(dx,dz);
+        const s=Math.sin(now*0.02+i)*0.35; av.legL.rotation.x=-1.2+s; av.legR.rotation.x=-1.2-s;
         g.position.y=Math.abs(Math.sin(now*0.02+i))*0.05;
       } else {
-        av.target=null; av.legL.rotation.x=1.2; av.legR.rotation.x=1.2; g.position.y=0; g.rotation.y=Math.PI;
-        av.wait=5000+Math.random()*5000;
+        av.target=null; av.legL.rotation.x=-1.2; av.legR.rotation.x=-1.2; g.position.y=0; g.rotation.y=0;
+        av.wait=6000+Math.random()*5000;
       }
     } else {
       av.wait-=dt;
@@ -458,7 +514,7 @@ const introMsgs = [
   "Мен Айсұлтанмын! Идея жазамын! 💡",
   "Мен Мөлдірмін! Сценарий жазамын! 📝",
   "Мен Ержанмын! Камера алдында сөйлеймін! 🎤",
-  "Мен Сяо Сяомын! Видео басқарамын! 🎬",
+  "Мен Сяо Сяомын! Монтаж жасаймын! 🎬",
   "Мен Мединамын! Жариялаймын! 📱"
 ];
 renderer.domElement.addEventListener('click', (e)=>{
@@ -474,6 +530,7 @@ renderer.domElement.addEventListener('click', (e)=>{
       setBubble(avatars[idx], introMsgs[idx]);
       if(window.speakAgent) window.speakAgent(idx);
       if(window.selectAvatar) window.selectAvatar(idx);
+      if(window.goToRoom) window.goToRoom(idx);
     }
   }
 });
