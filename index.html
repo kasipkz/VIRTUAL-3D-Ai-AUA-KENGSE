@@ -58,7 +58,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div class="step"><span class="num">2</span><div><b>Сценарий - Мөлдір</b><small>Кадр, мәтін, диктор</small></div><span class="tag" id="s2">КҮТУДЕ</span></div>
 <div class="step"><span class="num">3</span><div><b>Видео - Ержан + 笑笑</b><small>Камера 0.5x, ақ қорап, монтаж</small></div><span class="tag" id="s3">КҮТУДЕ</span></div>
 <div class="step"><span class="num">4</span><div><b>Жариялау - Медина</b><small>TikTok · Instagram · YouTube</small></div><span class="tag" id="s4">КҮТУДЕ</span></div>
-</div><div class="notice">AI Worker + Giggy дауысы қосылды! Мөлдір, 笑笑, Медина - Айгүлдің дауысымен!</div></section>
+</div><div class="notice" id="voiceStatus">AI Worker + Giggy дауысы қосылды! Мөлдір, 笑笑, Медина - Айгүлдің дауысымен!</div></section>
 </div>
 <nav class="tabs">
 <button class="tab active" data-tab="ideas">💡 Идеялар - Айсұлтан</button><button class="tab" data-tab="script">📝 Сценарий - Мөлдір</button><button class="tab" data-tab="production">🎥 Видео - Ержан + 笑笑</button><button class="tab" data-tab="publish">🚀 Жариялау - Медина</button><button class="tab" data-tab="settings" id="settingsTab" style="display:none">⚙️ Баптау</button><button class="tab" data-tab="stats">📊 Нәтиже</button>
@@ -84,7 +84,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div id="timeAdvice" class="notice">Мәтін жаз - Мөлдір өзі қай уақытты таңдау керегін талдап береді! 🤖</div>
 <div class="grid2"><div class="field"><label>Видео ұзақтығы</label><select id="vidDur"><option value="auto" selected>Авто - мәтінге қарай ✅</option><option value="30">30 секунд</option><option value="60">1 минут</option><option value="180">3 минут</option></select></div><div class="field"><label>Кадр форматы</label><select id="videoRatio"><option>9:16 — TikTok / Reels / Shorts</option><option>16:9 — YouTube</option><option>1:1 — шаршы</option></select></div></div>
 <div class="field"><label>Фон суреттері</label><input id="pics" type="file" accept="image/*" multiple></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" onclick="makeTextVideo()" id="makeBtn">📝 Мәтінді видео жасау (720x1280)</button><button class="btn secondary" onclick="startCamera()" id="camStartBtn">📸 Камераны қосу - Ержан</button><button class="btn ghost" onclick="speakLinesAigul()">🎤 Мәтінді Айгүлдің дауысымен оқу!</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" onclick="makeTextVideo()" id="makeBtn">📝 Мәтінді видео жасау (720x1280)</button><button class="btn secondary" onclick="startCamera()" id="camStartBtn">📸 Камераны қосу - Ержан</button><button class="btn ghost" onclick="speakLinesAigul()">🎤 Мәтінді Айгүлдің дауысымен оқу!</button><button class="btn ghost" onclick="testAigul()">🔊 Айгүл дауысын тексеру</button></div>
 <canvas id="cv" width="720" height="1280" style="width:100%;max-width:300px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:10px auto"></canvas>
 <div id="ttCam">
 <div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px;z-index:5"><button class="ttIcon" onclick="flipCam()">🔄</button><button class="ttIcon active" id="ttBeautyBtn" onclick="toggleBeauty()">✨</button><button class="ttIcon" onclick="rotateCam()">↻</button><button class="ttIcon" id="ttTimerBtn" onclick="toggleTimer()">⏱</button></div>
@@ -132,7 +132,6 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 const $=id=>document.getElementById(id);
 // ✅ ЖАҢА WORKER!
 let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev/';
-// 🎤 СӨЙЛЕУ - Телефон дауысы (резерв)
 const speakTexts=[
 "Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!",
 "Сәлем! Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын!",
@@ -151,30 +150,28 @@ function speakText(text, pitch=1, rate=1){
     speechSynthesis.speak(u);
   }catch(e){}
 }
-// 🎤 АЙГҮЛДІҢ ДАУЫСЫ - Giggy арқылы! 💖
+// 🎤 АЙГҮЛДІҢ ДАУЫСЫ - ТҮЗЕТІЛГЕН! 💖
+let currentAudio=null;
 async function speakWithAigul(text){
+  try{ if(currentAudio){ currentAudio.pause(); currentAudio=null; } speechSynthesis.cancel(); }catch(e){}
+  let st=$('voiceStatus'); if(st) st.textContent='🎤 Айгүл сөйлеп жатыр...';
   try{
-    let res = await fetch(WORKER_URL + "/speak", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: text })
-    });
-    if(!res.ok) throw new Error("Giggy қате");
+    let res = await fetch(WORKER_URL + "/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
+    if(!res.ok){ let err=await res.text(); alert("Giggy қате: "+err); if(st) st.textContent='❌ Giggy қате: '+err; speakText(text,1.2,1); return false; }
     let blob = await res.blob();
-    let a = new Audio(URL.createObjectURL(blob));
-    a.play();
+    if(blob.size < 1000){ alert("Дыбыс бос келді! Worker-ді тексер!"); if(st) st.textContent='❌ Дыбыс бос келді!'; speakText(text,1.2,1); return false; }
+    currentAudio = new Audio(URL.createObjectURL(blob));
+    currentAudio.volume = 1;
+    currentAudio.onended = ()=>{ if(st) st.textContent='✅ Айгүл сөйлеп болды! 💖'; };
+    await currentAudio.play();
+    if(st) st.textContent='🎤 Айгүл сөйлеп жатыр... 💖';
     return true;
-  }catch(e){
-    speakText(text, 1.2, 1);
-    return false;
-  }
+  }catch(e){ alert("Дауыс қатесі: "+e.message); if(st) st.textContent='❌ Дауыс қатесі: '+e.message; speakText(text,1.2,1); return false; }
 }
+async function testAigul(){ await speakWithAigul("Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!"); }
 async function speakAgent(i){
-  if(i===1 || i===3 || i===4){
-    await speakWithAigul(speakTexts[i]);
-  } else {
-    speakText(speakTexts[i], 0.9, 1);
-  }
+  if(i===1 || i===3 || i===4){ await speakWithAigul(speakTexts[i]); }
+  else { speakText(speakTexts[i], 0.9, 1); }
   if(window.talkAvatar) window.talkAvatar(i);
 }
 async function speakLinesAigul(){ let t=$('lines').value.trim(); if(!t){ alert('Алдымен мәтін жаз!'); return; } await speakWithAigul(t); }
@@ -305,7 +302,6 @@ box(.9,1,.8,0x6b4423,5.2,.5,1.5); box(.3,.35,.3,0x111111,5.2,1.2,1.5); label('�
 const win=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),new THREE.MeshBasicMaterial({color:0x87CEEB})); win.position.set(-3.5,2,-4.05); scene.add(win); label('🪟 ДЕМАЛУ',-3.5,3.1,-4,'#a7e8ff');
 box(1.4,2.2,.2,0x8B5CF6,4.8,1.1,-3.8); label('🚽 ТУАЛЕТ',4.8,2.6,-3.8,'#d8b4fe');
 box(2,.5,1,0x2d4a3e,0,.25,3.2); label('🛋️ ДЕМАЛУ',0,1,3.2,'#79c99b');
-// === СУРЕТТЕГІ СТИЛЬ: БАСЫ ҮЛКЕН + БЕТІ ФОТО + ДЕНЕСІ КІШКЕНТАЙ! БЕТІМЕН ҚАРАСЫН! ===
 const names=['Айсұлтан','Мөлдір','Ержан','笑笑','Медина'];
 const photoFiles=['aisultan.jpg','moldir.jpg','erzhan.jpg','xiaoxiao.jpg','medina.jpg'];
 const bodyColors=[0x3a7bd5,0xFF6B9D,0x222222,0xFF8C00,0x8B5CF6];
@@ -335,7 +331,7 @@ for(let i=0;i<5;i++){
   const bubble=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.75),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
   bubble.position.set(0,2.45,0); g.add(bubble);
   g.position.set(stations.desk[i][0],0,stations.desk[i][1]);
-  g.rotation.y=0; // ✅ БЕТІМЕН! Артымен емес!
+  g.rotation.y=0;
   scene.add(g);
   avatars.push({g,legL,legR,armL,armR,mouth,bubble,ctx,tex,canvas:c,state:'work',target:null,wait:Math.random()*4000+2000,emoji:'💻',name:names[i],talking:0});
 }
