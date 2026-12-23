@@ -79,7 +79,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 </section>
 <section class="panel view" id="production">
 <h3>Видео өндірісі - Ержан + 笑笑</h3><p class="sub">Ержан сөйлейді, 笑笑 басқарады. Камера 0.5x - дене түгел сияды! Ақ қорап + қара текст!</p>
-<div class="field"><label>Суфлер мәтіні</label><textarea id="lines" rows="5" maxlength="3000" placeholder="Әңгімеңді түгел жаз..."></textarea></div>
+<div class="field"><label>Суфлер мәтіні</label><textarea id="lines" rows="5" maxlength="3000" placeholder="Әңгімеңді түгел жаз...">Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!</textarea></div>
 <div id="linesCount" class="sub">0 / 3000 әріп • 0 сөз</div>
 <div id="timeAdvice" class="notice">Мәтін жаз - Мөлдір өзі қай уақытты таңдау керегін талдап береді! 🤖</div>
 <div class="grid2"><div class="field"><label>Видео ұзақтығы</label><select id="vidDur"><option value="auto" selected>Авто - мәтінге қарай ✅</option><option value="30">30 секунд</option><option value="60">1 минут</option><option value="180">3 минут</option></select></div><div class="field"><label>Кадр форматы</label><select id="videoRatio"><option>9:16 — TikTok / Reels / Shorts</option><option>16:9 — YouTube</option><option>1:1 — шаршы</option></select></div></div>
@@ -130,7 +130,6 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700;font-size:16px">Жұмысты бастау ▶</button><button onclick="speakAgent(currentFull)" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:14px;font-weight:700;margin-top:8px">🎤 Сөйлету - Айгүл!</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-// ✅ ЖАҢА WORKER!
 let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev/';
 const speakTexts=[
 "Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!",
@@ -150,23 +149,27 @@ function speakText(text, pitch=1, rate=1){
     speechSynthesis.speak(u);
   }catch(e){}
 }
-// 🎤 АЙГҮЛДІҢ ДАУЫСЫ - ТҮЗЕТІЛГЕН! 💖
 let currentAudio=null;
 async function speakWithAigul(text){
   try{ if(currentAudio){ currentAudio.pause(); currentAudio=null; } speechSynthesis.cancel(); }catch(e){}
   let st=$('voiceStatus'); if(st) st.textContent='🎤 Айгүл сөйлеп жатыр...';
   try{
     let res = await fetch(WORKER_URL + "/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
-    if(!res.ok){ let err=await res.text(); alert("Giggy қате: "+err); if(st) st.textContent='❌ Giggy қате: '+err; speakText(text,1.2,1); return false; }
+    let ct = res.headers.get("content-type") || "";
+    if(!res.ok || ct.includes("json")){
+      let t = await res.text();
+      alert("Worker қатесі:\n" + t.slice(0,600));
+      if(st) st.textContent='❌ '+t.slice(0,200);
+      speakText(text,1.2,1); return false;
+    }
     let blob = await res.blob();
-    if(blob.size < 1000){ alert("Дыбыс бос келді! Worker-ді тексер!"); if(st) st.textContent='❌ Дыбыс бос келді!'; speakText(text,1.2,1); return false; }
     currentAudio = new Audio(URL.createObjectURL(blob));
     currentAudio.volume = 1;
     currentAudio.onended = ()=>{ if(st) st.textContent='✅ Айгүл сөйлеп болды! 💖'; };
     await currentAudio.play();
     if(st) st.textContent='🎤 Айгүл сөйлеп жатыр... 💖';
     return true;
-  }catch(e){ alert("Дауыс қатесі: "+e.message); if(st) st.textContent='❌ Дауыс қатесі: '+e.message; speakText(text,1.2,1); return false; }
+  }catch(e){ alert("Дауыс қатесі: "+e.message); if(st) st.textContent='❌ '+e.message; speakText(text,1.2,1); return false; }
 }
 async function testAigul(){ await speakWithAigul("Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!"); }
 async function speakAgent(i){
