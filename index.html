@@ -30,6 +30,21 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.idea-list{display:grid;gap:8px;margin-top:12px}.idea{padding:11px;border:1px solid var(--line);border-radius:12px;background:#10151b}.idea h4{font-size:13px;margin:0 0 4px}.idea p{font-size:11px;color:#b5bac3;margin:0 0 9px}.idea .row{display:flex;gap:7px;flex-wrap:wrap}
 .output{white-space:pre-wrap;background:#0b0f15;border:1px solid #303744;border-radius:12px;padding:13px;min-height:100px;color:#e8e5dd;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.notice{border:1px solid #5b4827;background:#211b10;color:#e6d2a6;border-radius:12px;padding:11px;font-size:11px;margin-top:10px}.success{border-color:#31513e;background:#101e17;color:#a7dfb9}.platforms{display:flex;gap:8px;flex-wrap:wrap}.platform{border:1px solid #3a414c;border-radius:9px;padding:7px 10px;font-size:11px;color:#d8dbe1;background:#11161d}.platform.on{border-color:#97763e;color:var(--gold2);background:#211b11}
 .approval{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.check-card{background:#151920;border:1px solid #2b303a;border-radius:18px;padding:16px;margin-top:14px}
+.check-title{font-size:16px;font-weight:900;color:#f4d58a;margin-bottom:4px}
+.check-sub{font-size:11px;color:#9ba1ad;margin-bottom:12px}
+.check-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #222834}
+.check-row:last-child{border-bottom:none}
+.check-row b{font-size:14px;color:#fff;display:block}
+.check-row small{font-size:11px;color:#9ba1ad}
+.toggle{width:52px;height:28px;background:#2b303a;border-radius:99px;position:relative;cursor:pointer;flex-shrink:0;transition:0.3s;border:none;padding:0}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:0.3s}
+.toggle.on{background:#22c55e}
+.toggle.on::after{left:27px}
+.check-state{font-size:11px;font-weight:800;color:#666;min-width:52px;text-align:right}
+.tiktok-box{background:linear-gradient(135deg,#FFF8D6,#FFED99);color:#111;border-radius:14px;padding:14px;margin-top:12px}
+.tiktok-box b{font-size:14px}
+.tiktok-box p{font-size:12px;line-height:1.6;margin:8px 0 0}
 #ttCam{position:relative;width:100%;max-width:400px;margin:14px auto;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:9/16;display:none}
 #ttCam canvas{width:100%;height:100%;object-fit:cover}.ttIcon{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:20px;display:grid;place-items:center;padding:0;cursor:pointer}.ttIcon.active{background:#fff;color:#111}
 #ttTimer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:120px;font-weight:900;color:#fff;text-shadow:0 0 30px #000;z-index:10;display:none}
@@ -69,7 +84,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div class="step"><span class="num">3b</span><div><b>Монтаж - 笑笑</b><small>Монтаж бөлмесі</small></div><span class="tag" id="s3b">КҮТУДЕ</span></div>
 <div class="step"><span class="num">4</span><div><b>Жариялау - Медина</b><small>Жариялау бөлмесі</small></div><span class="tag" id="s4">КҮТУДЕ</span></div>
 </div><div class="notice" id="voiceStatus">Таныстыру - ТЕГІН! Видеоға Айгүл дауысы - Кодпен 🎫</div>
-<div class="notice" id="premiumStatus" style="margin-top:8px">🎫 Кредит жоқ - Код енгіз! 1 код = 2 видео = 990 тг</div></section>
+<div class="notice" id="premiumStatus" style="margin-top:8px">🎫 Кредит жоқ - Код енгіз! 1 код = 2 видео = 990 тг | Kaspi: +77082418836</div></section>
 </div>
 <nav class="tabs">
 <button class="tab active" data-tab="ideas">💡 Идеялар - Айсұлтан</button><button class="tab" data-tab="script">📝 Сценарий - Мөлдір</button><button class="tab" data-tab="production">🎥 Видео - Ержан + 笑笑</button><button class="tab" data-tab="publish">🚀 Жариялау - Медина</button><button class="tab" data-tab="settings" id="settingsTab" style="display:none">⚙️ Баптау</button><button class="tab" data-tab="stats">📊 Нәтиже</button>
@@ -90,7 +105,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 </section>
 <section class="panel view" id="production">
 <h3>Видео өндірісі - Ержан + 笑笑</h3><p class="sub">Ержан сөйлейді, 笑笑 монтаждайды. Камера 0.5x - дене түгел сияды! Ақ қорап + қара текст!</p>
-<div class="field"><label>Суфлер мәтіні - Диктор: деген сөз автоматты түрде тазаланады!</label><textarea id="lines" rows="5" maxlength="3000" placeholder="Әңгімеңді түгел жаз...">Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!</textarea></div>
+<div class="field"><label>Суфлер мәтіні - Диктор: деген сөз автоматты түрде тазаланады! Қазақша әріптерді орысша жаз: қ→к, ғ→г, ұ→у, ң→н, ө→о, ү→у, і→и, ә→а - Айгүл дұрыс оқиды!</label><textarea id="lines" rows="5" maxlength="3000" placeholder="Әңгімеңді түгел жаз...">Salem! Men Aigul! Dauysymdy estip tursyn ba? Bul menin nakty dauysym!</textarea></div>
 <div id="linesCount" class="sub">0 / 3000 әріп • 0 сөз</div>
 <div id="timeAdvice" class="notice">Мәтін жаз - Мөлдір өзі қай уақытты таңдау керегін талдап береді! 🤖</div>
 <div class="grid2"><div class="field"><label>Видео ұзақтығы</label><select id="vidDur"><option value="auto" selected>Авто - мәтінге қарай ✅</option><option value="30">30 секунд</option><option value="60">1 минут</option><option value="180">3 минут</option></select></div><div class="field"><label>Кадр форматы</label><select id="videoRatio"><option>9:16 — TikTok / Reels / Shorts</option><option>16:9 — YouTube</option><option>1:1 — шаршы</option></select></div></div>
@@ -108,7 +123,9 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <button class="btn ghost" onclick="stopRec()" id="camStopBtn" disabled style="width:100%;margin-top:8px">⏹ Тоқтату</button>
 <div style="background:#1a1e26;border-radius:99px;height:16px;overflow:hidden;margin:10px 0"><div id="progBar" style="height:100%;width:0%;background:#FE2C55"></div></div>
 <div class="section"><h3>Кадр жоспары</h3><div class="output" id="shotList">Сценарийді өндіріс аймағына енгізгеннен кейін кадр жоспары жасалады.</div><div class="approval"><button class="btn secondary" onclick="copyText(document.getElementById('shotList').innerText)">📋 Кадр жоспарын көшіріп алу</button><button class="btn" onclick="approve('video')">✓ Өндіріс жоспарын мақұлдау</button></div></div>
-<div class="section"><h3>Дайын видео</h3><video id="preview" controls playsinline style="width:100%;max-width:300px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:auto"></video><div class="approval"><button class="btn" onclick="saveVideo()" id="saveBtn">📥 Бейне сақтау</button></div></div>
+<div class="section"><h3>Дайын видео</h3><video id="preview" controls playsinline style="width:100%;max-width:300px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:auto"></video>
+<div style="background:#FFF3CD;color:#111;border:2px solid #FFD400;border-radius:12px;padding:12px;margin-top:10px;font-size:12px;line-height:1.5">⚠️ <b>Назар аударыңыз!</b><br>Егер видео ТикТокқа салынбаса:<br>1. Видеоны <b>CapCut-қа</b> салыңыз!<br>2. <b>Export → MP4</b> қылып шығарыңыз!<br>3. Сосын ТикТокқа салыңыз! ✅<br><span style="font-size:11px;color:#555">Себебі кейде видео WEBM болып шығады, ТикТок оны алмайды!</span></div>
+<div class="approval"><button class="btn" onclick="saveVideo()" id="saveBtn">📥 Бейне сақтау</button></div></div>
 </section>
 <section class="panel view" id="publish">
 <h3>Жариялауға дайындау - Медина</h3><p class="sub">Медина контент мәтінін және жариялау пакетін дайындайды.</p>
@@ -120,6 +137,19 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div class="output section" id="postOutput">Жариялау мәтіні осы жерде көрсетіледі.</div>
 <div class="approval"><button class="btn secondary" onclick="copyText(document.getElementById('postOutput').innerText)">📋 Көшіріп алу</button><button class="btn" onclick="approve('publish')">✓ Жариялауға мақұлдау</button><a href="https://www.tiktok.com/upload" target="_blank" style="display:inline-block;padding:10px 14px;background:#111;color:#fff;border-radius:12px;text-decoration:none;font-weight:700">TikTok-қа өту ↗</a></div>
 <div class="notice">Әлеуметтік желілерге тікелей жариялау үшін ресми API қажет. Бұл прототипте жариялау қолмен орындалады.</div>
+<div class="check-card">
+  <div class="check-title">✅ Жариялау алдында тексер!</div>
+  <div class="check-sub">Барлығын қос - видеон дайын болады!</div>
+  <div class="check-row"><div><b>🎯 Ілмек қызықты ма?</b><small>Алғашқы 3 секунд!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s1t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s1t')"></button></div></div>
+  <div class="check-row"><div><b>❓ Мәселе анық па?</b><small>Көрермен түсіне ме?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s2t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s2t')"></button></div></div>
+  <div class="check-row"><div><b>💡 Негізгі ой түсінікті ме?</b><small>Ой жеткізілді ме?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s3t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s3t')"></button></div></div>
+  <div class="check-row"><div><b>📢 Шақыру нақты ма?</b><small>Жазыл / Пікір қалдыр!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s4t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s4t')"></button></div></div>
+  <div class="check-row"><div><b>📝 Субтитрлер дұрыс па?</b><small>Қате жоқ па?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s5t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s5t')"></button></div></div>
+  <div class="check-row"><div><b>#️⃣ Хэштегтер тиімді ме?</b><small>3-5 хэштег!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s6t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s6t')"></button></div></div>
+  <div id="checkProgress" style="background:#1a1e26;border-radius:99px;height:10px;overflow:hidden;margin-top:14px"><div id="checkBar" style="height:100%;width:0%;background:#22c55e;transition:0.3s"></div></div>
+  <div id="checkText" style="font-size:12px;color:#9ba1ad;margin-top:8px;text-align:center">0 / 6 дайын</div>
+  <div class="tiktok-box"><b>📱 TikTok-қа қалай салу керек?</b><p><b>MP4 болса:</b> Жүктеу → TikTok-та «+ Жүктеу» → Жарияла ✅<br><b>WEBM болса:</b> CapCut → Экспорт 720x1280 MP4 → TikTok-қа сал ✅</p></div>
+</div>
 </section>
 <section class="panel view" id="settings">
 <h3>Жоба баптаулары 🔐</h3><p class="sub">Құпия бөлім! Парольмен ғана ашылады!</p>
@@ -144,11 +174,11 @@ const $=id=>document.getElementById(id);
 let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 function workerUrl(p){ return WORKER_URL.replace(/\/$/, "") + p; }
 const speakTexts=[
-"Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!",
-"Сәлем! Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын!",
-"Сәлем! Мен Ержан! Камера қос, мен сөйлеймін! Видеоңның жүзі менмін!",
-"Сәлем! Мен Сяо Сяо! Бәрін мен басқарамын! Видеоңды керемет қылып шығарамын!",
-"Сәлем! Мен Медина! Видеоңды ТикТокқа, Инстаграмға саламын!"
+"Salem! Men Aisultan! Takyryp ait, men sagan bes bomba ideya tabamyn!",
+"Salem! Men Moldir! Aisultannyn ideyasyn alyp, ademi stsenarii jazamyn!",
+"Salem! Men Erzhan! Kamera kos, men soileimin! Videonyn juzi menmin!",
+"Salem! Men Syao Syao! Barin men baskaramyn! Videondy keremet kylyp shygaramyn!",
+"Salem! Men Medina! Videondy TikTokka, Instagramga salamyn!"
 ];
 // 💰 KASPI + 🎫 КОД! 1 код = 2 видео = 990 тг! БЕКІТІЛДІ!
 const KASPI_NUMBER = "+77082418836";
@@ -196,6 +226,20 @@ function useCredit(){
   else alert('✅ Видео дайын!\n\n🎫 Қалды: '+videoCredits+' видео!');
   return true;
 }
+function toggleCheck(btn, labelId){
+  btn.classList.toggle('on');
+  let isOn = btn.classList.contains('on');
+  let label = document.getElementById(labelId);
+  if(label){ label.textContent = isOn ? 'ҚОСУЛЫ ✅' : 'ӨШІРУЛІ'; }
+  let total = document.querySelectorAll('.toggle').length;
+  let onCount = document.querySelectorAll('.toggle.on').length;
+  let bar = document.getElementById('checkBar');
+  let txt = document.getElementById('checkText');
+  if(bar) bar.style.width = (onCount/total*100) + '%';
+  if(txt) txt.textContent = onCount + ' / ' + total + ' дайын' + (onCount===total ? ' 🎉 Жариялауға болады!' : '');
+  if(onCount===total){ txt.style.color = '#22c55e'; txt.style.fontWeight = '800'; }
+  else { txt.style.color = '#9ba1ad'; }
+}
 function speakText(text, pitch=1, rate=1){
   try{
     speechSynthesis.cancel();
@@ -225,9 +269,9 @@ async function playVoice(endpoint, text, label){
 async function speakWithAigul(text){ return await playVoice("/speak", text, "Айгүл"); }
 async function speakWithBoy(text){ return await playVoice("/speak-boy", text, "Айсұлтан (бала)"); }
 async function speakWithMale(text){ return await playVoice("/speak-male", text, "Ержан"); }
-async function testAigul(){ await speakWithAigul("Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!"); }
-async function testBoy(){ await speakWithBoy("Сәлем! Мен Айсұлтан! Мен баламын! Тақырып айт, мен саған бес бомба идея табамын!"); }
-async function testMale(){ await speakWithMale("Сәлем! Мен Ержан! Дауысымды естіп тұрсың ба? Бұл ер адамның дауысы!"); }
+async function testAigul(){ await speakWithAigul("Salem! Men Aigul! Dauysymdy estip tursyn ba? Bul menin nakty dauysym!"); }
+async function testBoy(){ await speakWithBoy("Salem! Men Aisultan! Men balamyn! Takyryp ait, men sagan bes bomba ideya tabamyn!"); }
+async function testMale(){ await speakWithMale("Salem! Men Erzhan! Dauysymdy estip tursyn ba? Bul er adamdyn dauysy!"); }
 async function speakAgent(i){
   if(i===0){ await speakWithBoy(speakTexts[i]); }
   else if(i===2){ await speakWithMale(speakTexts[i]); }
@@ -292,14 +336,18 @@ if($('secretLogo')){ $('secretLogo').onclick=()=>{ $('settingsTab').style.displa
 function splitTeleprompter(raw){
   let text=(raw||'')
     .replace(/Диктор:\s*/g,'')
+    .replace(/Сіз Сен/g,'Сіз')
+    .replace(/Сен Сен/g,'Сен')
     .replace(/[«»"]/g,'')
     .replace(/Экран мәтіні:.*/g,'')
+    .replace(/\s+/g,' ')
     .trim();
   let sentences=text.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
   let chunks=[];
   sentences.forEach(s=>{
     let w=s.split(/\s+/).filter(Boolean);
-    for(let i=0;i<w.length;i+=6) chunks.push(w.slice(i,i+6).join(' '));
+    if(w.length<=12){ chunks.push(s); }
+    else{ for(let i=0;i<w.length;i+=12) chunks.push(w.slice(i,i+12).join(' ')); }
   });
   return chunks;
 }
