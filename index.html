@@ -105,7 +105,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 </section>
 <section class="panel view" id="production">
 <h3>Видео өндірісі - Ержан + 笑笑</h3><p class="sub">Ержан сөйлейді, 笑笑 монтаждайды. Камера 0.5x - дене түгел сияды! Ақ қорап + қара текст!</p>
-<div class="field"><label>Суфлер мәтіні - Диктор: деген сөз автоматты түрде тазаланады! Қазақша әріптерді орысша жаз: қ→к, ғ→г, ұ→у, ң→н, ө→о, ү→у, і→и, ә→а - Айгүл дұрыс оқиды!</label><textarea id="lines" rows="5" maxlength="3000" placeholder="Әңгімеңді түгел жаз...">Salem! Men Aigul! Dauysymdy estip tursyn ba? Bul menin nakty dauysym!</textarea></div>
+<div class="field"><label>Суфлер мәтіні - Диктор: деген сөз автоматты түрде тазаланады!</label><textarea id="lines" rows="5" maxlength="3000" placeholder="Әңгімеңді түгел жаз...">Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!</textarea></div>
 <div id="linesCount" class="sub">0 / 3000 әріп • 0 сөз</div>
 <div id="timeAdvice" class="notice">Мәтін жаз - Мөлдір өзі қай уақытты таңдау керегін талдап береді! 🤖</div>
 <div class="grid2"><div class="field"><label>Видео ұзақтығы</label><select id="vidDur"><option value="auto" selected>Авто - мәтінге қарай ✅</option><option value="30">30 секунд</option><option value="60">1 минут</option><option value="180">3 минут</option></select></div><div class="field"><label>Кадр форматы</label><select id="videoRatio"><option>9:16 — TikTok / Reels / Shorts</option><option>16:9 — YouTube</option><option>1:1 — шаршы</option></select></div></div>
@@ -140,12 +140,12 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div class="check-card">
   <div class="check-title">✅ Жариялау алдында тексер!</div>
   <div class="check-sub">Барлығын қос - видеон дайын болады!</div>
-  <div class="check-row"><div><b>🎯 Ілмек қызықты ма?</b><small>Алғашқы 3 секунд!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s1t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s1t')"></button></div></div>
-  <div class="check-row"><div><b>❓ Мәселе анық па?</b><small>Көрермен түсіне ме?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s2t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s2t')"></button></div></div>
-  <div class="check-row"><div><b>💡 Негізгі ой түсінікті ме?</b><small>Ой жеткізілді ме?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s3t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s3t')"></button></div></div>
-  <div class="check-row"><div><b>📢 Шақыру нақты ма?</b><small>Жазыл / Пікір қалдыр!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s4t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s4t')"></button></div></div>
-  <div class="check-row"><div><b>📝 Субтитрлер дұрыс па?</b><small>Қате жоқ па?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s5t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s5t')"></button></div></div>
-  <div class="check-row"><div><b>#️⃣ Хэштегтер тиімді ме?</b><small>3-5 хэштег!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s6t">ӨШІРУЛІ</span><button class="toggle" onclick="toggleCheck(this,'s6t')"></button></div></div>
+  <div class="check-row"><div><b>🎯 Илмек кызыкты ма?</b><small>Алгашкы 3 секунд!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s1t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'s1t')"></button></div></div>
+  <div class="check-row"><div><b>❓ Маселе анык па?</b><small>Корермен тусине ме?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s2t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'s2t')"></button></div></div>
+  <div class="check-row"><div><b>💡 Негизги ой тусиникти ме?</b><small>Ой жеткизилди ме?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s3t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'s3t')"></button></div></div>
+  <div class="check-row"><div><b>📢 Шакыру накты ма?</b><small>Жазыл / Пикир калдыр!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s4t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'s4t')"></button></div></div>
+  <div class="check-row"><div><b>📝 Субтитрлер дурыс па?</b><small>Кате жок па?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s5t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'s5t')"></button></div></div>
+  <div class="check-row"><div><b>#️⃣ Хэштегтер тиимди ме?</b><small>3-5 хэштег!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="s6t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'s6t')"></button></div></div>
   <div id="checkProgress" style="background:#1a1e26;border-radius:99px;height:10px;overflow:hidden;margin-top:14px"><div id="checkBar" style="height:100%;width:0%;background:#22c55e;transition:0.3s"></div></div>
   <div id="checkText" style="font-size:12px;color:#9ba1ad;margin-top:8px;text-align:center">0 / 6 дайын</div>
   <div class="tiktok-box"><b>📱 TikTok-қа қалай салу керек?</b><p><b>MP4 болса:</b> Жүктеу → TikTok-та «+ Жүктеу» → Жарияла ✅<br><b>WEBM болса:</b> CapCut → Экспорт 720x1280 MP4 → TikTok-қа сал ✅</p></div>
@@ -173,12 +173,13 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 const $=id=>document.getElementById(id);
 let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 function workerUrl(p){ return WORKER_URL.replace(/\/$/, "") + p; }
+// ✅ БҰРЫНҒЫ ДАУЫС - Таза қазақша! Латынша жоқ!
 const speakTexts=[
-"Salem! Men Aisultan! Takyryp ait, men sagan bes bomba ideya tabamyn!",
-"Salem! Men Moldir! Aisultannyn ideyasyn alyp, ademi stsenarii jazamyn!",
-"Salem! Men Erzhan! Kamera kos, men soileimin! Videonyn juzi menmin!",
-"Salem! Men Syao Syao! Barin men baskaramyn! Videondy keremet kylyp shygaramyn!",
-"Salem! Men Medina! Videondy TikTokka, Instagramga salamyn!"
+"Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!",
+"Сәлем! Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын!",
+"Сәлем! Мен Ержан! Камера қос, мен сөйлеймін! Видеоңның жүзі менмін!",
+"Сәлем! Мен Сяо Сяо! Бәрін мен басқарамын! Видеоңды керемет қылып шығарамын!",
+"Сәлем! Мен Медина! Видеоңды ТикТокқа, Инстаграмға саламын!"
 ];
 // 💰 KASPI + 🎫 КОД! 1 код = 2 видео = 990 тг! БЕКІТІЛДІ!
 const KASPI_NUMBER = "+77082418836";
@@ -230,7 +231,7 @@ function toggleCheck(btn, labelId){
   btn.classList.toggle('on');
   let isOn = btn.classList.contains('on');
   let label = document.getElementById(labelId);
-  if(label){ label.textContent = isOn ? 'ҚОСУЛЫ ✅' : 'ӨШІРУЛІ'; }
+  if(label){ label.textContent = isOn ? 'КОСУЛЫ ✅' : 'ОШИРУЛИ'; }
   let total = document.querySelectorAll('.toggle').length;
   let onCount = document.querySelectorAll('.toggle.on').length;
   let bar = document.getElementById('checkBar');
@@ -269,9 +270,9 @@ async function playVoice(endpoint, text, label){
 async function speakWithAigul(text){ return await playVoice("/speak", text, "Айгүл"); }
 async function speakWithBoy(text){ return await playVoice("/speak-boy", text, "Айсұлтан (бала)"); }
 async function speakWithMale(text){ return await playVoice("/speak-male", text, "Ержан"); }
-async function testAigul(){ await speakWithAigul("Salem! Men Aigul! Dauysymdy estip tursyn ba? Bul menin nakty dauysym!"); }
-async function testBoy(){ await speakWithBoy("Salem! Men Aisultan! Men balamyn! Takyryp ait, men sagan bes bomba ideya tabamyn!"); }
-async function testMale(){ await speakWithMale("Salem! Men Erzhan! Dauysymdy estip tursyn ba? Bul er adamdyn dauysy!"); }
+async function testAigul(){ await speakWithAigul("Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!"); }
+async function testBoy(){ await speakWithBoy("Сәлем! Мен Айсұлтан! Мен баламын! Тақырып айт, мен саған бес бомба идея табамын!"); }
+async function testMale(){ await speakWithMale("Сәлем! Мен Ержан! Дауысымды естіп тұрсың ба? Бұл ер адамның дауысы!"); }
 async function speakAgent(i){
   if(i===0){ await speakWithBoy(speakTexts[i]); }
   else if(i===2){ await speakWithMale(speakTexts[i]); }
