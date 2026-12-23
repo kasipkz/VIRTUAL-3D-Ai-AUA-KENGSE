@@ -42,8 +42,8 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo" id="secretLogo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>Виртуалды шығармашылық команда • 5 көмекші • Айгүлдің дауысы! 🎤</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
-<section class="hero"><div class="stripe"></div><div class="eyebrow">YOUR AI CREATIVE TEAM</div><h2>Идеядан дайын контентке дейін.</h2><p>Бес виртуалды маман бір командада: Айсұлтан, Мөлдір, Ержан, 笑笑, Медина. Мөлдір, 笑笑, Медина - Айгүл Есімханованың дауысымен сөйлейді!</p><div class="hero-actions"><button class="btn" onclick="switchTab('ideas')">✦ Идея ойлап табу - Айсұлтан</button><button class="btn secondary" onclick="switchTab('script')">Сценарийге өту - Мөлдір →</button><button class="btn ghost" onclick="speakAll()">🎤 Бәрін сөйлету - Айгүл!</button></div></section>
+<header><div class="brand"><div class="logo" id="secretLogo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>Виртуалды шығармашылық команда • 5 көмекші • Айгүл + Ер дауысы! 🎤</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
+<section class="hero"><div class="stripe"></div><div class="eyebrow">YOUR AI CREATIVE TEAM</div><h2>Идеядан дайын контентке дейін.</h2><p>Бес виртуалды маман бір командада: Айсұлтан, Мөлдір, Ержан, 笑笑, Медина. Қыздар - Айгүлдің дауысымен, жігіттер - ер дауысымен!</p><div class="hero-actions"><button class="btn" onclick="switchTab('ideas')">✦ Идея ойлап табу - Айсұлтан</button><button class="btn secondary" onclick="switchTab('script')">Сценарийге өту - Мөлдір →</button><button class="btn ghost" onclick="speakAll()">🎤 Бәрін сөйлету!</button></div></section>
 <div class="layout">
 <section class="panel"><h3>3D виртуалды кеңсе - ТІРІ! 💧☕🪟🎤</h3><p class="sub">Көмекшілер тірі! Басы үлкен, беті фото! Суға, кофеге, терезеге барады! Бас - сөйлейді!</p><div class="office" id="office"><div class="office-hint">3D тірі кеңсе · Көмекшіні бас - сөйлейді!</div></div>
 <div class="agents" id="agents">
@@ -58,7 +58,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div class="step"><span class="num">2</span><div><b>Сценарий - Мөлдір</b><small>Кадр, мәтін, диктор</small></div><span class="tag" id="s2">КҮТУДЕ</span></div>
 <div class="step"><span class="num">3</span><div><b>Видео - Ержан + 笑笑</b><small>Камера 0.5x, ақ қорап, монтаж</small></div><span class="tag" id="s3">КҮТУДЕ</span></div>
 <div class="step"><span class="num">4</span><div><b>Жариялау - Медина</b><small>TikTok · Instagram · YouTube</small></div><span class="tag" id="s4">КҮТУДЕ</span></div>
-</div><div class="notice" id="voiceStatus">AI Worker + Giggy дауысы қосылды! Мөлдір, 笑笑, Медина - Айгүлдің дауысымен!</div></section>
+</div><div class="notice" id="voiceStatus">AI Worker + Giggy дауысы! Қыздар - Айгүл, жігіттер - ер дауысы!</div></section>
 </div>
 <nav class="tabs">
 <button class="tab active" data-tab="ideas">💡 Идеялар - Айсұлтан</button><button class="tab" data-tab="script">📝 Сценарий - Мөлдір</button><button class="tab" data-tab="production">🎥 Видео - Ержан + 笑笑</button><button class="tab" data-tab="publish">🚀 Жариялау - Медина</button><button class="tab" data-tab="settings" id="settingsTab" style="display:none">⚙️ Баптау</button><button class="tab" data-tab="stats">📊 Нәтиже</button>
@@ -84,7 +84,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div id="timeAdvice" class="notice">Мәтін жаз - Мөлдір өзі қай уақытты таңдау керегін талдап береді! 🤖</div>
 <div class="grid2"><div class="field"><label>Видео ұзақтығы</label><select id="vidDur"><option value="auto" selected>Авто - мәтінге қарай ✅</option><option value="30">30 секунд</option><option value="60">1 минут</option><option value="180">3 минут</option></select></div><div class="field"><label>Кадр форматы</label><select id="videoRatio"><option>9:16 — TikTok / Reels / Shorts</option><option>16:9 — YouTube</option><option>1:1 — шаршы</option></select></div></div>
 <div class="field"><label>Фон суреттері</label><input id="pics" type="file" accept="image/*" multiple></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" onclick="makeTextVideo()" id="makeBtn">📝 Мәтінді видео жасау (720x1280)</button><button class="btn secondary" onclick="startCamera()" id="camStartBtn">📸 Камераны қосу - Ержан</button><button class="btn ghost" onclick="speakLinesAigul()">🎤 Мәтінді Айгүлдің дауысымен оқу!</button><button class="btn ghost" onclick="testAigul()">🔊 Айгүл дауысын тексеру</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" onclick="makeTextVideo()" id="makeBtn">📝 Мәтінді видео жасау (720x1280)</button><button class="btn secondary" onclick="startCamera()" id="camStartBtn">📸 Камераны қосу - Ержан</button><button class="btn ghost" onclick="speakLinesAigul()">🎤 Мәтінді Айгүлдің дауысымен оқу!</button><button class="btn ghost" onclick="testAigul()">🔊 Айгүл дауысын тексеру</button><button class="btn ghost" onclick="testMale()">🔊 Ер дауысын тексеру</button></div>
 <canvas id="cv" width="720" height="1280" style="width:100%;max-width:300px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:10px auto"></canvas>
 <div id="ttCam">
 <div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px;z-index:5"><button class="ttIcon" onclick="flipCam()">🔄</button><button class="ttIcon active" id="ttBeautyBtn" onclick="toggleBeauty()">✨</button><button class="ttIcon" onclick="rotateCam()">↻</button><button class="ttIcon" id="ttTimerBtn" onclick="toggleTimer()">⏱</button></div>
@@ -125,12 +125,11 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <button class="btn" onclick="saveStats()">Сақтау және AI талдау - Медина</button>
 <div class="output section" id="report">Есеп осында шығады.</div><div class="output section" id="history">Әзірге нәтиже жоқ.</div>
 </section>
-<footer>AUA AI CREATIVE STUDIO · 5 көмекші: Айсұлтан · Мөлдір · Ержан · 笑笑 · Медина · Айгүлдің дауысы! 🎤</footer>
+<footer>AUA AI CREATIVE STUDIO · 5 көмекші: Айсұлтан · Мөлдір · Ержан · 笑笑 · Медина · Айгүл + Ер дауысы! 🎤</footer>
 </div>
-<div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700;font-size:16px">Жұмысты бастау ▶</button><button onclick="speakAgent(currentFull)" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:14px;font-weight:700;margin-top:8px">🎤 Сөйлету - Айгүл!</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
+<div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700;font-size:16px">Жұмысты бастау ▶</button><button onclick="speakAgent(currentFull)" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:14px;font-weight:700;margin-top:8px">🎤 Сөйлету!</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-// ✅ ТҮЗЕТІЛДІ - соңында / ЖОҚ! Қос слеш болмайды!
 let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 function workerUrl(p){ return WORKER_URL.replace(/\/$/, "") + p; }
 const speakTexts=[
@@ -143,40 +142,62 @@ const speakTexts=[
 function speakText(text, pitch=1, rate=1){
   try{
     speechSynthesis.cancel();
-    let u=new SpeechSynthesisUtterance(text);
-    u.lang='kk-KZ'; u.pitch=pitch; u.rate=rate; u.volume=1;
-    let voices=speechSynthesis.getVoices();
-    let kk=voices.find(v=>v.lang && v.lang.toLowerCase().includes('kk')) || voices.find(v=>v.lang && v.lang.toLowerCase().includes('ru'));
-    if(kk) u.voice=kk;
+    let u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ru-RU'; u.pitch = pitch; u.rate = rate; u.volume = 1;
+    let voices = speechSynthesis.getVoices();
+    if(!voices.length){
+      speechSynthesis.onvoiceschanged = ()=>{
+        let v2 = speechSynthesis.getVoices();
+        let rus = v2.find(v=>v.lang.toLowerCase().includes('ru')) || v2[0];
+        if(rus) u.voice = rus;
+        speechSynthesis.speak(u);
+      };
+      setTimeout(()=>speechSynthesis.speak(u), 300);
+      return;
+    }
+    let rus = voices.find(v=>v.lang.toLowerCase().includes('ru')) || voices[0];
+    if(rus) u.voice = rus;
     speechSynthesis.speak(u);
   }catch(e){}
 }
 let currentAudio=null;
+// 🎤 АЙГҮЛ - Қыздар! 💖
 async function speakWithAigul(text){
   try{ if(currentAudio){ currentAudio.pause(); currentAudio=null; } speechSynthesis.cancel(); }catch(e){}
   let st=$('voiceStatus'); if(st) st.textContent='🎤 Айгүл сөйлеп жатыр...';
   try{
     let res = await fetch(workerUrl("/speak"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
     let ct = res.headers.get("content-type") || "";
-    if(!res.ok || ct.includes("json")){
-      let t = await res.text();
-      alert("Worker қатесі:\n" + t.slice(0,600));
-      if(st) st.textContent='❌ '+t.slice(0,200);
-      speakText(text,1.2,1); return false;
-    }
+    if(!res.ok || ct.includes("json")){ let t = await res.text(); alert("Worker қатесі:\n" + t.slice(0,600)); if(st) st.textContent='❌ '+t.slice(0,200); speakText(text,1.2,1); return false; }
     let blob = await res.blob();
-    currentAudio = new Audio(URL.createObjectURL(blob));
-    currentAudio.volume = 1;
+    currentAudio = new Audio(URL.createObjectURL(blob)); currentAudio.volume = 1;
     currentAudio.onended = ()=>{ if(st) st.textContent='✅ Айгүл сөйлеп болды! 💖'; };
-    await currentAudio.play();
-    if(st) st.textContent='🎤 Айгүл сөйлеп жатыр... 💖';
-    return true;
-  }catch(e){ alert("Дауыс қатесі: "+e.message); if(st) st.textContent='❌ '+e.message; speakText(text,1.2,1); return false; }
+    await currentAudio.play(); if(st) st.textContent='🎤 Айгүл сөйлеп жатыр... 💖'; return true;
+  }catch(e){ alert("Дауыс қатесі: "+e.message); speakText(text,1.2,1); return false; }
+}
+// 🎤 ЕР ДАУЫСЫ - Айсұлтан + Ержан!
+async function speakWithMale(text){
+  try{ if(currentAudio){ currentAudio.pause(); currentAudio=null; } speechSynthesis.cancel(); }catch(e){}
+  let st=$('voiceStatus'); if(st) st.textContent='🎤 Ер дауысы сөйлеп жатыр...';
+  try{
+    let res = await fetch(workerUrl("/speak-male"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
+    if(!res.ok){
+      // /speak-male жоқ болса - Айгүл жолымен болса да сөйлесін!
+      res = await fetch(workerUrl("/speak"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
+    }
+    let ct = res.headers.get("content-type") || "";
+    if(!res.ok || ct.includes("json")){ let t = await res.text(); alert("Ер дауысы қатесі:\n" + t.slice(0,500)); if(st) st.textContent='❌ '+t.slice(0,200); speakText(text,0.7,0.95); return false; }
+    let blob = await res.blob();
+    currentAudio = new Audio(URL.createObjectURL(blob)); currentAudio.volume = 1; currentAudio.playbackRate = 0.95;
+    currentAudio.onended = ()=>{ if(st) st.textContent='✅ Ер дауысы сөйлеп болды! 🎤'; };
+    await currentAudio.play(); if(st) st.textContent='🎤 Ер дауысы сөйлеп жатыр...'; return true;
+  }catch(e){ speakText(text,0.7,0.95); return false; }
 }
 async function testAigul(){ await speakWithAigul("Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!"); }
+async function testMale(){ await speakWithMale("Сәлем! Мен Ержан! Дауысымды естіп тұрсың ба? Бұл ер адамның дауысы!"); }
 async function speakAgent(i){
   if(i===1 || i===3 || i===4){ await speakWithAigul(speakTexts[i]); }
-  else { speakText(speakTexts[i], 0.9, 1); }
+  else { await speakWithMale(speakTexts[i]); }
   if(window.talkAvatar) window.talkAvatar(i);
 }
 async function speakLinesAigul(){ let t=$('lines').value.trim(); if(!t){ alert('Алдымен мәтін жаз!'); return; } await speakWithAigul(t); }
