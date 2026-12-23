@@ -112,7 +112,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 </section>
 <section class="panel view" id="settings">
 <h3>Жоба баптаулары 🔐</h3><p class="sub">Құпия бөлім! Парольмен ғана ашылады!</p>
-<div class="field"><label>AI backend URL</label><input id="backendUrl" type="password" style="font-size:12px" placeholder="https://3dauavirtualstudioai.fokuskadam.workers.dev/"></div>
+<div class="field"><label>AI backend URL</label><input id="backendUrl" type="password" style="font-size:12px" placeholder="https://3dauavirtualstudioai.fokuskadam.workers.dev"></div>
 <div class="notice">API кілтін бұл HTML файлына жазба. Кілт тек серверде сақталуы керек.</div>
 <div class="field"><label>Жоба атауы</label><input value="AUA AI Creative Studio" disabled style="font-size:12px"></div>
 <div class="field"><label>Жұмыс режимі</label><input value="Бақылаумен — әр кезеңді қолмен мақұлдау" disabled style="font-size:12px"></div>
@@ -130,7 +130,9 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700;font-size:16px">Жұмысты бастау ▶</button><button onclick="speakAgent(currentFull)" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:14px;font-weight:700;margin-top:8px">🎤 Сөйлету - Айгүл!</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev/';
+// ✅ ТҮЗЕТІЛДІ - соңында / ЖОҚ! Қос слеш болмайды!
+let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev';
+function workerUrl(p){ return WORKER_URL.replace(/\/$/, "") + p; }
 const speakTexts=[
 "Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!",
 "Сәлем! Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын!",
@@ -154,7 +156,7 @@ async function speakWithAigul(text){
   try{ if(currentAudio){ currentAudio.pause(); currentAudio=null; } speechSynthesis.cancel(); }catch(e){}
   let st=$('voiceStatus'); if(st) st.textContent='🎤 Айгүл сөйлеп жатыр...';
   try{
-    let res = await fetch(WORKER_URL + "/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
+    let res = await fetch(workerUrl("/speak"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
     let ct = res.headers.get("content-type") || "";
     if(!res.ok || ct.includes("json")){
       let t = await res.text();
@@ -180,7 +182,7 @@ async function speakAgent(i){
 async function speakLinesAigul(){ let t=$('lines').value.trim(); if(!t){ alert('Алдымен мәтін жаз!'); return; } await speakWithAigul(t); }
 function speakLines(){ let t=$('lines').value.trim(); if(!t){ alert('Алдымен мәтін жаз!'); return; } speakText(t, 0.9, 1); }
 function speakAll(){ let i=0; function next(){ if(i>=5) return; speakAgent(i); i++; setTimeout(next, 4000); } next(); }
-async function askAI(prompt){let res=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:prompt})});let txt=await res.text();let data;try{data=JSON.parse(txt)}catch(e){throw new Error('Google көп адам')}if(data.candidates&&data.candidates[0])return data.candidates[0].content.parts[0].text;if(data.error)throw new Error(data.error);return txt;}
+async function askAI(prompt){let res=await fetch(workerUrl(""),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:prompt})});let txt=await res.text();let data;try{data=JSON.parse(txt)}catch(e){throw new Error('Google көп адам')}if(data.candidates&&data.candidates[0])return data.candidates[0].content.parts[0].text;if(data.error)throw new Error(data.error);return txt;}
 const agentData=[
 ["Айсұлтан · Идеяшы","Тақырып пен аудиторияға қарай видео идеяларын ұсынады."],
 ["Мөлдір · Сценарист","Идеяны кіріспе, негізгі бөлім, қорытынды және диктор мәтініне бөледі."],
@@ -251,7 +253,7 @@ function preparePost(){let title=$('postTitle').value||'Жаңа видео';let
 function approve(kind){if(kind==='script'){$('s2').textContent='МАҚҰЛДАНДЫ';alert('Сценарий мақұлданды. Өндіріске өте аласың.');}if(kind==='video'){$('s3').textContent='МАҚҰЛДАНДЫ';alert('Өндіріс жоспары мақұлданды.');}if(kind==='publish'){$('s4').textContent='МАҚҰЛДАНДЫ';alert('Жариялау мәтіні мақұлданды. Медина дайын!');}}
 function downloadText(name,content){let blob=new Blob([content],{type:'text/plain;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
 function saveSettings(){let url=$('backendUrl').value.trim();try{localStorage.setItem('auaCreativeBackend',url);}catch(e){}$('settingsMsg').textContent=url?'Сервер адресі сақталды.':'Бос адрес сақталды.';}
-try{$('backendUrl').value=localStorage.getItem('auaCreativeBackend')||'https://3dauavirtualstudioai.fokuskadam.workers.dev/';}catch(e){}
+try{$('backendUrl').value=localStorage.getItem('auaCreativeBackend')||'https://3dauavirtualstudioai.fokuskadam.workers.dev';}catch(e){}
 const cv=$('cv'),ctx=cv.getContext('2d');let blob=null,ext='mp4',url=null;
 function drawText(txt){let W=720,H=1280,fs=Math.round(W*0.08);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=12;let words=txt.split(/\s+/),rows=[''];ctx.font='bold '+fs+'px system-ui';for(let w of words){let k=rows.length-1,test=(rows[k]+' '+w).trim();if(ctx.measureText(test).width>W*0.86&&rows[k])rows.push(w);else rows[k]=test}let start=H*0.5-(rows.length-1)*fs*0.7;rows.forEach((r,i)=>ctx.fillText(r,W/2,start+i*fs*1.4,W*0.86));ctx.shadowBlur=0;}
 function draw(txt,img,p){let W=720,H=1280;ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);if(img){let s=Math.max(W/img.width,H/img.height)*(1+p*.04),w=img.width*s,h=img.height*s;ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);ctx.fillStyle='rgba(0,0,0,.52)';ctx.fillRect(0,0,W,H)}drawText(txt);}
