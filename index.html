@@ -45,7 +45,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <header><div class="brand"><div class="logo" id="secretLogo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>Виртуалды шығармашылық команда • 5 көмекші • Сөйлейді! 🎤</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
 <section class="hero"><div class="stripe"></div><div class="eyebrow">YOUR AI CREATIVE TEAM</div><h2>Идеядан дайын контентке дейін.</h2><p>Бес виртуалды маман бір командада: Айсұлтан, Мөлдір, Ержан, 笑笑, Медина. Әр кезеңді өзің тексеріп, мақұлдайсың. Көмекшіні бас - дауыстап сөйлейді!</p><div class="hero-actions"><button class="btn" onclick="switchTab('ideas')">✦ Идея ойлап табу - Айсұлтан</button><button class="btn secondary" onclick="switchTab('script')">Сценарийге өту - Мөлдір →</button><button class="btn ghost" onclick="speakAll()">🎤 Бәрін сөйлету</button></div></section>
 <div class="layout">
-<section class="panel"><h3>3D виртуалды кеңсе - ТІРІ! 💧☕🪟🎤</h3><p class="sub">Көмекшілер тірі! Бойы қалыпты! Суға, кофеге, терезеге барады! Бас - сөйлейді!</p><div class="office" id="office"><div class="office-hint">3D тірі кеңсе · Көмекшіні бас - сөйлейді!</div></div>
+<section class="panel"><h3>3D виртуалды кеңсе - ТІРІ! 💧☕🪟🎤</h3><p class="sub">Көмекшілер тірі! Басы үлкен, беті фото! Суға, кофеге, терезеге барады! Бас - сөйлейді!</p><div class="office" id="office"><div class="office-hint">3D тірі кеңсе · Көмекшіні бас - сөйлейді!</div></div>
 <div class="agents" id="agents">
 <button class="agent active" data-agent="0" onclick="showFull(0);speakAgent(0)"><img src="aisultan.jpg" class="avatar"><b>Айсұлтан</b><small>💡 Идеяшы</small></button>
 <button class="agent" data-agent="1" onclick="showFull(1);speakAgent(1)"><img src="moldir.jpg" class="avatar"><b>Мөлдір</b><small>📝 Сценарист</small></button>
@@ -130,7 +130,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700;font-size:16px">Жұмысты бастау ▶</button><button onclick="speakAgent(currentFull)" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:14px;font-weight:700;margin-top:8px">🎤 Сөйлету</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-// 🎤 СӨЙЛЕУ ФУНКЦИЯСЫ - Қазақша!
+// 🎤 СӨЙЛЕУ - Қазақша!
 const speakTexts=[
 "Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!",
 "Сәлем! Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын!",
@@ -143,7 +143,6 @@ function speakText(text, pitch=1, rate=1){
     speechSynthesis.cancel();
     let u=new SpeechSynthesisUtterance(text);
     u.lang='kk-KZ'; u.pitch=pitch; u.rate=rate; u.volume=1;
-    // Қазақша дауыс табуға тырыс
     let voices=speechSynthesis.getVoices();
     let kk=voices.find(v=>v.lang && v.lang.toLowerCase().includes('kk')) || voices.find(v=>v.lang && v.lang.toLowerCase().includes('ru'));
     if(kk) u.voice=kk;
@@ -259,9 +258,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const host=document.getElementById('office');
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0c0e13); scene.fog=new THREE.Fog(0x0c0e13,9,22);
-const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100); camera.position.set(0,6.5,11.5);
+const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100); camera.position.set(0,6,11.5);
 const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; host.prepend(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.target.set(0,1.5,0); controls.minDistance=7; controls.maxDistance=15; controls.maxPolarAngle=Math.PI/2.05;
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.target.set(0,1.3,0); controls.minDistance=7; controls.maxDistance=15; controls.maxPolarAngle=Math.PI/2.05;
 scene.add(new THREE.HemisphereLight(0xcbd8ef,0x382a18,2.2));
 const key=new THREE.DirectionalLight(0xffdfaa,3); key.position.set(4,8,5); key.castShadow=true; scene.add(key);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(7.5,64),new THREE.MeshStandardMaterial({color:0x1a1d24,roughness:.7})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
@@ -279,62 +278,73 @@ box(.9,1,.8,0x6b4423,5.2,.5,1.5); box(.3,.35,.3,0x111111,5.2,1.2,1.5); label('�
 const win=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),new THREE.MeshBasicMaterial({color:0x87CEEB})); win.position.set(-3.5,2,-4.05); scene.add(win); label('🪟 ДЕМАЛУ',-3.5,3.1,-4,'#a7e8ff');
 box(1.4,2.2,.2,0x8B5CF6,4.8,1.1,-3.8); label('🚽 ТУАЛЕТ',4.8,2.6,-3.8,'#d8b4fe');
 box(2,.5,1,0x2d4a3e,0,.25,3.2); label('🛋️ ДЕМАЛУ',0,1,3.2,'#79c99b');
-// === 3-НҰСҚА: ТҮГЕЛ ФОТО + 3D + ҚАЛЫПТЫ БОЙ! ===
+// === СУРЕТТЕГІ СТИЛЬ: БАСЫ ҮЛКЕН + БЕТІ ФОТО + ДЕНЕСІ КІШКЕНТАЙ! ===
 const names=['Айсұлтан','Мөлдір','Ержан','笑笑','Медина'];
 const photoFiles=['aisultan.jpg','moldir.jpg','erzhan.jpg','xiaoxiao.jpg','medina.jpg'];
-const bodyColors=[0x3a7bd5,0xFF6B9D,0x111111,0xFF8C00,0x8B5CF6];
+const bodyColors=[0x3a7bd5,0xFF6B9D,0x222222,0xFF8C00,0x8B5CF6];
 const texLoader=new THREE.TextureLoader();
 const avatars=[];
 const stations={ desk:[[-2.3,0.2],[-1.15,0.2],[0,0.2],[1.15,0.2],[2.3,0.2]], water:[-5.2,1.5], coffee:[5.2,1.5], window:[-3.5,-2.8], toilet:[4.8,-2.8], sofa:[0,3.2] };
 for(let i=0;i<5;i++){
   const g=new THREE.Group();
-  // Фото текстурасы - беті + денесі өз фотосы!
-  const faceTex=texLoader.load(photoFiles[i]); faceTex.colorSpace=THREE.SRGBColorSpace;
-  const bodyTex=texLoader.load(photoFiles[i]); bodyTex.colorSpace=THREE.SRGBColorSpace;
-  // АЯҚ - ұзын! Қалыпты бой үшін!
-  const legMat=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.8});
-  const legL=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.95,10),legMat); legL.position.set(-.18,.48,0); legL.castShadow=true; g.add(legL);
-  const legR=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.95,10),legMat); legR.position.set(.18,.48,0); legR.castShadow=true; g.add(legR);
-  // ДЕНЕ - ұзын! Сыртында өз фотосы!
-  const bodyMat=new THREE.MeshStandardMaterial({map:bodyTex,roughness:.7});
-  const body=new THREE.Mesh(new THREE.CylinderGeometry(.38,.42,1.15,20),bodyMat); body.position.y=1.55; body.castShadow=true; g.add(body);
-  // ҚОЛ - 3D
+  // ДЕНЕ - КІШКЕНТАЙ, мультик! Фото ЖОҚ, таза түс!
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.30,.38,.65,20),new THREE.MeshStandardMaterial({color:bodyColors[i],roughness:.6}));
+  body.position.y=0.75; body.castShadow=true; g.add(body);
+  // ҚОЛ - кішкентай, үстелге қараған!
   const armMat=new THREE.MeshStandardMaterial({color:bodyColors[i],roughness:.6});
-  const armL=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.85,10),armMat); armL.position.set(-.52,1.55,0); armL.castShadow=true; g.add(armL);
-  const armR=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.85,10),armMat); armR.position.set(.52,1.55,0); armR.castShadow=true; g.add(armR);
-  // БАС - шар, сыртында өз фотосы! Қалыпты биіктікте!
-  const head=new THREE.Mesh(new THREE.SphereGeometry(.34,24,20),new THREE.MeshStandardMaterial({map:faceTex,roughness:.6})); head.position.y=2.45; head.castShadow=true; g.add(head);
+  const armL=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,10),armMat); armL.position.set(-.38,.85,.25); armL.rotation.x=-1; g.add(armL);
+  const armR=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,10),armMat); armR.position.set(.38,.85,.25); armR.rotation.x=-1; g.add(armR);
+  // АЯҚ - отырғанда көрінбейді, бірақ жүргенде керек!
+  const legL=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.5,10),new THREE.MeshStandardMaterial({color:0x1a1a1a})); legL.position.set(-.15,.25,0); g.add(legL);
+  const legR=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.5,10),new THREE.MeshStandardMaterial({color:0x1a1a1a})); legR.position.set(.15,.25,0); g.add(legR);
+  // БАС - ҮЛКЕН! Тері түсті шар!
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.42,24,20),new THREE.MeshStandardMaterial({color:0xd0a17d,roughness:.6}));
+  head.position.y=1.55; head.castShadow=true; g.add(head);
+  // ШАШ
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.43,20,12,0,Math.PI*2,0,Math.PI*.55),new THREE.MeshStandardMaterial({color:0x211b18,roughness:.9}));
+  hair.position.y=1.65; g.add(hair);
+  // БЕТ - Үлкен дөңгелек ФОТО! Тек осында! Созылу ЖОҚ!
+  const faceTex=texLoader.load(photoFiles[i]); faceTex.colorSpace=THREE.SRGBColorSpace;
+  const face=new THREE.Mesh(new THREE.CircleGeometry(.35,24),new THREE.MeshBasicMaterial({map:faceTex}));
+  face.position.set(0,1.55,.32); g.add(face);
   // АУЫЗ - сөйлегенде қозғалады!
-  const mouth=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),new THREE.MeshBasicMaterial({color:0x8b0000})); mouth.position.set(0,2.32,.30); mouth.scale.set(1,.4,0.5); g.add(mouth);
-  // Сөйлеу көпіршігі
-  const c=document.createElement('canvas'); c.width=128; c.height=128; const ctx=c.getContext('2d');
+  const mouth=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0x8b0000}));
+  mouth.position.set(0,1.38,.38); mouth.scale.set(1,.4,0.5); g.add(mouth);
+  // Көпіршік - СӨЗБЕН!
+  const c=document.createElement('canvas'); c.width=256; c.height=128; const ctx=c.getContext('2d');
   const tex=new THREE.CanvasTexture(c);
-  const bubble=new THREE.Mesh(new THREE.PlaneGeometry(.95,.95),new THREE.MeshBasicMaterial({map:tex,transparent:true})); bubble.position.set(0,3.15,0); g.add(bubble);
+  const bubble=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.75),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+  bubble.position.set(0,2.45,0); g.add(bubble);
   g.position.set(stations.desk[i][0],0,stations.desk[i][1]);
   g.rotation.y=Math.PI;
   scene.add(g);
   avatars.push({g,legL,legR,armL,armR,mouth,bubble,ctx,tex,canvas:c,state:'work',target:null,wait:Math.random()*4000+2000,emoji:'💻',name:names[i],talking:0});
 }
-function setBubble(av,emoji){
-  const ctx=av.ctx; ctx.clearRect(0,0,128,128); ctx.fillStyle='white'; ctx.beginPath(); ctx.roundRect(14,14,100,80,20); ctx.fill();
-  ctx.fillStyle='black'; ctx.font='44px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(emoji,64,54);
+// Көпіршікте СӨЗ болсын!
+function setBubble(av, text){
+  const ctx=av.ctx; ctx.clearRect(0,0,256,128);
+  ctx.fillStyle='white'; ctx.beginPath(); ctx.roundRect(10,10,236,108,20); ctx.fill();
+  ctx.fillStyle='black'; ctx.font='bold 24px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  let words=text.split(' '); let lines=['',''];
+  words.forEach(w=>{ if((lines[0]+' '+w).length<15) lines[0]+=' '+w; else lines[1]+=' '+w; });
+  ctx.fillText(lines[0].trim(),128,50);
+  ctx.fillText(lines[1].trim(),128,85);
   av.tex.needsUpdate=true;
 }
-avatars.forEach(av=>setBubble(av,'💻'));
+const startMsgs=['Идея ойлап тұрм!','Сценарий жазып жатырмын','Камера дайын!','Түсірілім жоспары дайын','Жариялауға дайын!'];
+avatars.forEach((av,i)=>setBubble(av,startMsgs[i]));
 function pickNewTask(av){
-  const r=Math.random(); let task,pos;
-  if(r<0.45){ task='work'; pos=stations.desk[avatars.indexOf(av)]; }
-  else if(r<0.60){ task='water'; pos=stations.water; }
-  else if(r<0.75){ task='coffee'; pos=stations.coffee; }
-  else if(r<0.85){ task='window'; pos=stations.window; }
-  else if(r<0.93){ task='toilet'; pos=stations.toilet; }
-  else { task='sofa'; pos=stations.sofa; }
+  const r=Math.random(); let task,pos,msg;
+  if(r<0.45){ task='work'; pos=stations.desk[avatars.indexOf(av)]; msg=startMsgs[avatars.indexOf(av)]; }
+  else if(r<0.60){ task='water'; pos=stations.water; msg='Су ішіп келемін'; }
+  else if(r<0.75){ task='coffee'; pos=stations.coffee; msg='Кофе ішіп келемін'; }
+  else if(r<0.85){ task='window'; pos=stations.window; msg='Демалып тұрмын'; }
+  else if(r<0.93){ task='toilet'; pos=stations.toilet; msg='Қазір келемін'; }
+  else { task='sofa'; pos=stations.sofa; msg='Сәл демалайын'; }
   av.state=task; av.target={x:pos[0],z:pos[1]};
-  const map={work:'💻',water:'💧',coffee:'☕',window:'🪟',toilet:'🚽',sofa:'😴'};
-  av.emoji=map[task]; setBubble(av,av.emoji);
+  setBubble(av,msg);
   if(task==='work') av.g.rotation.y=Math.PI;
 }
-// 🎤 СӨЙЛЕГЕНДЕ АУЫЗ ҚОЗҒАЛСЫН!
 window.talkAvatar=(idx)=>{ if(avatars[idx]) avatars[idx].talking=120; };
 let lastTime=Date.now();
 window.selectAvatar=(idx)=>{ avatars.forEach((a,i)=>{ a.g.scale.setScalar(i===idx?1.08:1); }); };
@@ -343,7 +353,6 @@ function animate(){
   const now=Date.now(); const dt=Math.min(50,now-lastTime); lastTime=now;
   avatars.forEach((av,i)=>{
     const g=av.g;
-    // Сөйлегенде ауыз қозғалсын!
     if(av.talking>0){ av.talking--; av.mouth.scale.y=0.4+Math.abs(Math.sin(now*0.03))*0.8; av.mouth.scale.x=1+Math.abs(Math.sin(now*0.03))*0.3; }
     else { av.mouth.scale.set(1,.4,0.5); }
     if(av.target){
@@ -353,17 +362,11 @@ function animate(){
         const speed=0.028;
         g.position.x+=dx/dist*speed; g.position.z+=dz/dist*speed;
         g.rotation.y=Math.atan2(dx,dz);
-        const s=Math.sin(now*0.02+i)*0.35; av.legL.rotation.x=s; av.legR.rotation.x=-s; av.armL.rotation.x=-s; av.armR.rotation.x=s;
+        const s=Math.sin(now*0.02+i)*0.35; av.legL.rotation.x=s; av.legR.rotation.x=-s;
         g.position.y=Math.abs(Math.sin(now*0.02+i))*0.05;
       } else {
-        av.target=null; av.legL.rotation.x=0; av.legR.rotation.x=0; av.armL.rotation.x=0; av.armR.rotation.x=0; g.position.y=0;
+        av.target=null; av.legL.rotation.x=0; av.legR.rotation.x=0; g.position.y=0;
         av.wait=2500+Math.random()*3500;
-        if(av.state==='water') setBubble(av,'💧🥤');
-        if(av.state==='coffee') setBubble(av,'☕😋');
-        if(av.state==='window') setBubble(av,'🪟😌');
-        if(av.state==='toilet') setBubble(av,'🚽😅');
-        if(av.state==='sofa') setBubble(av,'😴💤');
-        if(av.state==='work') setBubble(av,'💻');
       }
     } else {
       av.wait-=dt;
