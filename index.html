@@ -173,7 +173,6 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 const $=id=>document.getElementById(id);
 let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 function workerUrl(p){ return WORKER_URL.replace(/\/$/, "") + p; }
-// ✅ БҰРЫНҒЫ ДАУЫС - Таза қазақша! Латынша жоқ!
 const speakTexts=[
 "Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!",
 "Сәлем! Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын!",
@@ -181,7 +180,6 @@ const speakTexts=[
 "Сәлем! Мен Сяо Сяо! Бәрін мен басқарамын! Видеоңды керемет қылып шығарамын!",
 "Сәлем! Мен Медина! Видеоңды ТикТокқа, Инстаграмға саламын!"
 ];
-// 💰 KASPI + 🎫 КОД! 1 код = 2 видео = 990 тг! БЕКІТІЛДІ!
 const KASPI_NUMBER = "+77082418836";
 let videoCredits = 0;
 try{ videoCredits = parseInt(localStorage.getItem('aua_credits')||'0'); }catch(e){}
@@ -356,44 +354,52 @@ function calcAutoSec(){let w=($('lines').value||'').split(/\s+/).filter(Boolean)
 function getTotalSec(){return $('vidDur').value==='auto'?calcAutoSec():parseInt($('vidDur').value)||180;}
 function updateLinesCount(){let v=$('lines').value||'';let words=v.split(/\s+/).filter(Boolean).length;let need=calcAutoSec();let sel=$('vidDur').value;let chosen=sel==='auto'?need:parseInt(sel);$('linesCount').textContent=v.length+' / 3000 әріп • '+words+' сөз • Керек: ~'+need+' сек • Таңдадың: '+chosen+' сек';let el=$('timeAdvice');if(!words){el.innerHTML='Мәтін жаз - Мөлдір өзі талдап береді! 🤖';el.className='notice';return;}let warn=sel==='auto'?'<br>✅ <b>Авто дұрыс!</b> Дәл '+need+' сек!':chosen<need?'<br>❌ <b>ҚАТЕ!</b> '+chosen+' сек - мәтінге '+need+' сек керек! '+(need-chosen)+' сек жетпейді!':chosen>need*1.8?'<br>❌ <b>ҚАТЕ! ТЫМ ҰЗАҚ!</b> '+(chosen-need)+' сек қатып тұрады!':'<br>✅ Таңдауың дұрыс!';el.innerHTML='🤖 <b>Мөлдір талдады:</b> '+v.length+' әріп • '+words+' сөз<br>🐢 Жай: ~'+Math.ceil(words/1.7)+' сек • ▶️ Қалыпты: ~'+Math.ceil(words/2.2)+' сек • ⚡ Тез: ~'+Math.ceil(words/2.8)+' сек<br>✅ <b>Ұсыныс: '+(need<=30?'30 секунд':need<=60?'1 минут':'Авто - дәл '+need+' сек')+'!</b>'+warn+'<br><button onclick="document.getElementById(\'vidDur\').value=\'auto\';updateLinesCount();" style="background:#111;color:#fff;border:none;border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:700">Автоға қой ✅</button>';el.className=sel!=='auto'&&(chosen<need||chosen>need*1.8)?'notice':'notice success';}
 if($('lines')){$('lines').addEventListener('input',updateLinesCount);$('vidDur').addEventListener('change',updateLinesCount);}
+// 🇰🇿 ТАЗА ҚАЗАҚША - Айсұлтан!
 async function makeIdeas(){
 if(window.assignTask) window.assignTask(0, "Идея жазып жатырмын! 💡");
 let topic=$('topic').value.trim()||'Қызықты тақырып';let audience=$('audience').value;let duration=$('duration').value;let tone=$('tone').value;
 $('ideaList').innerHTML='<div class="idea"><h4>Айсұлтан ойланып жатыр...</h4><p>AI идея жазып жатыр...</p></div>';
 try{
-let ai=await askAI('Қазақша TikTok үшін "'+topic+'" тақырыбына, '+audience+', '+duration+', '+tone+' стилінде 3 идея жаз. Әр идея: Тақырып, Сипаттама, Құрылымы: Ілмек → Негізгі ой → Қорытынды. Нөмірлеп жаз.');
+let ai=await askAI('Сен қазақ тілінің маманысың. ТЕК таза, дұрыс қазақ тілінде жаз. Орысша, ағылшынша сөз қоспа. Қазақ әріптерін толық қолдан: ә, ғ, қ, ң, ө, ұ, ү, һ, і. Грамматиканы сақта: "Сіз білесіз бе", "Сен білесің бе" деп дұрыс жаз, араластырма. TikTok, Instagram, YouTube сөздерін қазақша жаз: ТикТок, Инстаграм, Ютуб. Қазақша TikTok үшін "'+topic+'" тақырыбына, '+audience+', '+duration+', '+tone+' стилінде 3 идея жаз. Әр идея: 1. Тақырып, 2. Сипаттама, 3. Құрылымы: Ілмек, Негізгі ой, Қорытынды. Нөмірлеп, таза қазақша жаз.');
 $('ideaList').innerHTML='<div class="idea"><h4>🤖 Айсұлтанның AI идеялары:</h4><p style="white-space:pre-wrap">'+ai.replace(/</g,'&lt;')+'</p><div class="row"><button class="btn secondary" onclick="chooseIdeaAI()">Осыны сценарийге жіберу →</button></div></div>';
 window.aiIdeas=ai;$('s1').textContent='ДАЙЫН';
 }catch(e){
-let ideas=[["Көрерменді бірден қызықтыратын 3 факт",topic+" туралы көп адам біле бермейтін үш дерек.","Ілмек → 3 факт → қорытынды"],["Бұрын және қазір",topic+" тақырыбын салыстыр.","Салыстыру → дәлел → ой түйін"],["Сен білесің бе? Қысқа оқиға",topic+" туралы шағын оқиға.","Сұрақ → оқиға → шақыру"]];
-$('ideaList').innerHTML=ideas.map((x,i)=>`<article class="idea"><h4>${i+1}. ${x[0]}</h4><p>${x[1]}</p><p><b>Құрылымы:</b> ${x[2]} · ${duration} · ${tone} · ${audience}</p><div class="row"><button class="btn secondary" onclick="chooseIdea(${i})">Осы идеяны таңдау</button></div></article>`).join('');window.currentIdeas=ideas;$('s1').textContent='ДАЙЫН';
+$('ideaList').innerHTML='<div class="idea"><h4>❌ AI жауап бермеді</h4><p>Интернетті тексеріп, қайта бас!</p></div>';
 }
 if(window.finishTask) window.finishTask(0);
 }
 function chooseIdeaAI(){$('scriptTopic').value=window.aiIdeas?window.aiIdeas.slice(0,200):$('topic').value;$('postTitle').value=$('topic').value;switchTab('script');}
 function chooseIdea(i){let x=window.currentIdeas[i];$('scriptTopic').value=x[0]+' — '+$('topic').value;$('postTitle').value=x[0];$('postDesc').value=x[1];switchTab('script');}
+// 🇰🇿 ТАЗА ҚАЗАҚША - Мөлдір! Бос шаблон жоқ!
 async function makeScript(){
 if(window.assignTask) window.assignTask(1, "Сценарий жазып жатырмын! 📝");
 let topic=$('scriptTopic').value.trim();if(!topic){alert('Алдымен идеяны енгіз.');return;}
 $('scriptOutput').innerText='Мөлдір жазып жатыр...';
 try{
-let ai=await askAI('Қазақша TikTok сценарий жаз. Тақырып: "'+topic+'". Формат: '+$('scriptFormat').value+', Дауыс: '+$('voice').value+', Ұзақтығы: '+$('duration').value+'. Құрылымы: 0-3 сек Ілмек, 3-8 сек Мәселе, 8-15 сек Негізгі ой, 15-20 сек Шақыру. Соңында Экран мәтіні: деп 5 қысқа жол, сосын СИПАТТАМА: деп сипаттама + хэштегтер жаз. Бренд атауларын қазақша жаз: ТикТок, Инстаграм, Ютуб.');
+let ai=await askAI('Сен қазақ тілінің маманысың. ТЕК таза, дұрыс қазақ тілінде жаз. Орысша, ағылшынша сөз қоспа. Қазақ әріптерін толық қолдан: ә, ғ, қ, ң, ө, ұ, ү, һ, і. Грамматиканы сақта. "Бәрі бір жерде", "Бәрі" деп дұрыс жаз, "бари бир" деп жазба. ТикТок, Инстаграм, Ютуб деп қазақша жаз. Қазақша ТикТок сценарий жаз. Тақырып: "'+topic+'". Формат: '+$('scriptFormat').value+', Дауыс: '+$('voice').value+', Ұзақтығы: '+$('duration').value+'. Құрылымы: 0-3 секунд Ілмек, 3-8 секунд Мәселе, 8-15 секунд Негізгі ой, 15-20 секунд Шақыру. Әр бөлімде Диктор: деп нақты, мағыналы сөйлем жаз. Бос шаблон жазба, тақырыпқа сай нақты жаз. Соңында Экран мәтіні: деп 5 қысқа жол, сосын СИПАТТАМА: деп сипаттама мен хэштегтер жаз.');
 $('scriptOutput').innerText=ai;
 if(ai.includes('СИПАТТАМА')){$('postDesc').value=ai.split('СИПАТТАМА')[1].trim().slice(0,500);}
 let lp='';if(ai.includes('Экран мәтіні'))lp=ai.split('Экран мәтіні')[1].split('СИПАТТАМА')[0];
 if(lp){let cl=lp.split('\n').map(x=>x.replace(/^[0-9\.\)\-\*\s]+/,'').replace(/[#"*]/g,'').trim()).filter(x=>x.length>2).slice(0,6);if(cl.length){$('lines').value=cl.join('\n');updateLinesCount();}}
-}catch(e){
-let duration=$('duration').value;let voice=$('voice').value;let format=$('scriptFormat').value;
-let txt=`AUA — СЦЕНАРИЙ\nТақырып: ${topic}\nФормат: ${format}\nҰзақтығы: ${duration}\nДауыс: ${voice}\n\n1-КАДР — ҚЫЗЫҚТЫРУ (0–5 сек)\nДиктор: «Сіз ${topic} туралы мына бір қызық нәрсені білесіз бе?»\nЭкран мәтіні: «Сіз мұны білдіңіз бе?»\n\n2-КАДР — НЕГІЗГІ ОЙ\nДиктор: «Бұл тақырыптың ең маңызды тұсы — оның күнделікті өмірімізбен байланысы...»\n\n3-КАДР — ҚЫЗЫҚТЫ ДЕРЕК\nДиктор: «Ал енді көпшілік байқай бермейтін тағы бір жайт...»\n\n4-КАДР — ҚОРЫТЫНДЫ\nДиктор: «Пікіріңізді комментарийге жазыңыз. Парақшаға жазылыңыз!»\nЭкран мәтіні: «Пікір қалдыр · Жазыл»`; $('scriptOutput').innerText=txt;
-let cleanLines=txt.split('\n').filter(l=>l.includes('Диктор')).map(l=>l.replace(/Диктор:\s*/g,'').replace(/[«»"]/g,'').trim()).join(' ');
-$('lines').value=cleanLines;updateLinesCount();
-}
 $('s2').textContent='ДАЙЫН';
+}catch(e){
+$('scriptOutput').innerText='❌ AI қазір жауап бермей жатыр. Интернетті тексеріп, қайта бас!\n\nТақырып: '+topic;
+alert('AI жауап бермеді! Қайта бас!');
+}
 if(window.finishTask) window.finishTask(1);
 }
-function preparePost(){
+// 🇰🇿 ТАЗА ҚАЗАҚША - Медина!
+async function preparePost(){
 if(window.assignTask) window.assignTask(4, "Жариялауға дайындап жатырмын! 📱");
-let title=$('postTitle').value||'Жаңа видео';let desc=$('postDesc').value||'Жаңа видеомызды тамашалаңыз!';let tags=$('hashtags').value;$('postOutput').innerText=`${title}\n\n${desc}\n\n${tags}\n\nПлатформалар: TikTok · Instagram · YouTube\nФормат: 9:16`; $('s4').textContent='МӘТІН ДАЙЫН';
+let title=$('postTitle').value||'Жаңа видео';let desc=$('postDesc').value||'Жаңа видеомызды тамашалаңыз!';let tags=$('hashtags').value;
+$('postOutput').innerText='Медина таза қазақша жазып жатыр...';
+try{
+let ai=await askAI('Сен қазақ тілінің маманысың. ТЕК таза, дұрыс қазақ тілінде жаз. Орысша, ағылшынша сөз қоспа. Қазақ әріптерін толық қолдан: ә, ғ, қ, ң, ө, ұ, ү, һ, і. ТикТок, Инстаграм, Ютуб деп қазақша жаз. Мына видеоға жариялау мәтінін жаз. Атауы: "'+title+'". Сипаттамасы: "'+desc+'". Хэштегтер: '+tags+'. Құрылымы: 1. Қызықты атау, 2. 2-3 сөйлем сипаттама, 3. Шақыру: пікір қалдыр, жазыл, 4. Хэштегтер.');
+$('postOutput').innerText=ai;
+}catch(e){
+$('postOutput').innerText=title+'\n\n'+desc+'\n\nПікіріңізді жазыңыз. Парақшаға жазылыңыз!\n\n'+tags+'\n\nПлатформалар: ТикТок, Инстаграм, Ютуб\nФормат: 9:16';
+}
+$('s4').textContent='МӘТІН ДАЙЫН';
 if(window.finishTask) window.finishTask(4);
 }
 function approve(kind){
@@ -474,7 +480,7 @@ function saveVideo(){if(!blob)return;let a=document.createElement('a');a.href=ur
 let history=[];try{history=JSON.parse(localStorage.getItem('aua_tt_stats')||'[]')}catch(e){}
 function showHistory(){if(!history.length){$('history').textContent='Әзірге нәтиже жоқ.';return}$('history').innerHTML='Соңғы нәтижелер:<br>'+history.slice().reverse().map(h=>'<div style="border-top:1px solid #303744;padding:8px 0">'+h.name+'<br>'+h.v+' қаралым | '+h.l+' лайк | '+h.c+' пікір | '+h.s+' бөлісу</div>').join('');}
 showHistory();
-async function saveStats(){let name=$('videoName').value.trim();if(!name){$('videoName').focus();return}let h={name,v:+$('views').value||0,l:+$('likes').value||0,c:+$('comments').value||0,s:+$('shares').value||0};history.push(h);history=history.slice(-30);try{localStorage.setItem('aua_tt_stats',JSON.stringify(history))}catch(e){}let rate=h.v?((h.l+h.c+h.s)/h.v*100).toFixed(1):'0.0';$('report').textContent='Қаралым: '+h.v+'\nЛайк: '+h.l+'\nПікір: '+h.c+'\nБөлісу: '+h.s+'\nӘрекет: '+rate+'%\n\nМедина талдап жатыр...';showHistory();try{let ai=await askAI('TikTok аналитиксің. Қазақша талда. Қаралым '+h.v+', Лайк '+h.l+', Пікір '+h.c+', Бөлісу '+h.s+'. 1. Видео жақсы ма? 2. Мықты жері? 3. Әлсіз жері? 4. Келесіге 3 кеңес.');$('report').textContent+='\n\n🤖 Медина:\n'+ai;}catch(e){$('report').textContent+='\n\nКеңес: лайк аз болса эмоция қос, пікір аз болса соңында сұрақ қой.';}}
+async function saveStats(){let name=$('videoName').value.trim();if(!name){$('videoName').focus();return}let h={name,v:+$('views').value||0,l:+$('likes').value||0,c:+$('comments').value||0,s:+$('shares').value||0};history.push(h);history=history.slice(-30);try{localStorage.setItem('aua_tt_stats',JSON.stringify(history))}catch(e){}let rate=h.v?((h.l+h.c+h.s)/h.v*100).toFixed(1):'0.0';$('report').textContent='Қаралым: '+h.v+'\nЛайк: '+h.l+'\nПікір: '+h.c+'\nБөлісу: '+h.s+'\nӘрекет: '+rate+'%\n\nМедина талдап жатыр...';showHistory();try{let ai=await askAI('Сен қазақ тілінің маманысың. ТЕК таза, дұрыс қазақ тілінде жаз. Қазақ әріптерін толық қолдан: ә, ғ, қ, ң, ө, ұ, ү, һ, і. ТикТок аналитиксің. Қазақша талда. Қаралым '+h.v+', Лайк '+h.l+', Пікір '+h.c+', Бөлісу '+h.s+'. 1. Видео жақсы ма? 2. Мықты жері? 3. Әлсіз жері? 4. Келесіге 3 кеңес.');$('report').textContent+='\n\n🤖 Медина:\n'+ai;}catch(e){$('report').textContent+='\n\nКеңес: лайк аз болса эмоция қос, пікір аз болса соңында сұрақ қой.';}}
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
