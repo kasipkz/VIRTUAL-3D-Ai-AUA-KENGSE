@@ -3,264 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090a0d">
 <title>AUA AI Creative Studio - 5 Көмекші!</title>
 <style>
-:root{--bg:#090a0d;--panel:#12151b;--gold:#d9ae55;--gold2:#f4d58a;--text:#f5f2ea;--muted:#9ba1ad;--line:#2b303a;--green:#79c99b}
+:root{--gold:#d9ae55;--gold2:#f4d58a;--text:#f5f2ea;--muted:#9ba1ad;--line:#2b303a;--green:#79c99b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#282318 0,#090a0d 42%);color:var(--text);font:15px/1.45 system-ui,sans-serif}
 button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:18px 16px 44px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .stripe{height:18px;background:repeating-linear-gradient(-45deg,#FFD400 0 22px,#111 22px 44px);border-radius:8px 8px 0 0;margin:-18px -18px 0 -18px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:52px;height:52px;background:#fff;color:#111;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:26px;flex-shrink:0;cursor:pointer}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:52px;height:52px;background:#fff;color:#111;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:26px;cursor:pointer}
 .brand h1{font-size:17px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px}
 .status{font-size:11px;color:var(--green);border:1px solid #31513e;border-radius:30px;padding:6px 10px}
-.hero{border:1px solid #5a4828;border-radius:22px;background:linear-gradient(120deg,#211b10,#12151b 60%);padding:20px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"AUA";position:absolute;right:10px;bottom:-32px;font-size:112px;font-weight:900;color:#d9ae5509;pointer-events:none}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:2px}.hero h2{font-size:clamp(23px,5vw,35px);line-height:1.13;margin:8px 0}.hero p{color:#c1c2c6;max-width:600px;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.btn{border:1px solid var(--gold);border-radius:12px;padding:10px 14px;background:var(--gold);color:#17130b;font-weight:750}.btn.secondary{background:transparent;color:var(--gold2)}.btn.ghost{border-color:var(--line);background:#1a1e26;color:var(--text)}.btn:disabled{opacity:.45}
+.hero{border:1px solid #5a4828;border-radius:22px;background:linear-gradient(120deg,#211b10,#12151b 60%);padding:20px;margin-bottom:16px;position:relative;overflow:hidden}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:2px}.hero h2{font-size:clamp(23px,5vw,35px);margin:8px 0}.hero p{color:#c1c2c6;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.btn{border:1px solid var(--gold);border-radius:12px;padding:10px 14px;background:var(--gold);color:#17130b;font-weight:750}.btn.secondary{background:transparent;color:var(--gold2)}.btn.ghost{border-color:var(--line);background:#1a1e26;color:var(--text)}
 .layout{display:grid;grid-template-columns:1.35fr .85fr;gap:15px}.panel{background:linear-gradient(145deg,#151920,#101319);border:1px solid var(--line);border-radius:19px;padding:15px;min-width:0}.panel h3{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
-.office{height:360px;border-radius:15px;overflow:hidden;background:linear-gradient(180deg,#fdf6e3,#f5e8c8 60%,#e8d5a0);position:relative;border:2px solid #d9ae55}.office canvas{width:100%;height:100%;display:block}.office-hint{position:absolute;left:10px;bottom:9px;color:#5a4828;font-size:10px;background:#fffccf;padding:5px 8px;border-radius:8px;pointer-events:none;font-weight:700}
+.office{height:360px;border-radius:15px;overflow:hidden;background:#fdf6e3;position:relative;border:2px solid #d9ae55}.office canvas{width:100%;height:100%;display:block}.office-hint{position:absolute;left:10px;bottom:9px;color:#5a4828;font-size:10px;background:#fffccf;padding:5px 8px;border-radius:8px;font-weight:700}
 .roomBanner{position:absolute;top:10px;left:10px;right:10px;background:#111111ee;color:#fff;border-radius:12px;padding:10px 12px;display:none;z-index:10}.roomBanner.show{display:block}.roomBanner b{color:#f4d58a}
-.agents{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:11px}.agent{border:1px solid var(--line);background:#171b22;border-radius:12px;padding:9px 5px;text-align:center;color:var(--text);min-width:0}.agent.active{border-color:var(--gold);background:#282216}.avatar{width:48px;height:48px;margin:0 auto 5px;border-radius:50%;object-fit:cover;border:2px solid #9a7941;display:block}.agent b{display:block;font-size:11px}.agent small{display:block;font-size:9px;color:var(--muted);line-height:1.2;margin-top:2px}
+.agents{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:11px}.agent{border:1px solid var(--line);background:#171b22;border-radius:12px;padding:9px 5px;text-align:center;color:var(--text)}.agent.active{border-color:var(--gold);background:#282216}.avatar{width:48px;height:48px;margin:0 auto 5px;border-radius:50%;object-fit:cover;border:2px solid #9a7941;display:block}.agent b{display:block;font-size:11px}.agent small{display:block;font-size:9px;color:var(--muted)}
 .agent-info{margin-top:10px;padding:10px 12px;background:#0d1117;border:1px solid #262d38;border-radius:12px;color:#c5c8ce;font-size:12px}.agent-info strong{color:var(--gold2)}
-.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.roomBtn{border:1px solid #5a4828;background:#fff8e1;color:#5a4828;border-radius:10px;padding:8px 4px;font-size:10px;font-weight:700;text-align:center}.roomBtn.active{background:#d9ae55;color:#111}
-.workflow{display:grid;gap:8px}.step{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#151920}.num{width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:grid;place-items:center;background:#2c2518;color:var(--gold2);font-size:12px;font-weight:800}.step b{font-size:12px;display:block}.step small{font-size:10px;color:var(--muted)}.tag{margin-left:auto;font-size:9px;color:var(--gold2);border:1px solid #594728;padding:3px 6px;border-radius:20px;white-space:nowrap}
-.section{margin-top:15px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.section-head h3{margin:0}
-.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:3px;margin:16px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:#13171e;color:#b8bdc6;border-radius:10px;padding:8px 11px;font-size:12px}.tab.active{border-color:var(--gold);color:var(--gold2);background:#241e13}
-.view{display:none}.view.active{display:block}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:11px;color:#c6c9d0}.field input,.field textarea,.field select{width:100%;background:#0b0f15;border:1px solid #343b47;border-radius:10px;padding:11px;color:var(--text);outline:none}.field textarea{min-height:110px;resize:vertical}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.idea-list{display:grid;gap:8px;margin-top:12px}.idea{padding:11px;border:1px solid var(--line);border-radius:12px;background:#10151b}.idea h4{font-size:13px;margin:0 0 4px}.idea p{font-size:11px;color:#b5bac3;margin:0 0 9px}.idea .row{display:flex;gap:7px;flex-wrap:wrap}
-.output{white-space:pre-wrap;background:#0b0f15;border:1px solid #303744;border-radius:12px;padding:13px;min-height:100px;color:#e8e5dd;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.notice{border:1px solid #5b4827;background:#211b10;color:#e6d2a6;border-radius:12px;padding:11px;font-size:11px;margin-top:10px}.success{border-color:#31513e;background:#101e17;color:#a7dfb9}.platforms{display:flex;gap:8px;flex-wrap:wrap}.platform{border:1px solid #3a414c;border-radius:9px;padding:7px 10px;font-size:11px;color:#d8dbe1;background:#11161d}.platform.on{border-color:#97763e;color:var(--gold2);background:#211b11}
-.approval{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.check-card{background:#151920;border:1px solid #2b303a;border-radius:18px;padding:16px;margin-top:14px}.check-title{font-size:16px;font-weight:900;color:#f4d58a;margin-bottom:4px}.check-sub{font-size:11px;color:#9ba1ad;margin-bottom:12px}
-.check-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #222834}.check-row:last-child{border-bottom:none}.check-row b{font-size:14px;color:#fff;display:block}.check-row small{font-size:11px;color:#9ba1ad}
-.toggle{width:52px;height:28px;background:#2b303a;border-radius:99px;position:relative;cursor:pointer;flex-shrink:0;border:none;padding:0}.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:0.3s}.toggle.on{background:#22c55e}.toggle.on::after{left:27px}.check-state{font-size:11px;font-weight:800;color:#666;min-width:52px;text-align:right}
-.tiktok-box{background:linear-gradient(135deg,#FFF8D6,#FFED99);color:#111;border-radius:14px;padding:14px;margin-top:12px}.tiktok-box p{font-size:12px;line-height:1.6;margin:8px 0 0}
-#ttCam{position:relative;width:100%;max-width:400px;margin:14px auto;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:9/16;display:none}#ttCam canvas{width:100%;height:100%;object-fit:cover}.ttIcon{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:20px;display:grid;place-items:center;padding:0;cursor:pointer}.ttIcon.active{background:#fff;color:#111}
-#ttTimer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:120px;font-weight:900;color:#fff;text-shadow:0 0 30px #000;z-index:10;display:none}
-#ttRecBtn{width:60px;height:60px;border-radius:50%;background:#FE2C55;border:4px solid #fff;margin:auto;display:block;padding:0;font-size:22px;color:#fff;cursor:pointer}#ttRecBtn.rec{background:#fff;color:#FE2C55;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.roomBtn{border:1px solid #5a4828;background:#fff8e1;color:#5a4828;border-radius:10px;padding:8px 4px;font-size:10px;font-weight:700}.roomBtn.active{background:#d9ae55;color:#111}
+.workflow{display:grid;gap:8px}.step{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#151920}.num{width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:grid;place-items:center;background:#2c2518;color:var(--gold2);font-size:12px;font-weight:800}.step b{font-size:12px;display:block}.step small{font-size:10px;color:var(--muted)}.tag{margin-left:auto;font-size:9px;color:var(--gold2);border:1px solid #594728;padding:3px 6px;border-radius:20px}
+.section{margin-top:15px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:16px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:#13171e;color:#b8bdc6;border-radius:10px;padding:8px 11px;font-size:12px}.tab.active{border-color:var(--gold);color:var(--gold2);background:#241e13}
+.view{display:none}.view.active{display:block}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:11px}.field input,.field textarea,.field select{width:100%;background:#0b0f15;border:1px solid #343b47;border-radius:10px;padding:11px;color:var(--text)}.field textarea{min-height:110px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.idea-list{display:grid;gap:8px;margin-top:12px}.idea{padding:11px;border:1px solid var(--line);border-radius:12px;background:#10151b}.idea h4{font-size:13px;margin:0 0 4px}.idea p{font-size:12px;color:#d8dbe1;margin:0 0 9px;line-height:1.6}.idea .row{display:flex;gap:7px;flex-wrap:wrap}
+.output{white-space:pre-wrap;background:#0b0f15;border:1px solid #303744;border-radius:12px;padding:13px;min-height:100px;font-size:12px;line-height:1.6}.notice{border:1px solid #5b4827;background:#211b10;color:#e6d2a6;border-radius:12px;padding:11px;font-size:11px;margin-top:10px}.success{border-color:#31513e;background:#101e17;color:#a7dfb9}
+.platforms{display:flex;gap:8px;flex-wrap:wrap}.platform{border:1px solid #97763e;border-radius:9px;padding:7px 10px;font-size:11px;color:var(--gold2);background:#211b11}.approval{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.check-card{background:#151920;border:1px solid #2b303a;border-radius:18px;padding:16px;margin-top:14px}.check-title{font-size:16px;font-weight:900;color:#f4d58a}.check-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222834}.check-row b{font-size:14px;color:#fff;display:block}.check-row small{font-size:11px;color:#9ba1ad}
+.toggle{width:52px;height:28px;background:#2b303a;border-radius:99px;position:relative;border:none;padding:0;cursor:pointer}.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.3s}.toggle.on{background:#22c55e}.toggle.on::after{left:27px}.check-state{font-size:11px;font-weight:800;color:#666;min-width:52px;text-align:right}
+.tiktok-box{background:#FFED99;color:#111;border-radius:14px;padding:14px;margin-top:12px;font-size:12px}
+#ttCam{position:relative;width:100%;max-width:400px;margin:14px auto;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:9/16;display:none}#ttCam canvas{width:100%;height:100%}.ttIcon{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:20px;display:grid;place-items:center;cursor:pointer}.ttIcon.active{background:#fff;color:#111}
+#ttTimer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:120px;font-weight:900;color:#fff;display:none;z-index:10}
+#ttRecBtn{width:60px;height:60px;border-radius:50%;background:#FE2C55;border:4px solid #fff;margin:auto;display:block;color:#fff;cursor:pointer}#ttRecBtn.rec{background:#fff;color:#FE2C55}
 #fullView{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;padding:16px}#fullView.show{display:flex}.fullCard{background:#fff;color:#111;border-radius:24px;max-width:400px;width:100%;overflow:hidden;text-align:center}
 footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.office{height:300px}.agents{gap:5px}.agent{padding:8px 2px}.avatar{width:38px;height:38px}.agent b{font-size:10px}.agent small{font-size:8px}.app{padding:13px 11px 35px}.hero{padding:17px}.grid2{grid-template-columns:1fr}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.office{height:300px}.avatar{width:38px;height:38px}.agent b{font-size:10px}.grid2{grid-template-columns:1fr}.app{padding:13px 11px 35px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo" id="secretLogo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>Жаңа кеңсе! • 5 көмекші • Әрқайсына жеке бөлме! 🏢</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
-<section class="hero"><div class="stripe"></div><div class="eyebrow">YOUR AI CREATIVE TEAM</div><h2>Идеядан дайын контентке дейін.</h2><p>Бес виртуалды маман бір командада: Айсұлтан - идея, Мөлдір - сценарий, Ержан - видео, Сяо Сяо - монтаж, Медина - жариялау! Таныстыру - ТЕГІН, видеоға дауыс - Кодпен! 🎫</p><div style="background:#FFD400;color:#111;border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:800;font-size:13px;text-align:center">🎫 1 код = 2 видео = 990 тг &nbsp;|&nbsp; 💳 Kaspi: +77082418836</div><div class="hero-actions"><button class="btn" onclick="switchTab('ideas')">✦ Идея ойлап табу - Айсұлтан</button><button class="btn secondary" onclick="switchTab('script')">Сценарийге өту - Мөлдір →</button><button class="btn ghost" onclick="speakAll()">🎤 Бәрін сөйлету! ТЕГІН</button></div></section>
+<header><div class="brand"><div class="logo" id="secretLogo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>5 көмекші • Әрқайсына жеке бөлме!</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
+<section class="hero"><div class="stripe"></div><div class="eyebrow">YOUR AI CREATIVE TEAM</div><h2>Идеядан дайын контентке дейін.</h2><p>Айсұлтан - идея, Мөлдір - сценарий, Ержан - видео, Сяо Сяо - монтаж, Медина - жариялау!</p><div style="background:#FFD400;color:#111;border-radius:12px;padding:10px;margin-top:12px;font-weight:800;text-align:center">🎫 1 код = 2 видео = 990 тг | 💳 Kaspi: +77082418836</div><div class="hero-actions"><button class="btn" onclick="switchTab('ideas')">✦ Идея - Айсұлтан</button><button class="btn secondary" onclick="switchTab('script')">Сценарий - Мөлдір →</button><button class="btn ghost" onclick="speakAll()">🎤 Бәрін сөйлету!</button></div></section>
 <div class="layout">
-<section class="panel"><h3>🏢 3D виртуалды кеңсе!</h3><p class="sub">Көмекшіні бас - өз бөлмесіне кіреді!</p><div class="office" id="office"><div class="roomBanner" id="roomBanner"><b id="roomTitle">Басты зал</b><br><span id="roomDesc">Бәрі бірге отыр!</span><br><button onclick="goToHall()" style="margin-top:6px;background:#f4d58a;border:none;border-radius:8px;padding:6px 10px;font-weight:700">⬅️ Залға қайту</button></div><div class="office-hint">3D кеңсе · Көмекшіні бас!</div></div>
-<div class="rooms"><button class="roomBtn" onclick="goToRoom(0)">💡 Айсұлтан<br>Идея</button><button class="roomBtn" onclick="goToRoom(1)">📝 Мөлдір<br>Сценарий</button><button class="roomBtn" onclick="goToRoom(2)">🎥 Ержан<br>Түсірілім</button><button class="roomBtn" onclick="goToRoom(3)">🎞️ Сяо Сяо<br>Монтаж</button><button class="roomBtn" onclick="goToRoom(4)">🚀 Медина<br>Жариялау</button></div>
-<div class="agents" id="agents">
-<button class="agent active" data-agent="0" onclick="showFull(0);speakAgent(0);goToRoom(0)"><img src="aisultan.jpg" class="avatar"><b>Айсұлтан</b><small>💡 Идеяшы</small></button>
-<button class="agent" data-agent="1" onclick="showFull(1);speakAgent(1);goToRoom(1)"><img src="moldir.jpg" class="avatar"><b>Мөлдір</b><small>📝 Сценарист</small></button>
-<button class="agent" data-agent="2" onclick="showFull(2);speakAgent(2);goToRoom(2)"><img src="erzhan.jpg" class="avatar"><b>Ержан</b><small>🎤 Жүргізуші</small></button>
-<button class="agent" data-agent="3" onclick="showFull(3);speakAgent(3);goToRoom(3)"><img src="xiaoxiao.jpg" class="avatar"><b>笑笑</b><small>🎬 Монтаж</small></button>
-<button class="agent" data-agent="4" onclick="showFull(4);speakAgent(4);goToRoom(4)"><img src="medina.jpg" class="avatar"><b>Медина</b><small>📱 Жариялаушы</small></button>
-</div><div class="agent-info" id="agentInfo"><strong>Айсұлтан · Идеяшы</strong><br>Тақырып пен аудиторияға қарай видео идеяларын ұсынады.</div></section>
-<section class="panel"><h3>Өндіріс барысы</h3><p class="sub">Әр қадам сенің мақұлдауыңнан кейін орындалады.</p><div class="workflow">
+<section class="panel"><h3>🏢 3D виртуалды кеңсе!</h3><p class="sub">Көмекшіні бас - бөлмесіне кіреді!</p><div class="office" id="office"><div class="roomBanner" id="roomBanner"><b id="roomTitle">Басты зал</b><br><span id="roomDesc">Бәрі бірге!</span><br><button onclick="goToHall()" style="margin-top:6px;background:#f4d58a;border:none;border-radius:8px;padding:6px 10px;font-weight:700">⬅️ Залға қайту</button></div><div class="office-hint">3D кеңсе</div></div>
+<div class="rooms"><button class="roomBtn" onclick="goToRoom(0)">💡 Айсұлтан</button><button class="roomBtn" onclick="goToRoom(1)">📝 Мөлдір</button><button class="roomBtn" onclick="goToRoom(2)">🎥 Ержан</button><button class="roomBtn" onclick="goToRoom(3)">🎞️ Сяо Сяо</button><button class="roomBtn" onclick="goToRoom(4)">🚀 Медина</button></div>
+<div class="agents">
+<button class="agent active" onclick="showFull(0);speakAgent(0);goToRoom(0)"><img src="aisultan.jpg" class="avatar"><b>Айсұлтан</b><small>💡 Идеяшы</small></button>
+<button class="agent" onclick="showFull(1);speakAgent(1);goToRoom(1)"><img src="moldir.jpg" class="avatar"><b>Мөлдір</b><small>📝 Сценарист</small></button>
+<button class="agent" onclick="showFull(2);speakAgent(2);goToRoom(2)"><img src="erzhan.jpg" class="avatar"><b>Ержан</b><small>🎤 Жүргізуші</small></button>
+<button class="agent" onclick="showFull(3);speakAgent(3);goToRoom(3)"><img src="xiaoxiao.jpg" class="avatar"><b>笑笑</b><small>🎬 Монтаж</small></button>
+<button class="agent" onclick="showFull(4);speakAgent(4);goToRoom(4)"><img src="medina.jpg" class="avatar"><b>Медина</b><small>📱 Жариялаушы</small></button>
+</div><div class="agent-info" id="agentInfo"><strong>Айсұлтан · Идеяшы</strong><br>Идея ұсынады.</div></section>
+<section class="panel"><h3>Өндіріс барысы</h3><div class="workflow">
 <div class="step"><span class="num">1</span><div><b>Идея - Айсұлтан</b><small>Идея бөлмесі</small></div><span class="tag" id="s1">БАСТАЛДЫ</span></div>
 <div class="step"><span class="num">2</span><div><b>Сценарий - Мөлдір</b><small>Сценарий бөлмесі</small></div><span class="tag" id="s2">КҮТУДЕ</span></div>
 <div class="step"><span class="num">3</span><div><b>Видео - Ержан + 笑笑</b><small>Түсірілім + Монтаж</small></div><span class="tag" id="s3">КҮТУДЕ</span></div>
 <div class="step"><span class="num">3b</span><div><b>Монтаж - 笑笑</b><small>Монтаж бөлмесі</small></div><span class="tag" id="s3b">КҮТУДЕ</span></div>
 <div class="step"><span class="num">4</span><div><b>Жариялау - Медина</b><small>Жариялау бөлмесі</small></div><span class="tag" id="s4">КҮТУДЕ</span></div>
-</div><div class="notice" id="voiceStatus">Таныстыру - ТЕГІН! Видеоға Айгүл дауысы - Кодпен 🎫</div>
-<div class="notice" id="premiumStatus" style="margin-top:8px">🎫 Кредит жоқ - Код енгіз! 1 код = 2 видео = 990 тг | Kaspi: +77082418836</div></section>
+</div><div class="notice" id="voiceStatus">Таныстыру - ТЕГІН!</div><div class="notice" id="premiumStatus">🎫 1 код = 2 видео = 990 тг</div></section>
 </div>
-<nav class="tabs"><button class="tab active" data-tab="ideas">💡 Идеялар - Айсұлтан</button><button class="tab" data-tab="script">📝 Сценарий - Мөлдір</button><button class="tab" data-tab="production">🎥 Видео - Ержан + 笑笑</button><button class="tab" data-tab="publish">🚀 Жариялау - Медина</button><button class="tab" data-tab="settings" id="settingsTab" style="display:none">⚙️ Баптау</button><button class="tab" data-tab="stats">📊 Нәтиже</button></nav>
-<section class="panel view active" id="ideas">
-<div class="section-head"><div><h3>Идея зертханасы - Айсұлтан</h3><p class="sub">Тақырыпты енгіз. Айсұлтан 5 идея ұсынады, әрқайсысы бөлек!</p></div></div>
-<div class="grid2"><div class="field"><label>Видео тақырыбы</label><input id="topic" placeholder="Мысалы: қазақтың ұлттық дәстүрлері" value="Қазақтың ұлттық дәстүрлері"></div><div class="field"><label>Кімге арналған?</label><select id="audience"><option>Барлық көрерменге</option><option>Жастарға</option><option>Кәсіпкерлерге</option><option>Отбасыларға</option><option>Балаларға</option></select></div></div>
-<div class="grid2"><div class="field"><label>Видео ұзақтығы</label><select id="duration"><option>30–45 секунд</option><option>15–20 секунд</option><option>60 секунд</option><option>2–3 минут</option></select></div><div class="field"><label>Стиль</label><select id="tone"><option>Қызықты әрі әсерлі</option><option>Ақпараттық</option><option>Күлкілі</option><option>Мотивациялық</option><option>Кино стилінде</option></select></div></div>
+<nav class="tabs"><button class="tab active" data-tab="ideas">💡 Идеялар</button><button class="tab" data-tab="script">📝 Сценарий</button><button class="tab" data-tab="production">🎥 Видео</button><button class="tab" data-tab="publish">🚀 Жариялау</button><button class="tab" data-tab="settings" id="settingsTab" style="display:none">⚙️ Баптау</button><button class="tab" data-tab="stats">📊 Нәтиже</button></nav>
+<section class="panel view active" id="ideas"><h3>Идея зертханасы - Айсұлтан</h3><p class="sub">Айсұлтан 5 идея ұсынады!</p>
+<div class="grid2"><div class="field"><label>Видео тақырыбы</label><input id="topic" value="Қазақтың ұлттық дәстүрлері"></div><div class="field"><label>Кімге арналған?</label><select id="audience"><option>Барлық көрерменге</option><option>Жастарға</option><option>Кәсіпкерлерге</option><option>Отбасыларға</option><option>Балаларға</option></select></div></div>
+<div class="grid2"><div class="field"><label>Видео ұзақтығы</label><select id="duration"><option>30–45 секунд</option><option>15–20 секунд</option><option>60 секунд</option><option>2–3 минут</option></select></div><div class="field"><label>Стиль</label><select id="tone"><option>Қызықты әрі әсерлі</option><option>Ақпараттық</option><option>Күлкілі</option><option>Мотивациялық</option></select></div></div>
 <button class="btn" onclick="makeIdeas();speakAgent(0)">✦ 5 идея ұсын - Айсұлтан 🎤</button>
-<div class="idea-list" id="ideaList"><div class="idea"><h4>Бастауға дайынсың ба?</h4><p>«5 идея ұсын» батырмасын бас. 5 идея бөлек-бөлек шығады. Ұнағанын таңдап, сценарийге жібер.</p></div></div>
-</section>
-<section class="panel view" id="script">
-<div class="section-head"><div><h3>Сценарий бөлмесі - Мөлдір</h3><p class="sub">Мөлдір идеяны сценарийге айналдырады.</p></div></div>
-<div class="field"><label>Таңдалған идея / тақырып</label><input id="scriptTopic" placeholder="Идеяны осы жерге енгіз"></div>
-<div class="grid2"><div class="field"><label>Формат</label><select id="scriptFormat"><option>Тік видео 9:16</option><option>Көлденең видео 16:9</option></select></div><div class="field"><label>Диктор дауысы</label><select id="voice"><option>Қазақша ер адам дауысы</option><option>Қазақша әйел адам дауысы</option><option>Дикторсыз, тек мәтін</option></select></div></div>
+<div class="idea-list" id="ideaList"><div class="idea"><h4>Бастауға дайынсың ба?</h4><p>«5 идея ұсын» батырмасын бас. Ұнаған идеяны сценарийге жібер.</p></div></div></section>
+<section class="panel view" id="script"><h3>Сценарий - Мөлдір</h3>
+<div class="field"><label>Таңдалған идея</label><input id="scriptTopic" placeholder="Идеяны енгіз"></div>
+<div class="grid2"><div class="field"><label>Формат</label><select id="scriptFormat"><option>Тік видео 9:16</option><option>Көлденең видео 16:9</option></select></div><div class="field"><label>Дауыс</label><select id="voice"><option>Қазақша ер адам дауысы</option><option>Қазақша әйел адам дауысы</option></select></div></div>
 <button class="btn" onclick="makeScript();speakAgent(1)">Сценарий құрастыру - Мөлдір 🎤</button>
-<div class="section"><div class="section-head"><h3>Сценарий нәтижесі</h3><button class="btn ghost" onclick="copyText(document.getElementById('scriptOutput').innerText)">📋 Көшіріп алу</button></div><div class="output" id="scriptOutput">Сценарий осы жерде пайда болады.</div></div>
-<div class="approval"><button class="btn" onclick="approve('script')">✓ Сценарийді мақұлдау</button><button class="btn secondary" onclick="switchTab('production')">Өндіріске жіберу →</button></div>
-</section>
-<section class="panel view" id="production">
-<h3>Видео өндірісі - Ержан + 笑笑</h3><p class="sub">Камера 0.5x - дене түгел сияды!</p>
-<div class="field"><label>Суфлер мәтіні</label><textarea id="lines" rows="5" maxlength="3000">Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба? Бұл менің нақты дауысым!</textarea></div>
-<div id="linesCount" class="sub">0 / 3000 әріп</div><div id="timeAdvice" class="notice">Мәтін жаз - Мөлдір талдап береді! 🤖</div>
-<div class="grid2"><div class="field"><label>Видео ұзақтығы</label><select id="vidDur"><option value="auto" selected>Авто - мәтінге қарай ✅</option><option value="30">30 секунд</option><option value="60">1 минут</option><option value="180">3 минут</option></select></div><div class="field"><label>Кадр форматы</label><select id="videoRatio"><option>9:16 — TikTok / Reels / Shorts</option><option>16:9 — YouTube</option><option>1:1 — шаршы</option></select></div></div>
+<div class="section"><div class="section-head"><h3>Сценарий</h3><button class="btn ghost" onclick="copyText(document.getElementById('scriptOutput').innerText)">📋 Көшіру</button></div><div class="output" id="scriptOutput">Сценарий осында шығады.</div></div>
+<div class="approval"><button class="btn" onclick="approve('script')">✓ Мақұлдау</button><button class="btn secondary" onclick="switchTab('production')">Өндіріске →</button></div></section>
+<section class="panel view" id="production"><h3>Видео - Ержан + 笑笑</h3>
+<div class="field"><label>Суфлер мәтіні</label><textarea id="lines" maxlength="3000">Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба?</textarea></div>
+<div id="linesCount" class="sub"></div><div id="timeAdvice" class="notice"></div>
+<div class="grid2"><div class="field"><label>Ұзақтығы</label><select id="vidDur"><option value="auto" selected>Авто ✅</option><option value="30">30 секунд</option><option value="60">1 минут</option><option value="180">3 минут</option></select></div><div class="field"><label>Формат</label><select id="videoRatio"><option>9:16</option><option>16:9</option></select></div></div>
 <div class="field"><label>Фон суреттері</label><input id="pics" type="file" accept="image/*" multiple></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" onclick="makeTextVideo()" id="makeBtn">📝 Мәтінді видео жасау + Айгүл дауысы 🎫</button><button class="btn secondary" onclick="startCamera()" id="camStartBtn">📸 Камераны қосу - Ержан</button><button class="btn ghost" onclick="speakLinesAigul()">🎤 Мәтінді Айгүлмен оқу! 🎫</button><button class="btn ghost" onclick="testAigul()">🔊 Айгүлді тексеру</button><button class="btn ghost" onclick="testBoy()">👦 Бала дауысы</button><button class="btn ghost" onclick="testMale()">🎤 Ер дауысы</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="makeTextVideo()" id="makeBtn">📝 Видео + Айгүл 🎫</button><button class="btn secondary" onclick="startCamera()" id="camStartBtn">📸 Камера</button><button class="btn ghost" onclick="speakLinesAigul()">🎤 Айгүлмен оқу 🎫</button><button class="btn ghost" onclick="testAigul()">🔊 Айгүл</button><button class="btn ghost" onclick="testBoy()">👦 Бала</button><button class="btn ghost" onclick="testMale()">🎤 Ер</button></div>
 <canvas id="cv" width="720" height="1280" style="width:100%;max-width:300px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:10px auto"></canvas>
-<div id="ttCam">
-<div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px;z-index:5"><button class="ttIcon" onclick="flipCam()">🔄</button><button class="ttIcon active" id="ttBeautyBtn" onclick="toggleBeauty()">✨</button><button class="ttIcon" onclick="rotateCam()">↻</button><button class="ttIcon" id="ttTimerBtn" onclick="toggleTimer()">⏱</button></div>
-<div style="position:absolute;top:80px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:5;flex-wrap:wrap"><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px" onclick="setSpeed(0.5,this)">0.5x 🐢</button><button class="ttIcon active" style="width:auto;padding:0 10px;font-size:12px;height:34px" onclick="setSpeed(1,this)">1x ▶️</button><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px" onclick="setSpeed(1.5,this)">1.5x 🚀</button><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px" onclick="setSpeed(2,this)">2x ⚡</button></div>
+<div id="ttCam"><div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px;z-index:5"><button class="ttIcon" onclick="flipCam()">🔄</button><button class="ttIcon active" id="ttBeautyBtn" onclick="toggleBeauty()">✨</button><button class="ttIcon" onclick="rotateCam()">↻</button><button class="ttIcon" id="ttTimerBtn" onclick="toggleTimer()">⏱</button></div>
+<div style="position:absolute;top:80px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:5"><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px" onclick="setSpeed(0.5,this)">0.5x</button><button class="ttIcon active" style="width:auto;padding:0 10px;font-size:12px;height:34px" onclick="setSpeed(1,this)">1x</button><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px" onclick="setSpeed(1.5,this)">1.5x</button><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px" onclick="setSpeed(2,this)">2x</button></div>
 <canvas id="ttCanvas" width="720" height="1280"></canvas><video id="camVideo" autoplay playsinline muted style="display:none"></video>
-<div style="position:absolute;left:8px;top:130px;z-index:5;display:flex;gap:6px"><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px;background:#fff;color:#111" id="zoom05Btn" onclick="setZoom(0.5)">0.5x • Алыс ✅</button><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px" id="zoom10Btn" onclick="setZoom(1)">1x • Жақын</button></div>
-<div id="ttTimer">3</div><div style="position:absolute;left:0;right:0;bottom:0;padding:8px;z-index:5;background:linear-gradient(transparent,rgba(0,0,0,.7))"><button id="ttRecBtn" onclick="toggleRec()">●</button></div>
-</div>
-<button class="btn ghost" onclick="stopRec()" id="camStopBtn" disabled style="width:100%;margin-top:8px">⏹ Тоқтату</button>
-<div style="background:#1a1e26;border-radius:99px;height:16px;overflow:hidden;margin:10px 0"><div id="progBar" style="height:100%;width:0%;background:#FE2C55"></div></div>
-<div class="section"><h3>Кадр жоспары</h3><div class="output" id="shotList">Кадр жоспары осында шығады.</div><div class="approval"><button class="btn secondary" onclick="copyText(document.getElementById('shotList').innerText)">📋 Көшіріп алу</button><button class="btn" onclick="approve('video')">✓ Мақұлдау</button></div></div>
-<div class="section"><h3>Дайын видео</h3><video id="preview" controls playsinline style="width:100%;max-width:300px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:auto"></video>
-<div style="background:#FFF3CD;color:#111;border:2px solid #FFD400;border-radius:12px;padding:12px;margin-top:10px;font-size:12px">⚠️ Видео ТикТокқа салынбаса: CapCut → Export MP4 → ТикТокқа сал! ✅</div>
-<div class="approval"><button class="btn" onclick="saveVideo()" id="saveBtn">📥 Бейне сақтау</button></div></div>
-</section>
-<section class="panel view" id="publish">
-<h3>Жариялауға дайындау - Медина</h3><p class="sub">Медина жариялау пакетін дайындайды.</p>
-<div class="field"><label>Видео атауы</label><input id="postTitle" placeholder="Видеоның атауы"></div>
-<div class="field"><label>Сипаттама</label><textarea id="postDesc" placeholder="Видео туралы қысқаша мәтін"></textarea></div>
-<div class="field"><label>Хэштегтер</label><input id="hashtags" value="#AUA #ҚазақшаКонтент #Қазақстан"></div>
-<div class="field"><label>Платформалар</label><div class="platforms"><span class="platform on">TikTok</span><span class="platform on">Instagram</span><span class="platform on">YouTube</span></div></div>
-<button class="btn" onclick="preparePost();speakAgent(4)">Жариялау пакетін дайындау - Медина 🎤</button>
-<div class="output section" id="postOutput">Жариялау мәтіні осы жерде көрсетіледі.</div>
-<div class="approval"><button class="btn secondary" onclick="copyText(document.getElementById('postOutput').innerText)">📋 Көшіріп алу</button><button class="btn" onclick="approve('publish')">✓ Мақұлдау</button><a href="https://www.tiktok.com/upload" target="_blank" style="display:inline-block;padding:10px 14px;background:#111;color:#fff;border-radius:12px;text-decoration:none;font-weight:700">TikTok-қа өту ↗</a></div>
-<div class="check-card"><div class="check-title">✅ Жариялау алдында тексер!</div><div class="check-sub">Барлығын қос!</div>
-<div class="check-row"><div><b>🎯 Илмек кызыкты ма?</b><small>Алгашкы 3 секунд!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="c1t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c1t')"></button></div></div>
-<div class="check-row"><div><b>❓ Маселе анык па?</b><small>Корермен тусине ме?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="c2t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c2t')"></button></div></div>
-<div class="check-row"><div><b>💡 Негизги ой тусиникти ме?</b><small>Ой жеткизилди ме?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="c3t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c3t')"></button></div></div>
-<div class="check-row"><div><b>📢 Шакыру накты ма?</b><small>Жазыл / Пикир калдыр!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="c4t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c4t')"></button></div></div>
-<div class="check-row"><div><b>📝 Субтитрлер дурыс па?</b><small>Кате жок па?</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="c5t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c5t')"></button></div></div>
-<div class="check-row"><div><b>#️⃣ Хэштегтер тиимди ме?</b><small>3-5 хэштег!</small></div><div style="display:flex;align-items:center;gap:8px"><span class="check-state" id="c6t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c6t')"></button></div></div>
-<div style="background:#1a1e26;border-radius:99px;height:10px;overflow:hidden;margin-top:14px"><div id="checkBar" style="height:100%;width:0%;background:#22c55e"></div></div>
-<div id="checkText" style="font-size:12px;color:#9ba1ad;margin-top:8px;text-align:center">0 / 6 дайын</div>
-<div class="tiktok-box"><b>📱 TikTok-қа қалай салу керек?</b><p><b>MP4 болса:</b> TikTok-та «+ Жүктеу» → Жарияла ✅<br><b>WEBM болса:</b> CapCut → Экспорт MP4 → TikTok-қа сал ✅</p></div></div>
-</section>
-<section class="panel view" id="settings"><h3>Жоба баптаулары 🔐</h3><div class="field"><label>AI backend URL</label><input id="backendUrl" type="password" style="font-size:12px"></div><button class="btn secondary" onclick="saveSettings()">Сақтау</button><p class="sub" id="settingsMsg"></p></section>
-<section class="panel view" id="stats"><h3>📊 Нәтиже - Медина</h3><div class="field"><label>TikTok сілтемесі</label><input id="videoName" type="url" placeholder="https://www.tiktok.com/@.../video/..."></div><div class="grid2"><div class="field"><label>Қаралым</label><input id="views" type="number" value="0"></div><div class="field"><label>Лайк</label><input id="likes" type="number" value="0"></div><div class="field"><label>Пікір</label><input id="comments" type="number" value="0"></div><div class="field"><label>Бөлісу</label><input id="shares" type="number" value="0"></div></div><button class="btn" onclick="saveStats()">Сақтау және AI талдау</button><div class="output section" id="report">Есеп осында шығады.</div><div class="output section" id="history">Әзірге нәтиже жоқ.</div></section>
-<footer>AUA AI CREATIVE STUDIO · Айсұлтан · Мөлдір · Ержан · 笑笑 · Медина</footer>
-</div>
-<div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700">Жұмысты бастау ▶</button><button onclick="speakAgent(currentFull)" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:14px;font-weight:700;margin-top:8px">🎤 Сөйлету! ТЕГІН</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
+<div style="position:absolute;left:8px;top:130px;z-index:5;display:flex;gap:6px"><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px;background:#fff;color:#111" id="zoom05Btn" onclick="setZoom(0.5)">0.5x ✅</button><button class="ttIcon" style="width:auto;padding:0 10px;font-size:12px;height:34px" id="zoom10Btn" onclick="setZoom(1)">1x</button></div>
+<div id="ttTimer">3</div><div style="position:absolute;left:0;right:0;bottom:0;padding:8px;z-index:5"><button id="ttRecBtn" onclick="toggleRec()">●</button></div></div>
+<button class="btn ghost" onclick="stopRec()" id="camStopBtn" disabled style="width:100%">⏹ Тоқтату</button>
+<div style="background:#1a1e26;border-radius:99px;height:16px;margin:10px 0"><div id="progBar" style="height:100%;width:0%;background:#FE2C55"></div></div>
+<div class="output" id="shotList">Кадр жоспары осында.</div><div class="approval"><button class="btn" onclick="approve('video')">✓ Мақұлдау</button></div>
+<h3>Дайын видео</h3><video id="preview" controls playsinline style="width:100%;max-width:300px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:auto"></video>
+<div class="approval"><button class="btn" onclick="saveVideo()">📥 Сақтау</button></div></section>
+<section class="panel view" id="publish"><h3>Жариялау - Медина</h3>
+<div class="field"><label>Атауы</label><input id="postTitle"></div><div class="field"><label>Сипаттама</label><textarea id="postDesc"></textarea></div><div class="field"><label>Хэштегтер</label><input id="hashtags" value="#AUA #ҚазақшаКонтент #Қазақстан"></div>
+<div class="platforms"><span class="platform">TikTok</span><span class="platform">Instagram</span><span class="platform">YouTube</span></div><br>
+<button class="btn" onclick="preparePost();speakAgent(4)">Жариялау пакеті - Медина 🎤</button>
+<div class="output section" id="postOutput">Мәтін осында шығады.</div>
+<div class="approval"><button class="btn secondary" onclick="copyText(document.getElementById('postOutput').innerText)">📋 Көшіру</button><button class="btn" onclick="approve('publish')">✓ Мақұлдау</button></div>
+<div class="check-card"><div class="check-title">✅ Тексер!</div>
+<div class="check-row"><div><b>🎯 Илмек</b><small>3 секунд</small></div><div style="display:flex;gap:8px;align-items:center"><span class="check-state" id="c1t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c1t')"></button></div></div>
+<div class="check-row"><div><b>❓ Маселе</b><small>Анык па</small></div><div style="display:flex;gap:8px;align-items:center"><span class="check-state" id="c2t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c2t')"></button></div></div>
+<div class="check-row"><div><b>💡 Ой</b><small>Тусиникти ме</small></div><div style="display:flex;gap:8px;align-items:center"><span class="check-state" id="c3t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c3t')"></button></div></div>
+<div class="check-row"><div><b>📢 Шакыру</b><small>Накты ма</small></div><div style="display:flex;gap:8px;align-items:center"><span class="check-state" id="c4t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c4t')"></button></div></div>
+<div class="check-row"><div><b>📝 Субтитр</b><small>Дурыс па</small></div><div style="display:flex;gap:8px;align-items:center"><span class="check-state" id="c5t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c5t')"></button></div></div>
+<div class="check-row"><div><b>#️⃣ Хэштег</b><small>3-5</small></div><div style="display:flex;gap:8px;align-items:center"><span class="check-state" id="c6t">ОШИРУЛИ</span><button class="toggle" onclick="toggleCheck(this,'c6t')"></button></div></div>
+<div style="background:#1a1e26;border-radius:99px;height:10px;margin-top:14px"><div id="checkBar" style="height:100%;width:0%;background:#22c55e"></div></div><div id="checkText" style="text-align:center;font-size:12px;margin-top:8px">0 / 6 дайын</div>
+<div class="tiktok-box">📱 MP4 болса ТикТокқа сал, WEBM болса CapCut арқылы MP4 қыл!</div></div></section>
+<section class="panel view" id="settings"><h3>Баптау 🔐</h3><div class="field"><label>Backend URL</label><input id="backendUrl" type="password"></div><button class="btn secondary" onclick="saveSettings()">Сақтау</button><p class="sub" id="settingsMsg"></p></section>
+<section class="panel view" id="stats"><h3>📊 Нәтиже</h3><div class="field"><label>Сілтеме</label><input id="videoName"></div><div class="grid2"><div class="field"><label>Қаралым</label><input id="views" type="number" value="0"></div><div class="field"><label>Лайк</label><input id="likes" type="number" value="0"></div><div class="field"><label>Пікір</label><input id="comments" type="number" value="0"></div><div class="field"><label>Бөлісу</label><input id="shares" type="number" value="0"></div></div><button class="btn" onclick="saveStats()">AI талдау</button><div class="output section" id="report"></div><div class="output section" id="history"></div></section>
+<footer>AUA AI CREATIVE STUDIO</footer></div>
+<div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" style="width:100%;aspect-ratio:3/4;object-fit:cover"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700">Бастау ▶</button><button onclick="speakAgent(currentFull)" style="width:100%;padding:12px;background:#FFD400;border:none;border-radius:14px;font-weight:700;margin-top:8px">🎤 Сөйлету!</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 let WORKER_URL='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 function workerUrl(p){return WORKER_URL.replace(/\/$/,"")+p;}
-const speakTexts=["Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!","Сәлем! Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын!","Сәлем! Мен Ержан! Камера қос, мен сөйлеймін!","Сәлем! Мен Сяо Сяо! Бәрін мен басқарамын! Видеоңды керемет қылып шығарамын!","Сәлем! Мен Медина! Видеоңды ТикТокқа, Инстаграмға саламын!"];
+const KZ='Сен қазақ тілінің маманысың. ТЕК таза қазақ тілінде жаз. Қазақ әріптерін міндетті түрде қолдан: ә, ғ, қ, ң, ө, ұ, ү, һ, і. Мысалы: қазақ, ұлттық, дәстүр, көрермен, ұзақтығы, әсерлі деп жаз, казак, улттык, дастур деп жазба. Сандарды цифрмен дұрыс жаз: 1, 2, 3, 4, 5, 30, 45. Уақытты былай жаз: 0-3 секунд, 3-8 секунд, 30-45 секунд. ТикТок, Инстаграм, Ютуб деп қазақша жаз. Жұлдызша белгісін қолданба. ';
+const speakTexts=["Сәлем! Мен Айсұлтан! Тақырып айт, мен саған бес бомба идея табамын!","Сәлем! Мен Мөлдір! Сценарий жазамын!","Сәлем! Мен Ержан! Камера қос, мен сөйлеймін!","Сәлем! Мен Сяо Сяо! Монтаж жасаймын!","Сәлем! Мен Медина! Жариялаймын!"];
 const KASPI_NUMBER="+77082418836";
 let videoCredits=0;try{videoCredits=parseInt(localStorage.getItem('aua_credits')||'0');}catch(e){}
 let usedCodes={};try{usedCodes=JSON.parse(localStorage.getItem('aua_used_codes')||'{}');}catch(e){}
-const VALID_CODES={"STUDIO-M5N8-P3K9":2,"STUDIO-A1B2-C3D4":2,"STUDIO-X7Y9-Z2W8":2,"STUDIO-K4L6-M9N2":2,"STUDIO-Q8R3-T5V7":2,"STUDIO-B2N6-V8K1":2,"STUDIO-H9J3-F6D2":2,"STUDIO-P4Q7-R9S1":2,"STUDIO-W3E5-T8Y2":2,"STUDIO-Z6X2-C9V4":2,"STUDIO-L8M3-N5B7":2,"STUDIO-D9F2-G7H4":2,"STUDIO-J5K8-P2Q6":2,"STUDIO-R7T3-U9W1":2,"STUDIO-S4A6-D8F3":2,"STUDIO-V9C2-X5Z7":2,"STUDIO-N6B8-M3K5":2,"STUDIO-Y2U4-I7O9":2,"STUDIO-G8H1-J4K6":2,"STUDIO-F3D5-S7A9":2,"STUDIO-T6Y8-U2I4":2,"STUDIO-C9V1-B3N5":2,"STUDIO-E7R2-T4Y6":2,"STUDIO-O8P3-A5S7":2,"STUDIO-M2N4-B6V8":2,"STUDIO-K9J7-H5G3":2,"STUDIO-P1Q4-R6T8":2,"STUDIO-W9E3-R5T7":2,"STUDIO-Z2X4-C6V8":2,"STUDIO-L1M5-N7B9":2,"STUDIO-D4F6-G8H2":2,"STUDIO-J9K2-P4Q7":2,"STUDIO-R3T6-U8W2":2,"STUDIO-S9A1-D3F5":2,"STUDIO-V7C4-X6Z8":2,"STUDIO-N2B5-M7K9":2,"STUDIO-Y8U1-I3O5":2,"STUDIO-G4H7-J9K1":2,"STUDIO-F6D8-S2A4":2,"STUDIO-T1Y3-U5I7":2,"STUDIO-C8V2-B4N6":2,"STUDIO-E9R4-T6Y8":2,"STUDIO-O2P5-A7S9":2,"STUDIO-M7N1-B3V5":2,"STUDIO-K8J2-H4G6":2,"STUDIO-P9Q1-R3T5":2,"STUDIO-W4E6-R8T2":2,"STUDIO-Z7X9-C1V3":2,"STUDIO-L6M8-N2B4":2,"STUDIO-D1F3-G5H7":2};
-function updatePremiumUI(){let el=$('premiumStatus');if(el){el.textContent=videoCredits>0?'🎫 Қалған видео: '+videoCredits+' / 2 ✅':'🎫 Кредит жоқ - Код енгіз! 1 код = 2 видео = 990 тг | Kaspi: '+KASPI_NUMBER;el.className=videoCredits>0?'notice success':'notice';}}
+const VALID_CODES={"STUDIO-M5N8-P3K9":2,"STUDIO-A1B2-C3D4":2,"STUDIO-X7Y9-Z2W8":2,"STUDIO-K4L6-M9N2":2,"STUDIO-Q8R3-T5V7":2,"STUDIO-B2N6-V8K1":2,"STUDIO-H9J3-F6D2":2,"STUDIO-P4Q7-R9S1":2,"STUDIO-W3E5-T8Y2":2,"STUDIO-Z6X2-C9V4":2,"STUDIO-L8M3-N5B7":2,"STUDIO-D9F2-G7H4":2,"STUDIO-J5K8-P2Q6":2,"STUDIO-R7T3-U9W1":2,"STUDIO-S4A6-D8F3":2,"STUDIO-V9C2-X5Z7":2,"STUDIO-N6B8-M3K5":2,"STUDIO-Y2U4-I7O9":2,"STUDIO-G8H1-J4K6":2,"STUDIO-F3D5-S7A9":2};
+function updatePremiumUI(){$('premiumStatus').textContent=videoCredits>0?'🎫 Қалған видео: '+videoCredits+' / 2 ✅':'🎫 Кредит жоқ! 1 код = 2 видео = 990 тг | Kaspi: '+KASPI_NUMBER;}
 updatePremiumUI();
-function requirePremium(){if(videoCredits>0)return true;let code=prompt('🎫 Код енгіз!\n1 код = 2 видео = 990 тг!\nKaspi: '+KASPI_NUMBER+'\nҮлгі: STUDIO-M5N8-P3K9');if(!code)return false;code=code.trim().toUpperCase();if(usedCodes[code]){alert('❌ Бұл код қолданылған!');return false;}if(!VALID_CODES[code]){alert('❌ Қате код! Kaspi: '+KASPI_NUMBER);return false;}videoCredits=VALID_CODES[code];usedCodes[code]=true;try{localStorage.setItem('aua_credits',String(videoCredits));localStorage.setItem('aua_used_codes',JSON.stringify(usedCodes));}catch(e){}updatePremiumUI();alert('✅ Код қабылданды! 2 видео!');return true;}
-function useCredit(){if(videoCredits<=0)return false;videoCredits--;try{localStorage.setItem('aua_credits',String(videoCredits));}catch(e){}updatePremiumUI();alert(videoCredits===0?'⚠️ Кредит бітті! Жаңа код ал!':'✅ Видео дайын! Қалды: '+videoCredits);return true;}
-function toggleCheck(btn,labelId){btn.classList.toggle('on');let on=btn.classList.contains('on');let label=document.getElementById(labelId);if(label)label.textContent=on?'КОСУЛЫ ✅':'ОШИРУЛИ';let total=document.querySelectorAll('.toggle').length;let onCount=document.querySelectorAll('.toggle.on').length;$('checkBar').style.width=(onCount/total*100)+'%';$('checkText').textContent=onCount+' / '+total+' дайын'+(onCount===total?' 🎉 Жариялауға болады!':'');}
-function speakText(text){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';speechSynthesis.speak(u);}catch(e){}}
+function requirePremium(){if(videoCredits>0)return true;let code=prompt('🎫 Код енгіз! 1 код = 2 видео = 990 тг\nKaspi: '+KASPI_NUMBER);if(!code)return false;code=code.trim().toUpperCase();if(usedCodes[code]||!VALID_CODES[code]){alert('❌ Қате немесе қолданылған код!');return false;}videoCredits=2;usedCodes[code]=true;try{localStorage.setItem('aua_credits','2');localStorage.setItem('aua_used_codes',JSON.stringify(usedCodes));}catch(e){}updatePremiumUI();alert('✅ Код қабылданды!');return true;}
+function useCredit(){if(videoCredits>0){videoCredits--;try{localStorage.setItem('aua_credits',String(videoCredits));}catch(e){}updatePremiumUI();alert('✅ Видео дайын! Қалды: '+videoCredits);}}
+function toggleCheck(btn,id){btn.classList.toggle('on');document.getElementById(id).textContent=btn.classList.contains('on')?'КОСУЛЫ ✅':'ОШИРУЛИ';let t=document.querySelectorAll('.toggle').length,o=document.querySelectorAll('.toggle.on').length;$('checkBar').style.width=(o/t*100)+'%';$('checkText').textContent=o+' / '+t+' дайын';}
 let currentAudio=null;
-async function playVoice(endpoint,text,label){try{if(currentAudio){currentAudio.pause();currentAudio=null;}speechSynthesis.cancel();}catch(e){}let st=$('voiceStatus');if(st)st.textContent='🎤 '+label+' сөйлеп жатыр...';try{let res=await fetch(workerUrl(endpoint),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})});let ct=res.headers.get("content-type")||"";if(!res.ok||ct.includes("json")){let t=await res.text();alert("Worker қатесі:\n"+t.slice(0,500));if(st)st.textContent='❌ '+t.slice(0,200);speakText(text);return false;}let blob=await res.blob();currentAudio=new Audio(URL.createObjectURL(blob));currentAudio.onended=()=>{if(st)st.textContent='✅ '+label+' сөйлеп болды!';};await currentAudio.play();return true;}catch(e){alert("Дауыс қатесі: "+e.message);speakText(text);return false;}}
-async function speakWithAigul(text){return await playVoice("/speak",text,"Айгүл");}
-async function speakWithBoy(text){return await playVoice("/speak-boy",text,"Айсұлтан");}
-async function speakWithMale(text){return await playVoice("/speak-male",text,"Ержан");}
+async function playVoice(ep,text,label){try{if(currentAudio)currentAudio.pause();}catch(e){}$('voiceStatus').textContent='🎤 '+label+' сөйлеп жатыр...';try{let res=await fetch(workerUrl(ep),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})});if(!res.ok||(res.headers.get("content-type")||"").includes("json")){alert("Worker қатесі: "+(await res.text()).slice(0,400));return;}currentAudio=new Audio(URL.createObjectURL(await res.blob()));await currentAudio.play();}catch(e){alert("Дауыс қатесі: "+e.message);}}
+async function speakWithAigul(t){return playVoice("/speak",t,"Айгүл");}
 async function testAigul(){await speakWithAigul("Сәлем! Мен Айгүл! Дауысымды естіп тұрсың ба?");}
-async function testBoy(){await speakWithBoy("Сәлем! Мен Айсұлтан! Мен баламын!");}
-async function testMale(){await speakWithMale("Сәлем! Мен Ержан! Дауысымды естіп тұрсың ба?");}
-async function speakAgent(i){if(i===0)await speakWithBoy(speakTexts[i]);else if(i===2)await speakWithMale(speakTexts[i]);else await speakWithAigul(speakTexts[i]);if(window.talkAvatar)window.talkAvatar(i);}
-function speakAll(){let i=0;function next(){if(i>=5)return;speakAgent(i);i++;setTimeout(next,4000);}next();}
-async function speakLinesAigul(){if(!requirePremium())return;let t=$('lines').value.trim();if(!t){alert('Алдымен мәтін жаз!');return;}await speakWithAigul(t);}
-function cleanAI(s){return (s||'').replace(/\*\*/g,'').replace(/###/g,'').replace(/---/g,'').trim();}
-async function askAI(prompt){let controller=new AbortController();let timer=setTimeout(()=>controller.abort(),30000);try{let res=await fetch(workerUrl(""),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:prompt}),signal:controller.signal});clearTimeout(timer);let txt=await res.text();let data;try{data=JSON.parse(txt)}catch(e){throw new Error('Сервер қатесі: '+txt.slice(0,200))}if(data.error)throw new Error(data.error.message||JSON.stringify(data.error).slice(0,300));if(data.candidates&&data.candidates[0])return cleanAI(data.candidates[0].content.parts[0].text);throw new Error('AI бос жауап берді');}catch(e){clearTimeout(timer);if(e.name==='AbortError')throw new Error('30 секунд өтті, AI жауап бермеді!');throw e;}}
-const agentData=[["Айсұлтан · Идеяшы","Идея ұсынады."],["Мөлдір · Сценарист","Сценарий жазады."],["Ержан · Жүргізуші","Камера алдында сөйлейді!"],["笑笑 · Монтажшы","Монтаж жасайды!"],["Медина · Жариялаушы","Жариялау мәтінін дайындайды."]];
-const fullData=[{img:'aisultan.jpg',name:'Айсұлтан',role:'💡 Идеяшы',msg:'Сәлем! Мен Айсұлтан! 5 идея табамын!',tab:'ideas',btn:'Идея табу ▶'},{img:'moldir.jpg',name:'Мөлдір',role:'📝 Сценарист',msg:'Мен Мөлдір! Сценарий жазамын!',tab:'script',btn:'Сценарий жазу ▶'},{img:'erzhan.jpg',name:'Ержан',role:'🎥 Режиссер',msg:'Мен Ержан! Камера қос!',tab:'production',btn:'Камераны қосу 📸'},{img:'xiaoxiao.jpg',name:'笑笑',role:'🎞️ Монтажшы',msg:'Мен Сяо Сяо! Монтаж жасаймын!',tab:'production',btn:'Видео жасау 🎬'},{img:'medina.jpg',name:'Медина',role:'📱 Жариялаушы',msg:'Мен Медина! Жариялаймын!',tab:'publish',btn:'Жариялауға өту 📱'}];
-const roomsInfo=[{title:'💡 Айсұлтан - Идея бөлмесі',desc:'Идея табамын!'},{title:'📝 Мөлдір - Сценарий бөлмесі',desc:'Сценарий жазамын!'},{title:'🎥 Ержан - Түсірілім бөлмесі',desc:'Камера қос!'},{title:'🎞️ Сяо Сяо - Монтаж бөлмесі',desc:'Монтаж жасап жатырмын!'},{title:'🚀 Медина - Жариялау бөлмесі',desc:'Жариялаймын!'}];
+async function testBoy(){await playVoice("/speak-boy","Сәлем! Мен Айсұлтан!","Айсұлтан");}
+async function testMale(){await playVoice("/speak-male","Сәлем! Мен Ержан!","Ержан");}
+async function speakAgent(i){if(i===0)await playVoice("/speak-boy",speakTexts[i],"Айсұлтан");else if(i===2)await playVoice("/speak-male",speakTexts[i],"Ержан");else await speakWithAigul(speakTexts[i]);if(window.talkAvatar)window.talkAvatar(i);}
+function speakAll(){let i=0;let n=()=>{if(i<5){speakAgent(i++);setTimeout(n,4000);}};n();}
+async function speakLinesAigul(){if(requirePremium())await speakWithAigul($('lines').value.trim());}
+async function askAI(prompt){let res=await fetch(workerUrl(""),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:prompt})});let txt=await res.text();let data;try{data=JSON.parse(txt)}catch(e){throw new Error('Google көп адам')}if(data.candidates&&data.candidates[0])return data.candidates[0].content.parts[0].text.replace(/\*\*/g,'').replace(/###/g,'');if(data.error)throw new Error(data.error.message||'AI қатесі');return txt;}
+const fullData=[{img:'aisultan.jpg',name:'Айсұлтан',role:'💡 Идеяшы',msg:'5 идея табамын!',tab:'ideas',btn:'Идея ▶'},{img:'moldir.jpg',name:'Мөлдір',role:'📝 Сценарист',msg:'Сценарий жазамын!',tab:'script',btn:'Сценарий ▶'},{img:'erzhan.jpg',name:'Ержан',role:'🎥 Режиссер',msg:'Камера қос!',tab:'production',btn:'Камера 📸'},{img:'xiaoxiao.jpg',name:'笑笑',role:'🎞️ Монтажшы',msg:'Монтаж жасаймын!',tab:'production',btn:'Видео 🎬'},{img:'medina.jpg',name:'Медина',role:'📱 Жариялаушы',msg:'Жариялаймын!',tab:'publish',btn:'Жариялау 📱'}];
 let currentFull=0;
 function showFull(i){currentFull=i;let d=fullData[i];$('fullImg').src=d.img;$('fullName').textContent=d.name;$('fullRole').textContent=d.role;$('fullMsg').textContent=d.msg;$('fullBtn').textContent=d.btn;$('fullView').classList.add('show');selectAgent(i);}
 function closeFull(){$('fullView').classList.remove('show');}
 function goToTask(){closeFull();switchTab(fullData[currentFull].tab);}
-function selectAgent(i){document.querySelectorAll('.agent').forEach((a,j)=>a.classList.toggle('active',i===j));let d=agentData[i];$('agentInfo').innerHTML='<strong>'+d[0]+'</strong><br>'+d[1];if(window.selectAvatar)window.selectAvatar(i);}
-function goToRoom(i){let r=roomsInfo[i];$('roomTitle').textContent=r.title;$('roomDesc').textContent=r.desc;$('roomBanner').classList.add('show');document.querySelectorAll('.roomBtn').forEach((b,j)=>b.classList.toggle('active',j===i));selectAgent(i);if(window.focusRoom)window.focusRoom(i);}
-function goToHall(){$('roomBanner').classList.remove('show');document.querySelectorAll('.roomBtn').forEach(b=>b.classList.remove('active'));if(window.focusHall)window.focusHall();}
+function selectAgent(i){document.querySelectorAll('.agent').forEach((a,j)=>a.classList.toggle('active',i===j));$('agentInfo').innerHTML='<strong>'+fullData[i].name+'</strong><br>'+fullData[i].msg;if(window.selectAvatar)window.selectAvatar(i);}
+function goToRoom(i){$('roomTitle').textContent=fullData[i].name;$('roomDesc').textContent=fullData[i].msg;$('roomBanner').classList.add('show');document.querySelectorAll('.roomBtn').forEach((b,j)=>b.classList.toggle('active',j===i));selectAgent(i);if(window.focusRoom)window.focusRoom(i);}
+function goToHall(){$('roomBanner').classList.remove('show');if(window.focusHall)window.focusHall();}
 let settingsUnlocked=false;
-function switchTab(id){if(id==='settings'&&!settingsUnlocked){let pass=prompt('🔐 Парольді енгіз:');if(pass==='20270218'){settingsUnlocked=true;alert('✅ Ашылды!');}else{if(pass!==null)alert('❌ Қате пароль!');return;}}document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));window.scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});}
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
-if($('secretLogo'))$('secretLogo').onclick=()=>{$('settingsTab').style.display='block';switchTab('settings');};
-function splitTeleprompter(raw){let text=(raw||'').replace(/Диктор:\s*/g,'').replace(/[«»"]/g,'').replace(/Экран мәтіні:.*/g,'').replace(/\s+/g,' ').trim();let sentences=text.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);let chunks=[];sentences.forEach(s=>{let w=s.split(/\s+/).filter(Boolean);if(w.length<=12)chunks.push(s);else for(let i=0;i<w.length;i+=12)chunks.push(w.slice(i,i+12).join(' '));});return chunks;}
-function calcAutoSec(){let w=($('lines').value||'').split(/\s+/).filter(Boolean).length;if(!w)return 30;return Math.min(180,Math.max(10,Math.ceil(w/2.2)+4));}
-function getTotalSec(){return $('vidDur').value==='auto'?calcAutoSec():parseInt($('vidDur').value)||180;}
-function updateLinesCount(){let v=$('lines').value||'';let words=v.split(/\s+/).filter(Boolean).length;let need=calcAutoSec();$('linesCount').textContent=v.length+' / 3000 әріп • '+words+' сөз • Керек: ~'+need+' сек';$('timeAdvice').innerHTML=words?'🤖 <b>Мөлдір:</b> '+words+' сөз, ~'+need+' секунд керек. Авто дұрыс! ✅':'Мәтін жаз - Мөлдір талдап береді! 🤖';}
-if($('lines')){$('lines').addEventListener('input',updateLinesCount);$('vidDur').addEventListener('change',updateLinesCount);updateLinesCount();}
+function switchTab(id){if(id==='settings'&&!settingsUnlocked){let p=prompt('🔐 Пароль:');if(p==='20270218')settingsUnlocked=true;else return;}document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchTab(t.dataset.tab));
+$('secretLogo').onclick=()=>{$('settingsTab').style.display='block';switchTab('settings');};
+function splitTeleprompter(raw){let text=(raw||'').replace(/Диктор:\s*/g,'').replace(/\s+/g,' ').trim();let out=[];text.split(/(?<=[.!?])\s+/).forEach(s=>{let w=s.split(/\s+/).filter(Boolean);for(let i=0;i<w.length;i+=12)out.push(w.slice(i,i+12).join(' '));});return out.filter(Boolean);}
+function calcAutoSec(){let w=$('lines').value.split(/\s+/).filter(Boolean).length;return w?Math.min(180,Math.max(10,Math.ceil(w/2.2)+4)):30;}
+function getTotalSec(){return $('vidDur').value==='auto'?calcAutoSec():parseInt($('vidDur').value);}
+function updateLinesCount(){let v=$('lines').value;$('linesCount').textContent=v.length+' / 3000 әріп • '+v.split(/\s+/).filter(Boolean).length+' сөз';$('timeAdvice').textContent='🤖 Мөлдір: ~'+calcAutoSec()+' секунд керек, Авто дұрыс!';}
+$('lines').addEventListener('input',updateLinesCount);updateLinesCount();
 async function makeIdeas(){
 if(window.assignTask)window.assignTask(0,"Идея жазып жатырмын! 💡");
 let topic=$('topic').value.trim()||'Қызықты тақырып';
-$('ideaList').innerHTML='<div class="idea"><h4>⏳ Айсұлтан ойланып жатыр...</h4><p>5 идея жазып жатыр, 10-20 секунд күт...</p></div>';
+$('ideaList').innerHTML='<div class="idea"><h4>Айсұлтан ойланып жатыр...</h4><p>AI идея жазып жатыр...</p></div>';
 try{
-let prompt='Сен қазақ тілінің маманысың. ТЕК таза қазақ тілінде жаз. Қазақ әріптерін қолдан: ә ғ қ ң ө ұ ү һ і. ТикТок Инстаграм Ютуб деп жаз. Жұлдызша белгісін қолданба. Қазақша ТикТок үшін '+topic+' тақырыбына, '+$('audience').value+', '+$('duration').value+', '+$('tone').value+' стилінде дәл 5 идея жаз. Әр идеяны ===ИДЕЯ=== белгісімен бөл. Әр идеяда: Тақырып, Сипаттама, Құрылымы болсын. Кіріспе жазба.';
-let ai=await askAI(prompt);
-let parts=ai.split('===ИДЕЯ===').map(s=>s.trim()).filter(s=>s.length>10);
-if(parts.length<2)parts=ai.split(/\n(?=\d+[\.\)]\s)/).map(s=>s.trim()).filter(s=>s.length>10);
-if(parts.length<1)parts=[ai];
-window.aiIdeaParts=parts;
-$('ideaList').innerHTML=parts.map((p,i)=>'<div class="idea"><h4>💡 '+(i+1)+'-идея</h4><p style="white-space:pre-wrap;font-size:13px;color:#e8e5dd">'+p.replace(/</g,'&lt;')+'</p><div class="row"><button class="btn secondary" onclick="chooseIdeaPart('+i+')">Осы идеяны таңдау → Мөлдірге жіберу</button></div></div>').join('');
-$('s1').textContent='ДАЙЫН';
-}catch(e){$('ideaList').innerHTML='<div class="idea"><h4>❌ AI жауап бермеді</h4><p style="white-space:pre-wrap">'+String(e.message).replace(/</g,'&lt;')+'</p><div class="row"><button class="btn secondary" onclick="makeIdeas()">🔄 Қайта көру</button></div></div>';}
+let ai=await askAI(KZ+'Қазақша ТикТок үшін '+topic+' тақырыбына, '+$('audience').value+', '+$('duration').value+', '+$('tone').value+' стилінде дәл 5 идея жаз. Әр идеяны 1-идея, 2-идея, 3-идея, 4-идея, 5-идея деп нөмірле. Әр идея: Тақырып, Сипаттама, Құрылымы: Ілмек, Негізгі ой, Қорытынды.');
+$('ideaList').innerHTML='<div class="idea"><h4>🤖 Айсұлтанның AI идеялары:</h4><p style="white-space:pre-wrap">'+ai.replace(/</g,'&lt;')+'</p><div class="row"><button class="btn secondary" onclick="chooseIdeaAI()">Осыны сценарийге жіберу →</button></div></div>';
+window.aiIdeas=ai;$('s1').textContent='ДАЙЫН';
+}catch(e){$('ideaList').innerHTML='<div class="idea"><h4>❌ AI жауап бермеді</h4><p>'+e.message+'</p></div>';}
 if(window.finishTask)window.finishTask(0);
 }
-function chooseIdeaPart(i){let p=(window.aiIdeaParts&&window.aiIdeaParts[i])||$('topic').value;$('scriptTopic').value=p.slice(0,300);$('postTitle').value=$('topic').value;switchTab('script');alert('✅ '+(i+1)+'-идея таңдалды!');}
+function chooseIdeaAI(){$('scriptTopic').value=window.aiIdeas?window.aiIdeas.slice(0,200):$('topic').value;$('postTitle').value=$('topic').value;switchTab('script');}
 async function makeScript(){
-if(window.assignTask)window.assignTask(1,"Сценарий жазып жатырмын! 📝");
-let topic=$('scriptTopic').value.trim();if(!topic){alert('Алдымен идеяны енгіз.');return;}
+let topic=$('scriptTopic').value.trim();if(!topic){alert('Идея енгіз!');return;}
 $('scriptOutput').innerText='Мөлдір жазып жатыр...';
 try{
-let ai=await askAI('Сен қазақ тілінің маманысың. ТЕК таза қазақ тілінде жаз. Қазақ әріптерін қолдан: ә ғ қ ң ө ұ ү һ і. ТикТок деп жаз. Жұлдызша қолданба. Қазақша ТикТок сценарий жаз. Тақырып: '+topic+'. Формат: '+$('scriptFormat').value+', Ұзақтығы: '+$('duration').value+'. Құрылымы: 0-3 секунд Ілмек, 3-8 секунд Мәселе, 8-15 секунд Негізгі ой, 15-20 секунд Шақыру. Әр бөлімде Диктор: деп нақты сөйлем жаз. Соңында Экран мәтіні: деп 5 қысқа жол, сосын СИПАТТАМА: деп сипаттама мен хэштегтер жаз.');
-$('scriptOutput').innerText=ai;
+let ai=await askAI(KZ+'Қазақша ТикТок сценарий жаз. Тақырып: '+topic+'. Ұзақтығы: '+$('duration').value+'. Құрылымы: 0-3 секунд Ілмек, 3-8 секунд Мәселе, 8-15 секунд Негізгі ой, 15-20 секунд Шақыру. Әр бөлімде Диктор: деп сөйлем жаз. Соңында Экран мәтіні: деп 5 жол, сосын СИПАТТАМА: деп сипаттама жаз.');
+$('scriptOutput').innerText=ai;$('s2').textContent='ДАЙЫН';
 if(ai.includes('СИПАТТАМА'))$('postDesc').value=ai.split('СИПАТТАМА')[1].trim().slice(0,500);
-let lp='';if(ai.includes('Экран мәтіні'))lp=ai.split('Экран мәтіні')[1].split('СИПАТТАМА')[0];
-if(lp){let cl=lp.split('\n').map(x=>x.replace(/^[0-9\.\)\-\s]+/,'').replace(/[#"]/g,'').trim()).filter(x=>x.length>2).slice(0,6);if(cl.length){$('lines').value=cl.join('\n');updateLinesCount();}}
-$('s2').textContent='ДАЙЫН';
-}catch(e){$('scriptOutput').innerText='❌ AI жауап бермеді: '+e.message;}
-if(window.finishTask)window.finishTask(1);
+if(ai.includes('Экран мәтіні')){let cl=ai.split('Экран мәтіні')[1].split('СИПАТТАМА')[0].split('\n').map(x=>x.replace(/^[0-9\.\)\-\s]+/,'').trim()).filter(x=>x.length>2).slice(0,6);if(cl.length){$('lines').value=cl.join('\n');updateLinesCount();}}
+}catch(e){$('scriptOutput').innerText='❌ '+e.message;}
 }
 async function preparePost(){
-if(window.assignTask)window.assignTask(4,"Жариялауға дайындап жатырмын! 📱");
-let title=$('postTitle').value||'Жаңа видео';let desc=$('postDesc').value||'Жаңа видеомызды тамашалаңыз!';let tags=$('hashtags').value;
 $('postOutput').innerText='Медина жазып жатыр...';
-try{$('postOutput').innerText=await askAI('Сен қазақ тілінің маманысың. ТЕК таза қазақ тілінде жаз. ТикТок Инстаграм Ютуб деп жаз. Жұлдызша қолданба. Жариялау мәтінін жаз. Атауы: '+title+'. Сипаттамасы: '+desc+'. Хэштегтер: '+tags+'. Құрылымы: атау, 2-3 сөйлем, шақыру, хэштегтер.');}
-catch(e){$('postOutput').innerText=title+'\n\n'+desc+'\n\nПікіріңізді жазыңыз. Жазылыңыз!\n\n'+tags;}
-$('s4').textContent='МӘТІН ДАЙЫН';if(window.finishTask)window.finishTask(4);
+try{$('postOutput').innerText=await askAI(KZ+'Жариялау мәтінін жаз. Атауы: '+($('postTitle').value||'Жаңа видео')+'. Сипаттама: '+$('postDesc').value+'. Хэштегтер: '+$('hashtags').value);}
+catch(e){$('postOutput').innerText=$('postTitle').value+'\n'+$('postDesc').value+'\n'+$('hashtags').value;}
+$('s4').textContent='ДАЙЫН';
 }
-function approve(kind){if(kind==='script'){$('s2').textContent='МАҚҰЛДАНДЫ';alert('Сценарий мақұлданды.');}if(kind==='video'){$('s3').textContent='МАҚҰЛДАНДЫ';$('s3b').textContent='МАҚҰЛДАНДЫ';alert('Мақұлданды!');}if(kind==='publish'){$('s4').textContent='МАҚҰЛДАНДЫ';alert('Мақұлданды!');}}
-async function copyText(txt){if(!txt||!txt.trim()){alert('Алдымен мәтінді дайында!');return;}try{await navigator.clipboard.writeText(txt);alert('✅ Көшірілді!');}catch(e){let ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('✅ Көшірілді!');}}
-function saveSettings(){try{localStorage.setItem('auaCreativeBackend',$('backendUrl').value.trim());}catch(e){}$('settingsMsg').textContent='Сақталды.';}
-try{$('backendUrl').value=localStorage.getItem('auaCreativeBackend')||WORKER_URL;}catch(e){}
+function approve(k){if(k==='script')$('s2').textContent='МАҚҰЛДАНДЫ';if(k==='video'){$('s3').textContent='МАҚҰЛДАНДЫ';$('s3b').textContent='МАҚҰЛДАНДЫ';}if(k==='publish')$('s4').textContent='МАҚҰЛДАНДЫ';alert('Мақұлданды!');}
+async function copyText(t){try{await navigator.clipboard.writeText(t);alert('✅ Көшірілді!');}catch(e){alert(t);}}
+function saveSettings(){$('settingsMsg').textContent='Сақталды.';}
 const cv=$('cv'),ctx=cv.getContext('2d');let blob=null,ext='mp4',url=null;
-function drawText(txt){let W=720,H=1280,fs=Math.round(W*0.065);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=12;ctx.font='bold '+fs+'px system-ui';let words=txt.split(/\s+/),rows=[''];for(let w of words){let k=rows.length-1,test=(rows[k]+' '+w).trim();if(ctx.measureText(test).width>W*0.86&&rows[k])rows.push(w);else rows[k]=test;}let start=H*0.5-(rows.length-1)*fs*0.7;rows.forEach((r,i)=>ctx.fillText(r,W/2,start+i*fs*1.4,W*0.86));ctx.shadowBlur=0;}
-function draw(txt,img,p){let W=720,H=1280;ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);if(img){let s=Math.max(W/img.width,H/img.height)*(1+p*.04),w=img.width*s,h=img.height*s;ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);ctx.fillStyle='rgba(0,0,0,.52)';ctx.fillRect(0,0,W,H);}drawText(txt);}
-draw('Мәтініңіз осында шығады',null,1);
-function getMime(){return ['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));}
-function finishVideo(parts,mimeType){let isMp4=(mimeType||'').includes('mp4');ext=isMp4?'mp4':'webm';blob=new Blob(parts,{type:mimeType||'video/mp4'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('preview').src=url;useCredit();alert(isMp4?'Бейне дайын! MP4':'Бейне дайын! WEBM - CapCut арқылы MP4 қыл');switchTab('publish');}
+function draw(txt,img,p){ctx.fillStyle='#111';ctx.fillRect(0,0,720,1280);if(img){let s=Math.max(720/img.width,1280/img.height)*(1+p*.04);ctx.drawImage(img,(720-img.width*s)/2,(1280-img.height*s)/2,img.width*s,img.height*s);ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,720,1280);}ctx.fillStyle='#fff';ctx.font='bold 47px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';let rows=[''];txt.split(/\s+/).forEach(w=>{let k=rows.length-1;if(ctx.measureText(rows[k]+' '+w).width>620&&rows[k])rows.push(w);else rows[k]=(rows[k]+' '+w).trim();});rows.forEach((r,i)=>ctx.fillText(r,360,640+(i-(rows.length-1)/2)*66));}
+draw('Мәтініңіз осында',null,0);
+function getMime(){return ['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));}
+function finishVideo(parts,mime){ext=(mime||'').includes('mp4')?'mp4':'webm';blob=new Blob(parts,{type:mime});url=URL.createObjectURL(blob);$('preview').src=url;useCredit();switchTab('publish');}
 async function makeTextVideo(){
-if(!requirePremium())return;
-let lines=splitTeleprompter($('lines').value);if(!lines.length){$('lines').focus();return;}
-let totalSec=getTotalSec();$('makeBtn').disabled=true;let secPerLine=totalSec/lines.length;let audioCtx=null;
+if(!requirePremium())return;let lines=splitTeleprompter($('lines').value);let total=getTotalSec();$('makeBtn').disabled=true;
 try{
-let voiceRes=await fetch(workerUrl("/speak"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:lines.join(' ')})});
-let voiceAudio=new Audio(URL.createObjectURL(await voiceRes.blob()));
-audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-let src=audioCtx.createMediaElementSource(voiceAudio);let dest=audioCtx.createMediaStreamDestination();src.connect(dest);src.connect(audioCtx.destination);
+let vr=await fetch(workerUrl("/speak"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:lines.join(' ')})});
+let audio=new Audio(URL.createObjectURL(await vr.blob()));
+let ac=new AudioContext();let src=ac.createMediaElementSource(audio);let dest=ac.createMediaStreamDestination();src.connect(dest);src.connect(ac.destination);
 let imgs=await Promise.all([...$('pics').files].map(f=>createImageBitmap(f)));
 let stream=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
-let rec=new MediaRecorder(stream,{mimeType:getMime(),videoBitsPerSecond:2500000}),parts=[];
-rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data);};
-let done=new Promise(r=>rec.onstop=r);let start=Date.now();rec.start(250);voiceAudio.play();draw(lines[0],imgs[0]||null,0);
-let timer=setInterval(()=>{let el=(Date.now()-start)/1000;let idx=Math.floor(el/secPerLine);$('progBar').style.width=Math.min(100,Math.floor(el/totalSec*100))+'%';if(idx<lines.length)draw(lines[idx],imgs.length?imgs[idx%imgs.length]:null,(el%secPerLine)/secPerLine);},200);
-await new Promise(r=>setTimeout(r,totalSec*1000+300));clearInterval(timer);rec.stop();await done;$('progBar').style.width='100%';finishVideo(parts,rec.mimeType);try{audioCtx.close();}catch(e){}
-}catch(e){alert('Қате: '+e.message);}finally{$('makeBtn').disabled=false;}
+let rec=new MediaRecorder(stream,{mimeType:getMime()});let parts=[];rec.ondataavailable=e=>parts.push(e.data);let done=new Promise(r=>rec.onstop=r);
+let start=Date.now();rec.start(250);audio.play();
+let timer=setInterval(()=>{let el=(Date.now()-start)/1000;let idx=Math.min(lines.length-1,Math.floor(el/(total/lines.length)));$('progBar').style.width=Math.min(100,el/total*100)+'%';draw(lines[idx],imgs.length?imgs[idx%imgs.length]:null,0);},200);
+await new Promise(r=>setTimeout(r,total*1000+300));clearInterval(timer);rec.stop();await done;finishVideo(parts,rec.mimeType);
+}catch(e){alert('Қате: '+e.message);}$('makeBtn').disabled=false;
 }
-let camStream=null,camRec=null,camParts=[],camTimer=null,camStartTime=0,camDrawTimer=null,camFacing='user',ttZoom=0.5,ttBeauty=true,ttRotate=0,ttTimerOn=false,ttRecording=false,teleSpeed=1;
-function setSpeed(s,btn){teleSpeed=s;btn.parentElement.querySelectorAll('.ttIcon').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function setZoom(z){ttZoom=z;$('zoom05Btn').style.background=z===0.5?'#fff':'rgba(0,0,0,.55)';$('zoom05Btn').style.color=z===0.5?'#111':'#fff';$('zoom10Btn').style.background=z===1?'#fff':'rgba(0,0,0,.55)';$('zoom10Btn').style.color=z===1?'#111':'#fff';}
-const ttCv=$('ttCanvas'),ttCtx=ttCv.getContext('2d');
-function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}}
-async function startCamera(facing){stopCam();camFacing=facing||camFacing;try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing,width:{ideal:720},height:{ideal:1280}},audio:true});let v=$('camVideo');v.srcObject=camStream;await v.play().catch(()=>{});await new Promise(res=>{if(v.videoWidth>0)res();else v.onloadedmetadata=()=>res();});$('ttCam').style.display='block';setZoom(0.5);$('camStartBtn').textContent='Камера қосылды ✅';if(v.videoWidth>v.videoHeight&&ttRotate===0)ttRotate=90;if(window.ttPreview)clearInterval(window.ttPreview);window.ttPreview=setInterval(()=>{if(camStream&&!ttRecording)drawTTFrame($('camVideo'),$('lines').value);},33);}catch(e){alert('Камераға рұқсат беріңіз! '+e.message);}}
-function flipCam(){camFacing=camFacing==='user'?'environment':'user';startCamera(camFacing);}
-function toggleBeauty(){ttBeauty=!ttBeauty;$('ttBeautyBtn').classList.toggle('active',ttBeauty);}
-function rotateCam(){ttRotate=(ttRotate+90)%360;}
-function toggleTimer(){ttTimerOn=!ttTimerOn;$('ttTimerBtn').classList.toggle('active',ttTimerOn);}
-function drawTTFrame(video,teleText){let vw=video.videoWidth||720,vh=video.videoHeight||1280;if(!vw)return;let x=ttCtx,W=720,H=1280;x.fillStyle='#000';x.fillRect(0,0,W,H);let isRot=(ttRotate===90||ttRotate===270);let ew=isRot?vh:vw,eh=isRot?vw:vh;x.save();x.filter=ttBeauty?'brightness(1.15) contrast(1.05) saturate(1.12)':'none';x.translate(W/2,H/2);if(ttRotate)x.rotate(ttRotate*Math.PI/180);let scale=Math.max(W/ew,H/eh)*ttZoom;x.drawImage(video,-vw*scale/2,-vh*scale/2,vw*scale,vh*scale);x.restore();x.filter='none';if(teleText&&teleText.trim()){let allWords=teleText.replace(/Диктор:\s*/g,'').split(/\s+/).filter(Boolean);let total=getTotalSec();let elapsed=ttRecording?(Date.now()-camStartTime)/1000:0;let prog=Math.max(0,Math.min(1,(elapsed*teleSpeed)/total));let cur=Math.min(Math.floor(prog*allWords.length),allWords.length-1);let chunk=allWords.slice(Math.floor(cur/10)*10,Math.floor(cur/10)*10+10);let inChunk=cur%10;let fs=Math.round(W*0.055);x.font='bold '+fs+'px system-ui';x.fillStyle='#fff';x.fillRect(W*0.037,H*0.62,W*0.926,fs*2.6);x.textAlign='center';x.textBaseline='middle';let line1=chunk.slice(0,5),line2=chunk.slice(5,10);[line1,line2].forEach((line,li)=>{let totalW=line.reduce((s,w)=>s+x.measureText(w+' ').width,0);let cx=W/2-totalW/2;line.forEach((w,wi)=>{let idx=li*5+wi;let ww=x.measureText(w+' ').width;x.fillStyle=idx<inChunk?'#111':idx===inChunk?'#FF3B30':'#888';x.textAlign='left';x.fillText(w,cx,H*0.62+fs*0.9+li*fs*1.3);cx+=ww;});});}}
-async function startTTRecording(){if(!$('lines').value.trim()){alert('Мәтін жаз!');return;}if(!camStream){alert('Камераны қос!');return;}if(ttTimerOn){let tEl=$('ttTimer');tEl.style.display='block';for(let n=3;n>=1;n--){tEl.textContent=n;await new Promise(r=>setTimeout(r,700));}tEl.style.display='none';}let totalSec=getTotalSec();camParts=[];let stream=ttCv.captureStream(30);let at=camStream.getAudioTracks()[0];if(at)stream.addTrack(at);camRec=new MediaRecorder(stream,{mimeType:getMime(),videoBitsPerSecond:2500000});camRec.ondataavailable=e=>{if(e.data.size)camParts.push(e.data);};camRec.onstop=()=>{clearInterval(camDrawTimer);ttRecording=false;$('ttRecBtn').classList.remove('rec');$('ttRecBtn').textContent='●';$('camStopBtn').disabled=true;finishVideo(camParts,camRec.mimeType);};ttRecording=true;camStartTime=Date.now();camRec.start(250);$('ttRecBtn').classList.add('rec');$('ttRecBtn').textContent='■';$('camStopBtn').disabled=false;camDrawTimer=setInterval(()=>drawTTFrame($('camVideo'),$('lines').value),33);camTimer=setInterval(()=>{let el=(Date.now()-camStartTime)/1000;$('progBar').style.width=Math.min(100,Math.floor(el/totalSec*100))+'%';if(el>=totalSec){clearInterval(camTimer);camRec.stop();}},200);}
-function toggleRec(){if(ttRecording){clearInterval(camTimer);camRec.stop();}else startTTRecording();}
-function stopRec(){if(camRec&&camRec.state!=='inactive'){clearInterval(camTimer);camRec.stop();}}
-function saveVideo(){if(!blob)return;let a=document.createElement('a');a.href=url;a.download='aua-studio-720x1280.'+ext;a.click();}
-let history=[];try{history=JSON.parse(localStorage.getItem('aua_tt_stats')||'[]');}catch(e){}
-function showHistory(){$('history').innerHTML=history.length?history.slice().reverse().map(h=>'<div>'+h.name+'<br>'+h.v+' қаралым | '+h.l+' лайк</div>').join(''):'Әзірге нәтиже жоқ.';}
-showHistory();
-async function saveStats(){let name=$('videoName').value.trim();if(!name){$('videoName').focus();return;}let h={name:name,v:+$('views').value||0,l:+$('likes').value||0,c:+$('comments').value||0,s:+$('shares').value||0};history.push(h);try{localStorage.setItem('aua_tt_stats',JSON.stringify(history.slice(-30)));}catch(e){}$('report').textContent='Медина талдап жатыр...';showHistory();try{$('report').textContent=await askAI('Қазақша ТикТок талда. Қаралым '+h.v+', Лайк '+h.l+', Пікір '+h.c+', Бөлісу '+h.s+'. Мықты, әлсіз жері және 3 кеңес жаз.');}catch(e){$('report').textContent='Кеңес: соңында сұрақ қой.';}}
+let camStream=null,camRec=null,camParts=[],camTimer=null,camStart=0,drawTimer=null,facing='user',zoom=0.5,beauty=true,rotate=0,timerOn=false,recording=false,speed=1;
+function setSpeed(s,b){speed=s;b.parentElement.querySelectorAll('.ttIcon').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+function setZoom(z){zoom=z;}
+async function startCamera(f){if(camStream)camStream.getTracks().forEach(t=>t.stop());facing=f||facing;try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});let v=$('camVideo');v.srcObject=camStream;await v.play();$('ttCam').style.display='block';if(v.videoWidth>v.videoHeight)rotate=90;setInterval(()=>{if(camStream&&!recording)drawTT();},33);}catch(e){alert('Камера: '+e.message);}}
+function flipCam(){startCamera(facing==='user'?'environment':'user');}
+function toggleBeauty(){beauty=!beauty;$('ttBeautyBtn').classList.toggle('active',beauty);}
+function rotateCam(){rotate=(rotate+90)%360;}
+function toggleTimer(){timerOn=!timerOn;$('ttTimerBtn').classList.toggle('active',timerOn);}
+function drawTT(){let v=$('camVideo'),x=$('ttCanvas').getContext('2d');if(!v.videoWidth)return;x.fillStyle='#000';x.fillRect(0,0,720,1280);x.save();x.filter=beauty?'brightness(1.15)':'none';x.translate(360,640);x.rotate(rotate*Math.PI/180);let ew=(rotate%180)?v.videoHeight:v.videoWidth,eh=(rotate%180)?v.videoWidth:v.videoHeight;let s=Math.max(720/ew,1280/eh)*zoom;x.drawImage(v,-v.videoWidth*s/2,-v.videoHeight*s/2,v.videoWidth*s,v.videoHeight*s);x.restore();let words=$('lines').value.split(/\s+/).filter(Boolean);let prog=recording?Math.min(1,(Date.now()-camStart)/1000*speed/getTotalSec()):0;let cur=Math.floor(prog*words.length);let chunk=words.slice(Math.floor(cur/10)*10,Math.floor(cur/10)*10+10);x.fillStyle='#fff';x.fillRect(27,794,666,104);x.font='bold 40px system-ui';x.textAlign='center';x.fillStyle='#111';x.fillText(chunk.slice(0,5).join(' '),360,840);x.fillText(chunk.slice(5).join(' '),360,890);}
+async function toggleRec(){
+if(recording){clearInterval(camTimer);camRec.stop();return;}
+if(!camStream){alert('Камера қос!');return;}
+if(timerOn){$('ttTimer').style.display='block';for(let n=3;n>=1;n--){$('ttTimer').textContent=n;await new Promise(r=>setTimeout(r,700));}$('ttTimer').style.display='none';}
+camParts=[];let stream=$('ttCanvas').captureStream(30);let at=camStream.getAudioTracks()[0];if(at)stream.addTrack(at);
+camRec=new MediaRecorder(stream,{mimeType:getMime()});camRec.ondataavailable=e=>camParts.push(e.data);
+camRec.onstop=()=>{clearInterval(drawTimer);recording=false;$('ttRecBtn').textContent='●';finishVideo(camParts,camRec.mimeType);};
+recording=true;camStart=Date.now();camRec.start(250);$('ttRecBtn').textContent='■';$('camStopBtn').disabled=false;
+drawTimer=setInterval(drawTT,33);
+camTimer=setInterval(()=>{let el=(Date.now()-camStart)/1000;$('progBar').style.width=Math.min(100,el/getTotalSec()*100)+'%';if(el>=getTotalSec()){clearInterval(camTimer);camRec.stop();}},200);
+}
+function stopRec(){if(camRec&&recording){clearInterval(camTimer);camRec.stop();}}
+function saveVideo(){if(blob){let a=document.createElement('a');a.href=url;a.download='aua-video.'+ext;a.click();}}
+async function saveStats(){try{$('report').textContent=await askAI(KZ+'ТикТок талда. Қаралым '+$('views').value+', Лайк '+$('likes').value+', Пікір '+$('comments').value+'. 3 кеңес жаз.');}catch(e){$('report').textContent='Қате';}}
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -271,49 +235,36 @@ const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(host.clientWidth,host.clientHeight);host.prepend(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,1.2,0);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a6d3b,2.4));
-const key=new THREE.DirectionalLight(0xfff2cc,2.5);key.position.set(4,8,-5);scene.add(key);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0xe8dcc0}));floor.rotation.x=-Math.PI/2;scene.add(floor);
-function box(w,h,d,color,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color}));m.position.set(x,y,z);scene.add(m);return m;}
-function label(text,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=110;const g=c.getContext('2d');g.fillStyle='rgba(255,255,255,0.95)';g.fillRect(0,0,512,110);g.fillStyle='#111';g.font='bold 44px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,56);const m=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.45),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.position.set(x,y,z);scene.add(m);return m;}
-box(13,4,.2,0xfffaf0,0,2,4.5);label('AUA AI STUDIO',0,2.8,4.35);
-box(8,.18,1.8,0x8B5A2B,0,.65,0.2);
-const roomDefs=[{x:-5.5,z:-2.5,color:0xFFD93D,label:'💡 ИДЕЯ'},{x:-2.7,z:-3.2,color:0xFF9EBB,label:'📝 СЦЕНАРИЙ'},{x:0,z:-3.5,color:0x87CEEB,label:'🎥 ТҮСІРІЛІМ'},{x:2.7,z:-3.2,color:0xB19CD9,label:'🎞️ МОНТАЖ'},{x:5.5,z:-2.5,color:0x98FB98,label:'🚀 ЖАРИЯЛАУ'}];
-roomDefs.forEach(r=>{box(2.2,2.2,.15,r.color,r.x,1.1,r.z);label(r.label,r.x,2.6,r.z+0.12);});
-const names=['Айсұлтан','Мөлдір','Ержан','笑笑','Медина'];
-const colors=[0x3a7bd5,0xFF6B9D,0x222222,0xFF8C00,0x8B5CF6];
-const desk=[[-2.9,0.9],[-1.45,0.9],[0,0.9],[1.45,0.9],[2.9,0.9]];
-const rooms=[[-5.5,-1.2],[-2.7,-1.9],[0,-2.2],[2.7,-1.9],[5.5,-1.2]];
-const startMsgs=['Идея ойлап тұрм!','Сценарий жазып жатырмын','Камера дайын!','Монтаж жасап жатырмын!','Жариялауға дайын!'];
-const avatars=[];
-for(let i=0;i<5;i++){
-const g=new THREE.Group();
-const body=new THREE.Mesh(new THREE.CylinderGeometry(.30,.38,.65,20),new THREE.MeshStandardMaterial({color:colors[i]}));body.position.y=.95;g.add(body);
+function box(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c}));m.position.set(x,y,z);scene.add(m);}
+box(13,4,.2,0xfffaf0,0,2,4.5);box(8,.18,1.8,0x8B5A2B,0,.65,.2);
+const roomsX=[-5.5,-2.7,0,2.7,5.5],roomColors=[0xFFD93D,0xFF9EBB,0x87CEEB,0xB19CD9,0x98FB98];
+roomsX.forEach((x,i)=>box(2.2,2.2,.15,roomColors[i],x,1.1,-3));
+const desk=[[-2.9,.9],[-1.45,.9],[0,.9],[1.45,.9],[2.9,.9]],rooms=[[-5.5,-1.2],[-2.7,-1.9],[0,-2.2],[2.7,-1.9],[5.5,-1.2]];
+const msgs=['Идея!','Сценарий!','Камера!','Монтаж!','Жариялау!'],avatars=[];
+for(let i=0;i<5;i++){const g=new THREE.Group();
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.3,.38,.65,20),new THREE.MeshStandardMaterial({color:roomColors[i]}));body.position.y=.95;g.add(body);
 const head=new THREE.Mesh(new THREE.SphereGeometry(.42,24,20),new THREE.MeshStandardMaterial({color:0xd0a17d}));head.position.y=1.75;g.add(head);
-const hair=new THREE.Mesh(new THREE.SphereGeometry(.43,20,12,0,Math.PI*2,0,Math.PI*.55),new THREE.MeshStandardMaterial({color:0x211b18}));hair.position.y=1.85;g.add(hair);
-const mouth=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0x8b0000}));mouth.position.set(0,1.58,-.38);mouth.scale.set(1,.4,.5);g.add(mouth);
+const mouth=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0x8b0000}));mouth.position.set(0,1.58,-.38);g.add(mouth);
 const c=document.createElement('canvas');c.width=256;c.height=128;const ctx=c.getContext('2d');const tex=new THREE.CanvasTexture(c);
-const bubble=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.75),new THREE.MeshBasicMaterial({map:tex,transparent:true}));bubble.position.set(0,2.65,0);g.add(bubble);
-g.position.set(desk[i][0],0,desk[i][1]);scene.add(g);
-avatars.push({g,mouth,bubble,ctx,tex,target:null,talking:0,working:true,inRoom:false});
-}
-function setBubble(av,text){const ctx=av.ctx;ctx.clearRect(0,0,256,128);ctx.fillStyle='white';ctx.beginPath();ctx.roundRect(10,10,236,108,20);ctx.fill();ctx.fillStyle='black';ctx.font='bold 24px system-ui';ctx.textAlign='center';ctx.fillText(text.slice(0,18),128,55);ctx.fillText(text.slice(18,36),128,90);av.tex.needsUpdate=true;}
-avatars.forEach((av,i)=>setBubble(av,startMsgs[i]));
-window.assignTask=(idx,msg)=>{let av=avatars[idx];if(!av)return;av.working=true;av.target={x:desk[idx][0],z:desk[idx][1]};setBubble(av,msg||startMsgs[idx]);};
-window.finishTask=(idx)=>{let av=avatars[idx];if(av)setBubble(av,'Бітті! ✅');};
-window.talkAvatar=(idx)=>{if(avatars[idx])avatars[idx].talking=120;};
-window.selectAvatar=(idx)=>{avatars.forEach((a,i)=>a.g.scale.setScalar(i===idx?1.08:1));};
-let camPos={x:0,y:4.5,z:-9},camTarget={x:0,y:1.2,z:0};
-window.focusRoom=(idx)=>{let av=avatars[idx];av.inRoom=true;av.target={x:rooms[idx][0],z:rooms[idx][1]};camPos={x:rooms[idx][0],y:3.2,z:rooms[idx][1]+4.5};camTarget={x:rooms[idx][0],y:1.2,z:rooms[idx][1]};setBubble(av,startMsgs[idx]);};
-window.focusHall=()=>{avatars.forEach((av,i)=>{av.inRoom=false;av.target={x:desk[i][0],z:desk[i][1]};});camPos={x:0,y:4.5,z:-9};camTarget={x:0,y:1.2,z:0};};
-function animate(){requestAnimationFrame(animate);const now=Date.now();
-camera.position.x+=(camPos.x-camera.position.x)*0.05;camera.position.y+=(camPos.y-camera.position.y)*0.05;camera.position.z+=(camPos.z-camera.position.z)*0.05;
-controls.target.x+=(camTarget.x-controls.target.x)*0.08;controls.target.y+=(camTarget.y-controls.target.y)*0.08;controls.target.z+=(camTarget.z-controls.target.z)*0.08;
-avatars.forEach((av,i)=>{if(av.talking>0){av.talking--;av.mouth.scale.y=0.4+Math.abs(Math.sin(now*0.03))*0.8;}else av.mouth.scale.set(1,.4,.5);
-if(av.target){const dx=av.target.x-av.g.position.x,dz=av.target.z-av.g.position.z;const dist=Math.hypot(dx,dz);if(dist>0.15){av.g.position.x+=dx/dist*0.028;av.g.position.z+=dz/dist*0.028;av.g.rotation.y=Math.atan2(dx,dz);}else{av.target=null;av.g.rotation.y=0;}}
+const bubble=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.75),new THREE.MeshBasicMaterial({map:tex,transparent:true}));bubble.position.y=2.65;g.add(bubble);
+g.position.set(desk[i][0],0,desk[i][1]);scene.add(g);avatars.push({g,mouth,bubble,ctx,tex,target:null,talking:0});}
+function setBubble(av,t){av.ctx.clearRect(0,0,256,128);av.ctx.fillStyle='white';av.ctx.beginPath();av.ctx.roundRect(10,10,236,108,20);av.ctx.fill();av.ctx.fillStyle='black';av.ctx.font='bold 28px system-ui';av.ctx.textAlign='center';av.ctx.fillText(t,128,70);av.tex.needsUpdate=true;}
+avatars.forEach((a,i)=>setBubble(a,msgs[i]));
+window.assignTask=(i,m)=>{avatars[i].target={x:desk[i][0],z:desk[i][1]};setBubble(avatars[i],m||msgs[i]);};
+window.finishTask=i=>setBubble(avatars[i],'Бітті! ✅');
+window.talkAvatar=i=>avatars[i].talking=120;
+window.selectAvatar=i=>avatars.forEach((a,j)=>a.g.scale.setScalar(i===j?1.08:1));
+let camPos={x:0,y:4.5,z:-9},camT={x:0,y:1.2,z:0};
+window.focusRoom=i=>{avatars[i].target={x:rooms[i][0],z:rooms[i][1]};camPos={x:rooms[i][0],y:3.2,z:rooms[i][1]+4.5};camT={x:rooms[i][0],y:1.2,z:rooms[i][1]};};
+window.focusHall=()=>{avatars.forEach((a,i)=>a.target={x:desk[i][0],z:desk[i][1]});camPos={x:0,y:4.5,z:-9};camT={x:0,y:1.2,z:0};};
+function animate(){requestAnimationFrame(animate);
+camera.position.lerp(new THREE.Vector3(camPos.x,camPos.y,camPos.z),.05);controls.target.lerp(new THREE.Vector3(camT.x,camT.y,camT.z),.08);
+avatars.forEach(av=>{av.mouth.scale.y=av.talking>0?(av.talking--,0.4+Math.abs(Math.sin(Date.now()*.03))):0.4;
+if(av.target){let dx=av.target.x-av.g.position.x,dz=av.target.z-av.g.position.z,d=Math.hypot(dx,dz);if(d>.15){av.g.position.x+=dx/d*.028;av.g.position.z+=dz/d*.028;av.g.rotation.y=Math.atan2(dx,dz);}else{av.target=null;av.g.rotation.y=0;}}
 av.bubble.lookAt(camera.position);});
 controls.update();renderer.render(scene,camera);}
 animate();
-new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);}).observe(host);
 </script>
 </body>
 </html>
