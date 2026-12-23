@@ -12,7 +12,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .stripe{height:18px;background:repeating-linear-gradient(-45deg,#FFD400 0 22px,#111 22px 44px);border-radius:8px 8px 0 0;margin:-18px -18px 0 -18px}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:52px;height:52px;background:#fff;color:#111;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:26px;flex-shrink:0}
+.logo{width:52px;height:52px;background:#fff;color:#111;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:26px;flex-shrink:0;cursor:pointer}
 .brand h1{font-size:17px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px}
 .status{font-size:11px;color:var(--green);border:1px solid #31513e;border-radius:30px;padding:6px 10px}
 .hero{border:1px solid #5a4828;border-radius:22px;background:linear-gradient(120deg,#211b10,#12151b 60%);padding:20px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"AUA";position:absolute;right:10px;bottom:-32px;font-size:112px;font-weight:900;color:#d9ae5509;pointer-events:none}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(23px,5vw,35px);line-height:1.13;margin:8px 0}.hero p{color:#c1c2c6;max-width:600px;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
@@ -26,8 +26,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .tabs{display:flex;gap:7px;overflow:auto;padding-bottom:3px;margin:16px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:#13171e;color:#b8bdc6;border-radius:10px;padding:8px 11px;font-size:12px}.tab.active{border-color:var(--gold);color:var(--gold2);background:#241e13}
 .view{display:none}.view.active{display:block}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:11px;color:#c6c9d0}.field input,.field textarea,.field select{width:100%;background:#0b0f15;border:1px solid #343b47;border-radius:10px;padding:11px;color:var(--text);outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--gold)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.idea-list{display:grid;gap:8px;margin-top:12px}.idea{padding:11px;border:1px solid var(--line);border-radius:12px;background:#10151b}.idea h4{font-size:13px;margin:0 0 4px}.idea p{font-size:11px;color:#b5bac3;margin:0 0 9px}.idea .row{display:flex;gap:7px;flex-wrap:wrap}
-.output{white-space:pre-wrap;background:#0b0f15;border:1px solid #303744;border-radius:12px;padding:13px;min-height:100px;color:#e8e5dd;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.muted{color:var(--muted)}.notice{border:1px solid #5b4827;background:#211b10;color:#e6d2a6;border-radius:12px;padding:11px;font-size:11px;margin-top:10px}.success{border-color:#31513e;background:#101e17;color:#a7dfb9}.platforms{display:flex;gap:8px;flex-wrap:wrap}.platform{border:1px solid #3a414c;border-radius:9px;padding:7px 10px;font-size:11px;color:#d8dbe1;background:#11161d}.platform.on{border-color:#97763e;color:var(--gold2);background:#211b11}
-.approval{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.checkline{display:flex;align-items:center;gap:8px;color:#c7cbd2;font-size:12px;margin:10px 0}
+.output{white-space:pre-wrap;background:#0b0f15;border:1px solid #303744;border-radius:12px;padding:13px;min-height:100px;color:#e8e5dd;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.notice{border:1px solid #5b4827;background:#211b10;color:#e6d2a6;border-radius:12px;padding:11px;font-size:11px;margin-top:10px}.success{border-color:#31513e;background:#101e17;color:#a7dfb9}.platforms{display:flex;gap:8px;flex-wrap:wrap}.platform{border:1px solid #3a414c;border-radius:9px;padding:7px 10px;font-size:11px;color:#d8dbe1;background:#11161d}.platform.on{border-color:#97763e;color:var(--gold2);background:#211b11}
+.approval{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #ttCam{position:relative;width:100%;max-width:400px;margin:14px auto;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:9/16;display:none}
 #ttCam canvas{width:100%;height:100%;object-fit:cover}.ttIcon{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:20px;display:grid;place-items:center;padding:0;cursor:pointer}.ttIcon.active{background:#fff;color:#111}
 #ttTimer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:120px;font-weight:900;color:#fff;text-shadow:0 0 30px #000;z-index:10;display:none}
@@ -42,10 +42,10 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>Виртуалды шығармашылық команда • 5 көмекші</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
+<header><div class="brand"><div class="logo" id="secretLogo">A▶</div><div><h1>AUA AI CREATIVE STUDIO</h1><small>Виртуалды шығармашылық команда • 5 көмекші</small></div></div><div class="status">● БАСҚАРУ РЕЖИМІ</div></header>
 <section class="hero"><div class="stripe"></div><div class="eyebrow">YOUR AI CREATIVE TEAM</div><h2>Идеядан дайын контентке дейін.</h2><p>Бес виртуалды маман бір командада: Айсұлтан, Мөлдір, Ержан, 笑笑, Медина. Әр кезеңді өзің тексеріп, мақұлдайсың.</p><div class="hero-actions"><button class="btn" onclick="switchTab('ideas')">✦ Идея ойлап табу - Айсұлтан</button><button class="btn secondary" onclick="switchTab('script')">Сценарийге өту - Мөлдір →</button></div></section>
 <div class="layout">
-<section class="panel"><h3>3D виртуалды кеңсе</h3><p class="sub">Көмекшіні бас - толық көрінеді!</p><div class="office" id="office"><div class="office-hint">3D кеңсе · Аватарларды тышқанмен бұруға болады</div></div>
+<section class="panel"><h3>3D виртуалды кеңсе - ТІРІ! 💧☕🪟</h3><p class="sub">Көмекшілер тірі! Суға, кофеге, терезеге, туалетке барады! Көмекшіні бас - толық көрінеді!</p><div class="office" id="office"><div class="office-hint">3D тірі кеңсе · Көмекшілер өздері жүреді!</div></div>
 <div class="agents" id="agents">
 <button class="agent active" data-agent="0" onclick="showFull(0)"><img src="aisultan.jpg" class="avatar"><b>Айсұлтан</b><small>💡 Идеяшы</small></button>
 <button class="agent" data-agent="1" onclick="showFull(1)"><img src="moldir.jpg" class="avatar"><b>Мөлдір</b><small>📝 Сценарист</small></button>
@@ -61,7 +61,7 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 </div><div class="notice">AI Worker қосылды: идея мен сценарийді нақты AI жазады! Камера 0.5x + ақ қорап + суфлер жұмыс істейді!</div></section>
 </div>
 <nav class="tabs">
-<button class="tab active" data-tab="ideas">💡 Идеялар - Айсұлтан</button><button class="tab" data-tab="script">📝 Сценарий - Мөлдір</button><button class="tab" data-tab="production">🎥 Видео - Ержан + 笑笑</button><button class="tab" data-tab="publish">🚀 Жариялау - Медина</button><button class="tab" data-tab="settings">⚙️ Баптау</button><button class="tab" data-tab="stats">📊 Нәтиже</button>
+<button class="tab active" data-tab="ideas">💡 Идеялар - Айсұлтан</button><button class="tab" data-tab="script">📝 Сценарий - Мөлдір</button><button class="tab" data-tab="production">🎥 Видео - Ержан + 笑笑</button><button class="tab" data-tab="publish">🚀 Жариялау - Медина</button><button class="tab" data-tab="settings" id="settingsTab" style="display:none">⚙️ Баптау</button><button class="tab" data-tab="stats">📊 Нәтиже</button>
 </nav>
 <section class="panel view active" id="ideas">
 <div class="section-head"><div><h3>Идея зертханасы - Айсұлтан</h3><p class="sub">Тақырыпты енгіз. Айсұлтан идея нұсқаларын дайындайды.</p></div></div>
@@ -111,11 +111,11 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div class="notice">Әлеуметтік желілерге тікелей жариялау үшін ресми API қажет. Бұл прототипте жариялау қолмен орындалады.</div>
 </section>
 <section class="panel view" id="settings">
-<h3>Жоба баптаулары</h3><p class="sub">AI серверін қауіпсіз қосуға арналған параметрлер.</p>
-<div class="field"><label>AI backend URL</label><input id="backendUrl" placeholder="https://aua-tiktok-ai.fokuskadam.workers.dev/"></div>
-<div class="notice">API кілтін бұл HTML файлына жазба. Кілт тек серверде сақталуы керек. Қазір Worker қосылды!</div>
-<div class="field"><label>Жоба атауы</label><input value="AUA AI Creative Studio" disabled></div>
-<div class="field"><label>Жұмыс режимі</label><input value="Бақылаумен — әр кезеңді қолмен мақұлдау" disabled></div>
+<h3>Жоба баптаулары 🔐</h3><p class="sub">Құпия бөлім! Парольмен ғана ашылады!</p>
+<div class="field"><label>AI backend URL</label><input id="backendUrl" type="password" style="font-size:12px" placeholder="https://aua-tiktok-ai.fokuskadam.workers.dev/"></div>
+<div class="notice">API кілтін бұл HTML файлына жазба. Кілт тек серверде сақталуы керек.</div>
+<div class="field"><label>Жоба атауы</label><input value="AUA AI Creative Studio" disabled style="font-size:12px"></div>
+<div class="field"><label>Жұмыс режимі</label><input value="Бақылаумен — әр кезеңді қолмен мақұлдау" disabled style="font-size:12px"></div>
 <button class="btn secondary" onclick="saveSettings()">Баптауды сақтау</button><p class="sub" id="settingsMsg"></p>
 </section>
 <section class="panel view" id="stats">
@@ -130,7 +130,6 @@ footer{text-align:center;color:#666e7a;font-size:10px;margin-top:22px}
 <div id="fullView" onclick="closeFull()"><div class="fullCard" onclick="event.stopPropagation()"><img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><div style="padding:16px"><div id="fullName" style="font-size:26px;font-weight:900"></div><div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div><div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div><button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700;font-size:16px">Жұмысты бастау ▶</button><button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-let VID_W=720,VID_H=1280,VID_BITRATE=2500000;
 let WORKER_URL='https://aua-tiktok-ai.fokuskadam.workers.dev/';
 async function askAI(prompt){let res=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:prompt})});let txt=await res.text();let data;try{data=JSON.parse(txt)}catch(e){throw new Error('Google көп адам, 1 минут күтіп қайта басыңыз!')}if(data.candidates&&data.candidates[0])return data.candidates[0].content.parts[0].text;if(data.error)throw new Error(data.error);return txt;}
 const agentData=[
@@ -152,21 +151,33 @@ function showFull(i){currentFull=i;let d=fullData[i];$('fullImg').src=d.img;$('f
 function closeFull(){$('fullView').classList.remove('show');}
 function goToTask(){closeFull();switchTab(fullData[currentFull].tab);}
 function selectAgent(i){document.querySelectorAll('.agent').forEach((a,j)=>a.classList.toggle('active',i===j));let d=agentData[i];$('agentInfo').innerHTML='<strong>'+d[0]+'</strong><br>'+d[1];if(window.selectAvatar)window.selectAvatar(i);}
-function switchTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));if(id==='production'&&!$('productionText')&&$('lines').value===''&&$('scriptOutput').innerText!=='Сценарий осы жерде пайда болады.'){/* lines already */}window.scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});}
+// 🔐 БАПТАУ - ПАРОЛЬМЕН!
+let settingsUnlocked=false;
+function switchTab(id){
+  if(id==='settings' && !settingsUnlocked){
+    let pass=prompt('🔐 Баптау - құпия! Парольді енгіз:');
+    if(pass==='20270218'){ settingsUnlocked=true; alert('✅ Дұрыс! Баптау ашылды!'); }
+    else { if(pass!==null) alert('❌ Қате пароль!'); return; }
+  }
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));
+  window.scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});
+}
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
 document.querySelectorAll('.agent').forEach(btn=>btn.addEventListener('click',()=>{selectAgent(+btn.dataset.agent);}));
+// 🔐 ЛОГОТИПТІ БАССАҢ - БАПТАУ ТАБЫ КӨРІНЕДІ + ПАРОЛЬ СҰРАЙДЫ!
+if($('secretLogo')){ $('secretLogo').onclick=()=>{ $('settingsTab').style.display='block'; switchTab('settings'); }; }
 function splitTeleprompter(raw){let paras=(raw||'').split('\n').map(s=>s.trim()).filter(Boolean);let chunks=[];paras.forEach(p=>{let w=p.split(/\s+/).filter(Boolean);for(let i=0;i<w.length;i+=10)chunks.push(w.slice(i,i+10).join(' '))});return chunks;}
 function calcAutoSec(){let w=($('lines').value||'').split(/\s+/).filter(Boolean).length;if(!w)return 30;return Math.min(180,Math.max(10,Math.ceil(w/2.2)+4));}
 function getTotalSec(){return $('vidDur').value==='auto'?calcAutoSec():parseInt($('vidDur').value)||180;}
-function updateLinesCount(){let v=$('lines').value||'';let words=v.split(/\s+/).filter(Boolean).length;let need=calcAutoSec();let sel=$('vidDur').value;let chosen=sel==='auto'?need:parseInt(sel);$('linesCount').textContent=v.length+' / 3000 әріп • '+words+' сөз • Керек: ~'+need+' сек • Таңдадың: '+chosen+' сек';let el=$('timeAdvice');if(!words){el.innerHTML='Мәтін жаз - Мөлдір өзі талдап береді! 🤖';el.className='notice';return;}let warn=sel==='auto'?'<br>✅ <b>Авто дұрыс!</b> Дәл '+need+' сек!':chosen<need?'<br>❌ <b>ҚАТЕ!</b> '+chosen+' сек - мәтінге '+need+' сек керек! '+(need-chosen)+' сек жетпейді!':chosen>need*1.8?'<br>❌ <b>ҚАТЕ! ТЫМ ҰЗАҚ!</b> '+(chosen-need)+' сек қатып тұрады!':'<br>✅ Таңдауың дұрыс!';el.innerHTML='🤖 <b>Мөлдір талдады:</b> '+v.length+' әріп • '+words+' сөз<br>🐢 Жай: ~'+Math.ceil(words/1.7)+' сек • ▶️ Қалыпты: ~'+Math.ceil(words/2.2)+' сек • ⚡ Тез: ~'+Math.ceil(words/2.8)+' сек<br>✅ <b>Ұсыныс: '+(need<=30?'30 секунд':need<=60?'1 минут':'Авто - дәл '+need+' сек')+'!</b>'+warn+'<br><button onclick="document.getElementById(\'vidDur\').value=\'auto\';updateLinesCount();" style="background:#111;color:#fff;border:none;border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:700">Автоға қой ✅</button>';el.className=sel!=='auto'&&(chosen<need||chosen>need*1.8)?'notice': 'notice success';}
+function updateLinesCount(){let v=$('lines').value||'';let words=v.split(/\s+/).filter(Boolean).length;let need=calcAutoSec();let sel=$('vidDur').value;let chosen=sel==='auto'?need:parseInt(sel);$('linesCount').textContent=v.length+' / 3000 әріп • '+words+' сөз • Керек: ~'+need+' сек • Таңдадың: '+chosen+' сек';let el=$('timeAdvice');if(!words){el.innerHTML='Мәтін жаз - Мөлдір өзі талдап береді! 🤖';el.className='notice';return;}let warn=sel==='auto'?'<br>✅ <b>Авто дұрыс!</b> Дәл '+need+' сек!':chosen<need?'<br>❌ <b>ҚАТЕ!</b> '+chosen+' сек - мәтінге '+need+' сек керек! '+(need-chosen)+' сек жетпейді!':chosen>need*1.8?'<br>❌ <b>ҚАТЕ! ТЫМ ҰЗАҚ!</b> '+(chosen-need)+' сек қатып тұрады!':'<br>✅ Таңдауың дұрыс!';el.innerHTML='🤖 <b>Мөлдір талдады:</b> '+v.length+' әріп • '+words+' сөз<br>🐢 Жай: ~'+Math.ceil(words/1.7)+' сек • ▶️ Қалыпты: ~'+Math.ceil(words/2.2)+' сек • ⚡ Тез: ~'+Math.ceil(words/2.8)+' сек<br>✅ <b>Ұсыныс: '+(need<=30?'30 секунд':need<=60?'1 минут':'Авто - дәл '+need+' сек')+'!</b>'+warn+'<br><button onclick="document.getElementById(\'vidDur\').value=\'auto\';updateLinesCount();" style="background:#111;color:#fff;border:none;border-radius:10px;padding:8px 12px;margin-top:6px;font-weight:700">Автоға қой ✅</button>';el.className=sel!=='auto'&&(chosen<need||chosen>need*1.8)?'notice':'notice success';}
 if($('lines')){$('lines').addEventListener('input',updateLinesCount);$('vidDur').addEventListener('change',updateLinesCount);}
 async function makeIdeas(){
 let topic=$('topic').value.trim()||'Қызықты тақырып';let audience=$('audience').value;let duration=$('duration').value;let tone=$('tone').value;
 $('ideaList').innerHTML='<div class="idea"><h4>Айсұлтан ойланып жатыр...</h4><p>AI идея жазып жатыр...</p></div>';
 try{
 let ai=await askAI('Қазақша TikTok үшін "'+topic+'" тақырыбына, '+audience+', '+duration+', '+tone+' стилінде 3 идея жаз. Әр идея: Тақырып, Сипаттама, Құрылымы: Ілмек → Негізгі ой → Қорытынды. Нөмірлеп жаз.');
-let lines=ai.split('\n').filter(l=>l.trim());
-$('ideaList').innerHTML='<div class="idea"><h4>🤖 Айсұлтанның AI идеялары:</h4><p style="white-space:pre-wrap">'+ai.replace(/</g,'&lt;')+'</p><div class="row"><button class="btn secondary" onclick="chooseIdeaAI()">Осыны сценарийге жіберу →</button></div></div>'+'<div class="idea"><h4>1. Көрерменді бірден қызықтыратын 3 факт</h4><p>'+topic+' туралы көп адам біле бермейтін үш дерек.</p><div class="row"><button class="btn secondary" onclick="chooseIdea(0)">Осы идеяны таңдау</button></div></div>';
+$('ideaList').innerHTML='<div class="idea"><h4>🤖 Айсұлтанның AI идеялары:</h4><p style="white-space:pre-wrap">'+ai.replace(/</g,'&lt;')+'</p><div class="row"><button class="btn secondary" onclick="chooseIdeaAI()">Осыны сценарийге жіберу →</button></div></div>';
 window.aiIdeas=ai;$('s1').textContent='ДАЙЫН';
 }catch(e){
 let ideas=[["Көрерменді бірден қызықтыратын 3 факт",topic+" туралы көп адам біле бермейтін үш дерек.","Ілмек → 3 факт → қорытынды"],["Бұрын және қазір",topic+" тақырыбын салыстыр.","Салыстыру → дәлел → ой түйін"],["Сен білесің бе? Қысқа оқиға",topic+" туралы шағын оқиға.","Сұрақ → оқиға → шақыру"]];
@@ -197,28 +208,28 @@ function saveSettings(){let url=$('backendUrl').value.trim();try{localStorage.se
 try{$('backendUrl').value=localStorage.getItem('auaCreativeBackend')||'https://aua-tiktok-ai.fokuskadam.workers.dev/';}catch(e){}
 // КАМЕРА 0.5x + АҚ ҚОРАП
 const cv=$('cv'),ctx=cv.getContext('2d');let blob=null,ext='mp4',url=null;
-function drawText(txt){let W=VID_W,H=VID_H,fs=Math.round(W*0.08);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=12;let words=txt.split(/\s+/),rows=[''];ctx.font='bold '+fs+'px system-ui';for(let w of words){let k=rows.length-1,test=(rows[k]+' '+w).trim();if(ctx.measureText(test).width>W*0.86&&rows[k])rows.push(w);else rows[k]=test}let start=H*0.5-(rows.length-1)*fs*0.7;rows.forEach((r,i)=>ctx.fillText(r,W/2,start+i*fs*1.4,W*0.86));ctx.shadowBlur=0;}
-function draw(txt,img,p){let W=VID_W,H=VID_H;ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);if(img){let s=Math.max(W/img.width,H/img.height)*(1+p*.04),w=img.width*s,h=img.height*s;ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);ctx.fillStyle='rgba(0,0,0,.52)';ctx.fillRect(0,0,W,H)}drawText(txt);}
+function drawText(txt){let W=720,H=1280,fs=Math.round(W*0.08);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=12;let words=txt.split(/\s+/),rows=[''];ctx.font='bold '+fs+'px system-ui';for(let w of words){let k=rows.length-1,test=(rows[k]+' '+w).trim();if(ctx.measureText(test).width>W*0.86&&rows[k])rows.push(w);else rows[k]=test}let start=H*0.5-(rows.length-1)*fs*0.7;rows.forEach((r,i)=>ctx.fillText(r,W/2,start+i*fs*1.4,W*0.86));ctx.shadowBlur=0;}
+function draw(txt,img,p){let W=720,H=1280;ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);if(img){let s=Math.max(W/img.width,H/img.height)*(1+p*.04),w=img.width*s,h=img.height*s;ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);ctx.fillStyle='rgba(0,0,0,.52)';ctx.fillRect(0,0,W,H)}drawText(txt);}
 draw('Мәтініңіз осында шығады',null,1);
 function getMime(){return ['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))}
 function finishVideo(parts,mimeType){let isMp4=(mimeType||'').includes('mp4');ext=isMp4?'mp4':'webm';blob=new Blob(parts,{type:mimeType||'video/mp4'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('preview').src=url;$('saveBtn').disabled=false;alert(isMp4?'Бейне дайын! ✅ 720x1280 MP4':'Бейне дайын! ⚠️ WEBM - CapCut арқылы MP4 қыл');switchTab('publish');}
-async function makeTextVideo(){let lines=splitTeleprompter($('lines').value);if(!lines.length){$('lines').focus();return}let totalSec=getTotalSec();if(lines.length>180){alert('Өте ұзын!');return}$('makeBtn').disabled=true;let secPerLine=totalSec/lines.length;try{let imgs=await Promise.all([...$('pics').files].map(f=>createImageBitmap(f)));let mime=getMime();let stream=cv.captureStream(30);let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:VID_BITRATE}),parts=[];rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};let done=new Promise(r=>rec.onstop=r);let start=Date.now();rec.start(250);draw(lines[0],imgs.length?imgs[0]:null,0);let timer=setInterval(()=>{let el=(Date.now()-start)/1000;let idx=Math.floor(el/secPerLine);$('progBar').style.width=Math.min(100,Math.floor(el/totalSec*100))+'%';if(idx>=lines.length){clearInterval(timer);return}draw(lines[idx],imgs.length?imgs[idx%imgs.length]:null,(el%secPerLine)/secPerLine);},200);await new Promise(r=>setTimeout(r,totalSec*1000+300));clearInterval(timer);rec.stop();await done;$('progBar').style.width='100%';finishVideo(parts,rec.mimeType);}catch(e){}finally{$('makeBtn').disabled=false;}}
+async function makeTextVideo(){let lines=splitTeleprompter($('lines').value);if(!lines.length){$('lines').focus();return}let totalSec=getTotalSec();if(lines.length>180){alert('Өте ұзын!');return}$('makeBtn').disabled=true;let secPerLine=totalSec/lines.length;try{let imgs=await Promise.all([...$('pics').files].map(f=>createImageBitmap(f)));let mime=getMime();let stream=cv.captureStream(30);let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000}),parts=[];rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};let done=new Promise(r=>rec.onstop=r);let start=Date.now();rec.start(250);draw(lines[0],imgs.length?imgs[0]:null,0);let timer=setInterval(()=>{let el=(Date.now()-start)/1000;let idx=Math.floor(el/secPerLine);$('progBar').style.width=Math.min(100,Math.floor(el/totalSec*100))+'%';if(idx>=lines.length){clearInterval(timer);return}draw(lines[idx],imgs.length?imgs[idx%imgs.length]:null,(el%secPerLine)/secPerLine);},200);await new Promise(r=>setTimeout(r,totalSec*1000+300));clearInterval(timer);rec.stop();await done;$('progBar').style.width='100%';finishVideo(parts,rec.mimeType);}catch(e){}finally{$('makeBtn').disabled=false;}}
 let camStream=null,camRec=null,camParts=[],camTimer=null,camStartTime=0,camDrawTimer=null,camFacing='user';let ttZoom=0.5,ttBeauty=true,ttRotate=0,ttTimerOn=false,ttRecording=false,teleSpeed=1;
 function setSpeed(s,btn){teleSpeed=s;['sp05Btn','sp10Btn','sp15Btn','sp20Btn'].forEach(id=>$(id).classList.remove('active'));if(btn)btn.classList.add('active');}
 function setZoom(z){ttZoom=z;$('zoom05Btn').style.background=z===0.5?'#fff':'rgba(0,0,0,.55)';$('zoom05Btn').style.color=z===0.5?'#111':'#fff';$('zoom10Btn').style.background=z===1?'#fff':'rgba(0,0,0,.55)';$('zoom10Btn').style.color=z===1?'#111':'#fff';if(camStream)drawTTFrame($('camVideo'),$('lines').value);}
 const ttCv=$('ttCanvas'),ttCtx=ttCv.getContext('2d');
 function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}}
-async function startCamera(facing){stopCam();camFacing=facing||camFacing;try{try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing,width:{ideal:VID_W},height:{ideal:VID_H}},audio:true});}catch(e){camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true});}let v=$('camVideo');v.srcObject=camStream;await v.play().catch(()=>{});await new Promise(res=>{if(v.videoWidth>0)res();else v.onloadedmetadata=()=>res()});$('ttCam').style.display='block';ttZoom=0.5;setZoom(0.5);try{let track=camStream.getVideoTracks()[0];let caps=track.getCapabilities&&track.getCapabilities();if(caps&&caps.zoom){let z=Math.max(caps.zoom.min,Math.min(0.5,caps.zoom.max));await track.applyConstraints({advanced:[{zoom:z}]});}}catch(e){}$('camStartBtn').textContent='Камера қосылды ✅ Ержан дайын!';if(v.videoWidth>v.videoHeight&&ttRotate===0)ttRotate=90;if(window.ttPreview)clearInterval(window.ttPreview);window.ttPreview=setInterval(()=>{if(camStream&&!$('ttCam').hidden&&!ttRecording)drawTTFrame($('camVideo'),$('lines').value);},33);}catch(e){alert('Камераға рұқсат беріңіз! '+e.message)}}
+async function startCamera(facing){stopCam();camFacing=facing||camFacing;try{try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing,width:{ideal:720},height:{ideal:1280}},audio:true});}catch(e){camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true});}let v=$('camVideo');v.srcObject=camStream;await v.play().catch(()=>{});await new Promise(res=>{if(v.videoWidth>0)res();else v.onloadedmetadata=()=>res()});$('ttCam').style.display='block';ttZoom=0.5;setZoom(0.5);try{let track=camStream.getVideoTracks()[0];let caps=track.getCapabilities&&track.getCapabilities();if(caps&&caps.zoom){let z=Math.max(caps.zoom.min,Math.min(0.5,caps.zoom.max));await track.applyConstraints({advanced:[{zoom:z}]});}}catch(e){}$('camStartBtn').textContent='Камера қосылды ✅ Ержан дайын!';if(v.videoWidth>v.videoHeight&&ttRotate===0)ttRotate=90;if(window.ttPreview)clearInterval(window.ttPreview);window.ttPreview=setInterval(()=>{if(camStream&&!ttRecording)drawTTFrame($('camVideo'),$('lines').value);},33);}catch(e){alert('Камераға рұқсат беріңіз! '+e.message)}}
 function flipCam(){camFacing=camFacing==='user'?'environment':'user';startCamera(camFacing);}
 function toggleBeauty(){ttBeauty=!ttBeauty;$('ttBeautyBtn').classList.toggle('active',ttBeauty);}
 function rotateCam(){ttRotate=(ttRotate+90)%360;if(camStream)drawTTFrame($('camVideo'),$('lines').value);}
 function toggleTimer(){ttTimerOn=!ttTimerOn;$('ttTimerBtn').classList.toggle('active',ttTimerOn);$('ttTimerBtn').textContent=ttTimerOn?'⏱ 3s':'⏱';}
-function drawTTFrame(video,teleText){let vw=video.videoWidth||VID_W,vh=video.videoHeight||VID_H;if(!vw||!vh)return;let x=ttCtx,W=VID_W,H=VID_H;x.fillStyle='#000';x.fillRect(0,0,W,H);let isRot=(ttRotate===90||ttRotate===270);let ew=isRot?vh:vw,eh=isRot?vw:vh;x.save();if(ttBeauty)x.filter='brightness(1.15) contrast(1.05) saturate(1.12)';else x.filter='none';x.translate(W/2,H/2);if(ttRotate)x.rotate(ttRotate*Math.PI/180);let coverScale=Math.max(W/ew,H/eh);let scale=coverScale*ttZoom;x.drawImage(video,-vw*scale/2,-vh*scale/2,vw*scale,vh*scale);x.restore();x.filter='none';if(teleText&&teleText.trim()){let allWords=teleText.split(/\s+/).filter(Boolean);let total=getTotalSec();let elapsed=ttRecording?(Date.now()-camStartTime)/1000:0;let prog=total?Math.max(0,Math.min(1,(elapsed*teleSpeed)/total)):0;let curWordIdx=Math.min(Math.floor(prog*allWords.length),allWords.length-1);let chunkIdx=Math.floor(curWordIdx/10);let chunkWords=allWords.slice(chunkIdx*10,chunkIdx*10+10);let wordInChunk=curWordIdx-chunkIdx*10;let fs=Math.round(W*0.055);let lines2=[],curLine=[],curW=0;chunkWords.forEach((w,wi)=>{x.font='bold '+fs+'px system-ui';let ww=x.measureText(w+' ').width;if(curW+ww>W*0.82&&curLine.length){lines2.push(curLine);curLine=[];curW=0;}curLine.push({txt:w,idx:wi});curW+=ww;});if(curLine.length)lines2.push(curLine);let boxH=lines2.length*fs*1.4+fs*1.1;let boxY=H-boxH-H*0.28;x.fillStyle='#FFFFFF';x.fillRect(W*0.037,boxY,W*0.926,boxH);x.textAlign='center';x.textBaseline='middle';lines2.forEach((line,li)=>{let totalW=line.reduce((s,it)=>{x.font='bold '+fs+'px system-ui';return s+x.measureText(it.txt+' ').width;},0);let cx=W/2-totalW/2;line.forEach(it=>{x.font='bold '+fs+'px system-ui';let ww=x.measureText(it.txt+' ').width;if(it.idx<wordInChunk)x.fillStyle='#111111';else if(it.idx===wordInChunk)x.fillStyle='#FF3B30';else x.fillStyle='#888888';x.textAlign='left';x.fillText(it.txt,cx,boxY+fs*1.1+li*fs*1.4);cx+=ww;});});}}
-if($('ttCam')){$('ttCam').addEventListener('dblclick',()=>{camFacing=camFacing==='user'?'environment':'user';startCamera(camFacing);});let lastPinch=0;$('ttCam').addEventListener('touchmove',(e)=>{if(e.touches.length===2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lastPinch){ttZoom=Math.min(1,Math.max(0.5,ttZoom+(d-lastPinch)/200));setZoom(ttZoom===0.5?0.5:1);}lastPinch=d;}},{passive:true});$('ttCam').addEventListener('touchend',()=>{lastPinch=0;});}
-async function startTTRecording(){let lines=splitTeleprompter($('lines').value);if(!lines.length){alert('Алдымен суфлер мәтінін жазыңыз!');$('lines').focus();return}if(!camStream){alert('Алдымен Камераны қосу бас!');return}if(ttTimerOn){let tEl=$('ttTimer');tEl.style.display='block';for(let n=3;n>=1;n--){tEl.textContent=n;await new Promise(r=>setTimeout(r,700));}tEl.style.display='none';}let totalSec=getTotalSec();let secPerLine=totalSec/lines.length;camParts=[];let mime=getMime();let canvasStream=ttCv.captureStream(30);let at=camStream.getAudioTracks()[0];if(at)canvasStream.addTrack(at);camRec=new MediaRecorder(canvasStream,{mimeType:mime,videoBitsPerSecond:VID_BITRATE});camRec.ondataavailable=e=>{if(e.data.size)camParts.push(e.data)};camRec.onstop=()=>{if(camDrawTimer)clearInterval(camDrawTimer);ttRecording=false;$('ttRecBtn').classList.remove('rec');$('ttRecBtn').textContent='●';$('camStopBtn').disabled=true;finishVideo(camParts,camRec.mimeType);};ttRecording=true;camStartTime=Date.now();drawTTFrame($('camVideo'),$('lines').value);camRec.start(250);$('ttRecBtn').classList.add('rec');$('ttRecBtn').textContent='■';$('camStopBtn').disabled=false;camDrawTimer=setInterval(()=>{drawTTFrame($('camVideo'),$('lines').value);},33);camTimer=setInterval(()=>{let el=(Date.now()-camStartTime)/1000;$('progBar').style.width=Math.min(100,Math.floor(el/totalSec*100))+'%';if(el>=totalSec){clearInterval(camTimer);camRec.stop();$('progBar').style.width='100%'}},200);}
+function drawTTFrame(video,teleText){let vw=video.videoWidth||720,vh=video.videoHeight||1280;if(!vw||!vh)return;let x=ttCtx,W=720,H=1280;x.fillStyle='#000';x.fillRect(0,0,W,H);let isRot=(ttRotate===90||ttRotate===270);let ew=isRot?vh:vw,eh=isRot?vw:vh;x.save();if(ttBeauty)x.filter='brightness(1.15) contrast(1.05) saturate(1.12)';else x.filter='none';x.translate(W/2,H/2);if(ttRotate)x.rotate(ttRotate*Math.PI/180);let coverScale=Math.max(W/ew,H/eh);let scale=coverScale*ttZoom;x.drawImage(video,-vw*scale/2,-vh*scale/2,vw*scale,vh*scale);x.restore();x.filter='none';if(teleText&&teleText.trim()){let allWords=teleText.split(/\s+/).filter(Boolean);let total=getTotalSec();let elapsed=ttRecording?(Date.now()-camStartTime)/1000:0;let prog=total?Math.max(0,Math.min(1,(elapsed*teleSpeed)/total)):0;let curWordIdx=Math.min(Math.floor(prog*allWords.length),allWords.length-1);let chunkIdx=Math.floor(curWordIdx/10);let chunkWords=allWords.slice(chunkIdx*10,chunkIdx*10+10);let wordInChunk=curWordIdx-chunkIdx*10;let fs=Math.round(W*0.055);let lines2=[],curLine=[],curW=0;chunkWords.forEach((w,wi)=>{x.font='bold '+fs+'px system-ui';let ww=x.measureText(w+' ').width;if(curW+ww>W*0.82&&curLine.length){lines2.push(curLine);curLine=[];curW=0;}curLine.push({txt:w,idx:wi});curW+=ww;});if(curLine.length)lines2.push(curLine);let boxH=lines2.length*fs*1.4+fs*1.1;let boxY=H-boxH-H*0.28;x.fillStyle='#FFFFFF';x.fillRect(W*0.037,boxY,W*0.926,boxH);x.textAlign='center';x.textBaseline='middle';lines2.forEach((line,li)=>{let totalW=line.reduce((s,it)=>{x.font='bold '+fs+'px system-ui';return s+x.measureText(it.txt+' ').width;},0);let cx=W/2-totalW/2;line.forEach(it=>{x.font='bold '+fs+'px system-ui';let ww=x.measureText(it.txt+' ').width;if(it.idx<wordInChunk)x.fillStyle='#111111';else if(it.idx===wordInChunk)x.fillStyle='#FF3B30';else x.fillStyle='#888888';x.textAlign='left';x.fillText(it.txt,cx,boxY+fs*1.1+li*fs*1.4);cx+=ww;});});}}
+if($('ttCam')){$('ttCam').addEventListener('dblclick',()=>{camFacing=camFacing==='user'?'environment':'user';startCamera(camFacing);});}
+async function startTTRecording(){let lines=splitTeleprompter($('lines').value);if(!lines.length){alert('Алдымен суфлер мәтінін жазыңыз!');$('lines').focus();return}if(!camStream){alert('Алдымен Камераны қосу бас!');return}if(ttTimerOn){let tEl=$('ttTimer');tEl.style.display='block';for(let n=3;n>=1;n--){tEl.textContent=n;await new Promise(r=>setTimeout(r,700));}tEl.style.display='none';}let totalSec=getTotalSec();camParts=[];let mime=getMime();let canvasStream=ttCv.captureStream(30);let at=camStream.getAudioTracks()[0];if(at)canvasStream.addTrack(at);camRec=new MediaRecorder(canvasStream,{mimeType:mime,videoBitsPerSecond:2500000});camRec.ondataavailable=e=>{if(e.data.size)camParts.push(e.data)};camRec.onstop=()=>{if(camDrawTimer)clearInterval(camDrawTimer);ttRecording=false;$('ttRecBtn').classList.remove('rec');$('ttRecBtn').textContent='●';$('camStopBtn').disabled=true;finishVideo(camParts,camRec.mimeType);};ttRecording=true;camStartTime=Date.now();drawTTFrame($('camVideo'),$('lines').value);camRec.start(250);$('ttRecBtn').classList.add('rec');$('ttRecBtn').textContent='■';$('camStopBtn').disabled=false;camDrawTimer=setInterval(()=>{drawTTFrame($('camVideo'),$('lines').value);},33);camTimer=setInterval(()=>{let el=(Date.now()-camStartTime)/1000;$('progBar').style.width=Math.min(100,Math.floor(el/totalSec*100))+'%';if(el>=totalSec){clearInterval(camTimer);camRec.stop();$('progBar').style.width='100%'}},200);}
 function toggleRec(){if(ttRecording){clearInterval(camTimer);if(camDrawTimer)clearInterval(camDrawTimer);camRec.stop();}else{startTTRecording();}}
 function stopRec(){if(camRec&&camRec.state!=='inactive'){clearInterval(camTimer);if(camDrawTimer)clearInterval(camDrawTimer);camRec.stop();$('camStopBtn').disabled=true;}}
-function saveVideo(){if(!blob)return;let a=document.createElement('a');a.href=url;a.download='aua-studio-'+VID_W+'x'+VID_H+'.'+ext;a.click();}
+function saveVideo(){if(!blob)return;let a=document.createElement('a');a.href=url;a.download='aua-studio-720x1280.'+ext;a.click();}
 let history=[];try{history=JSON.parse(localStorage.getItem('aua_tt_stats')||'[]')}catch(e){}
 function showHistory(){if(!history.length){$('history').textContent='Әзірге нәтиже жоқ.';return}$('history').innerHTML='Соңғы нәтижелер:<br>'+history.slice().reverse().map(h=>'<div style="border-top:1px solid #303744;padding:8px 0">'+h.name+'<br>'+h.v+' қаралым | '+h.l+' лайк | '+h.c+' пікір | '+h.s+' бөлісу</div>').join('');}
 showHistory();
@@ -227,33 +238,106 @@ async function saveStats(){let name=$('videoName').value.trim();if(!name){$('vid
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-const host=document.getElementById('office');const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c0e13);scene.fog=new THREE.Fog(0x0c0e13,9,20);
-const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,5.8,10.5);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.prepend(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,1.3,0);controls.minDistance=7;controls.maxDistance=15;controls.maxPolarAngle=Math.PI/2.05;
-scene.add(new THREE.HemisphereLight(0xcbd8ef,0x382a18,2.1));const key=new THREE.DirectionalLight(0xffdfaa,3);key.position.set(4,8,5);key.castShadow=true;scene.add(key);const rim=new THREE.PointLight(0xd39c43,30,14);rim.position.set(-4,3,2);scene.add(rim);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0x17191d,roughness:.65,metalness:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(4.2,.025,8,100),new THREE.MeshBasicMaterial({color:0x9c7538}));ring.rotation.x=Math.PI/2;ring.position.y=.01;scene.add(ring);
-const gold=new THREE.MeshStandardMaterial({color:0xb78a43,metalness:.7,roughness:.28});const dark=new THREE.MeshStandardMaterial({color:0x202631,metalness:.35,roughness:.5});const skin=new THREE.MeshStandardMaterial({color:0xd0a17d,roughness:.8});const hair=new THREE.MeshStandardMaterial({color:0x211b18,roughness:.9});
-const avatars=[];
-function capsule(parent,geo,mat,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m;}
-for(let i=0;i<5;i++){const g=new THREE.Group();const angle=(i-2)*.48;g.position.set(Math.sin(angle)*2.8,0,Math.cos(angle)*1.5-.3);g.rotation.y=-angle*.7;scene.add(g);
-capsule(g,new THREE.CylinderGeometry(.34,.42,.8,20),dark,0,.85,0);
-capsule(g,new THREE.SphereGeometry(.29,24,20),skin,0,1.55,0,1,1.12,.92);
-capsule(g,new THREE.SphereGeometry(.30,20,16,0,Math.PI*2,0,Math.PI*.55),hair,0,1.68,-.015,1,1,.95);
-capsule(g,new THREE.SphereGeometry(.055,12,10),skin,-.3,1.5,0,.7,1,1);capsule(g,new THREE.SphereGeometry(.055,12,10),skin,.3,1.5,0,.7,1,1);
-capsule(g,new THREE.BoxGeometry(.22,.08,.06),gold,0,1.18,.29);
-capsule(g,new THREE.CylinderGeometry(.07,.09,.56,12),skin,-.42,.83,.03,1,1,1);capsule(g,new THREE.CylinderGeometry(.07,.09,.56,12),skin,.42,.83,.03,1,1,1);
-capsule(g,new THREE.CylinderGeometry(.38,.4,.12,24),gold,0,.35,-.1);avatars.push(g);
-const orb=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),new THREE.MeshBasicMaterial({color:0xf0c66e}));orb.position.set(0,2.05,0);g.add(orb);
+const host=document.getElementById('office');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0c0e13); scene.fog=new THREE.Fog(0x0c0e13,9,22);
+const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100); camera.position.set(0,6,11);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; host.prepend(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.target.set(0,1.2,0); controls.minDistance=7; controls.maxDistance=15; controls.maxPolarAngle=Math.PI/2.05;
+scene.add(new THREE.HemisphereLight(0xcbd8ef,0x382a18,2.2));
+const key=new THREE.DirectionalLight(0xffdfaa,3); key.position.set(4,8,5); key.castShadow=true; scene.add(key);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(7.5,64),new THREE.MeshStandardMaterial({color:0x1a1d24,roughness:.7})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(4.4,.03,8,100),new THREE.MeshBasicMaterial({color:0x9c7538})); ring.rotation.x=Math.PI/2; ring.position.y=.01; scene.add(ring);
+const back=new THREE.Mesh(new THREE.BoxGeometry(11,3.2,.2),new THREE.MeshStandardMaterial({color:0x141923})); back.position.set(0,1.6,-4.2); scene.add(back);
+function box(w,h,d,color,x,y,z,emissive=0){ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:emissive?0.6:0})); m.position.set(x,y,z); m.castShadow=true; scene.add(m); return m; }
+function label(text,x,y,z,color='#f4d58a'){
+  const c=document.createElement('canvas'); c.width=256; c.height=80; const g=c.getContext('2d'); g.fillStyle='rgba(0,0,0,0.7)'; g.fillRect(0,0,256,80); g.fillStyle=color; g.font='bold 42px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,128,42);
+  const tex=new THREE.CanvasTexture(c); const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.45),new THREE.MeshBasicMaterial({map:tex,transparent:true})); m.position.set(x,y,z); scene.add(m); return m;
 }
-const desk=new THREE.Mesh(new THREE.BoxGeometry(7,.16,1.5),new THREE.MeshStandardMaterial({color:0x29251f,metalness:.5,roughness:.4}));desk.position.set(0,.65,-.8);desk.castShadow=true;scene.add(desk);
-for(let i=0;i<5;i++){const mon=new THREE.Mesh(new THREE.BoxGeometry(.7,.48,.045),new THREE.MeshStandardMaterial({color:0x17222a,emissive:0x173c49,emissiveIntensity:.7,metalness:.5}));mon.position.set((i-2)*1.15,.98,-1.25);scene.add(mon);const stand=new THREE.Mesh(new THREE.BoxGeometry(.08,.25,.08),gold);stand.position.set((i-2)*1.15,.82,-1.25);scene.add(stand);}
-const back=new THREE.Mesh(new THREE.BoxGeometry(8,2.8,.12),new THREE.MeshStandardMaterial({color:0x141923,metalness:.4,roughness:.5}));back.position.set(0,2.2,-3);scene.add(back);
-for(let i=0;i<3;i++){const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.9),new THREE.MeshBasicMaterial({color:[0x19313a,0x302619,0x182d27][i]}));panel.position.set((i-1)*2,2.25,-2.92);scene.add(panel);}
-let active=0;window.selectAvatar=(idx)=>{active=idx;avatars.forEach((a,i)=>{a.scale.setScalar(i===idx?1.08:1);});camera.position.x=(idx-2)*.65;controls.update();};
-function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}new ResizeObserver(resize).observe(host);
-function animate(){requestAnimationFrame(animate);avatars.forEach((a,i)=>{a.position.y=Math.sin(Date.now()*.0015+i)*.025;});controls.update();renderer.render(scene,camera);}animate();
+box(7,.16,1.5,0x29251f,0,.65,-.8);
+for(let i=0;i<5;i++){ const mon=new THREE.Mesh(new THREE.BoxGeometry(.7,.48,.045),new THREE.MeshStandardMaterial({color:0x17222a,emissive:0x173c49,emissiveIntensity:.7})); mon.position.set((i-2)*1.15,.98,-1.25); scene.add(mon); }
+box(.7,1.1,.7,0x3a7bd5,-5.2,.55,1.5); box(.5,.2,.5,0x9fd8ff,-5.2,1.2,1.5); label('💧 СУ',-5.2,2,1.5,'#9fd8ff');
+box(.9,1,.8,0x6b4423,5.2,.5,1.5); box(.3,.35,.3,0x111111,5.2,1.2,1.5); label('☕ КОФЕ',5.2,2,1.5,'#f4d58a');
+const win=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),new THREE.MeshBasicMaterial({color:0x87CEEB})); win.position.set(-3.5,2,-4.05); scene.add(win); label('🪟 ДЕМАЛУ',-3.5,3.1,-4,'#a7e8ff');
+box(1.4,2.2,.2,0x8B5CF6,4.8,1.1,-3.8); label('🚽 ТУАЛЕТ',4.8,2.6,-3.8,'#d8b4fe');
+box(2,.5,1,0x2d4a3e,0,.25,3.2); label('🛋️ ДЕМАЛУ',0,1,3.2,'#79c99b');
+const names=['Айсұлтан','Мөлдір','Ержан','笑笑','Медина'];
+const colors=[0xFFD400,0xFF6B9D,0x3a7bd5,0xFF8C00,0x8B5CF6];
+const skinMat=new THREE.MeshStandardMaterial({color:0xd0a17d,roughness:.8});
+const hairMat=new THREE.MeshStandardMaterial({color:0x211b18,roughness:.9});
+const avatars=[];
+const stations={ desk:[[-2.3,0.2],[-1.15,0.2],[0,0.2],[1.15,0.2],[2.3,0.2]], water:[-5.2,1.5], coffee:[5.2,1.5], window:[-3.5,-2.8], toilet:[4.8,-2.8], sofa:[0,3.2] };
+for(let i=0;i<5;i++){
+  const g=new THREE.Group();
+  const bodyMat=new THREE.MeshStandardMaterial({color:colors[i],roughness:.6});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.32,.4,.8,16),bodyMat); body.position.y=.85; body.castShadow=true; g.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.29,20,16),skinMat); head.position.y=1.55; head.castShadow=true; g.add(head);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.30,16,12,0,Math.PI*2,0,Math.PI*.55),hairMat); hair.position.y=1.68; g.add(hair);
+  const legL=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,8),skinMat); legL.position.set(-.15,.25,0); g.add(legL);
+  const legR=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,8),skinMat); legR.position.set(.15,.25,0); g.add(legR);
+  const c=document.createElement('canvas'); c.width=128; c.height=128; const ctx=c.getContext('2d');
+  const tex=new THREE.CanvasTexture(c);
+  const bubble=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:tex,transparent:true})); bubble.position.set(0,2.3,0); g.add(bubble);
+  g.position.set(stations.desk[i][0],0,stations.desk[i][1]);
+  g.rotation.y=Math.PI;
+  scene.add(g);
+  avatars.push({g,legL,legR,bubble,ctx,tex,canvas:c,state:'work',target:null,wait:Math.random()*4000+2000,emoji:'💻',name:names[i]});
+}
+function setBubble(av,emoji){
+  const ctx=av.ctx; ctx.clearRect(0,0,128,128); ctx.fillStyle='white'; ctx.beginPath(); ctx.roundRect(14,14,100,80,20); ctx.fill();
+  ctx.fillStyle='black'; ctx.font='44px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(emoji,64,54);
+  av.tex.needsUpdate=true;
+}
+avatars.forEach(av=>setBubble(av,'💻'));
+function pickNewTask(av){
+  const r=Math.random(); let task,pos;
+  if(r<0.45){ task='work'; pos=stations.desk[avatars.indexOf(av)]; }
+  else if(r<0.60){ task='water'; pos=stations.water; }
+  else if(r<0.75){ task='coffee'; pos=stations.coffee; }
+  else if(r<0.85){ task='window'; pos=stations.window; }
+  else if(r<0.93){ task='toilet'; pos=stations.toilet; }
+  else { task='sofa'; pos=stations.sofa; }
+  av.state=task; av.target={x:pos[0],z:pos[1]};
+  const map={work:'💻',water:'💧',coffee:'☕',window:'🪟',toilet:'🚽',sofa:'😴'};
+  av.emoji=map[task]; setBubble(av,av.emoji);
+  if(task==='work') av.g.rotation.y=Math.PI;
+}
+let lastTime=Date.now();
+window.selectAvatar=(idx)=>{ avatars.forEach((a,i)=>{ a.g.scale.setScalar(i===idx?1.12:1); }); };
+function animate(){
+  requestAnimationFrame(animate);
+  const now=Date.now(); const dt=Math.min(50,now-lastTime); lastTime=now;
+  avatars.forEach((av,i)=>{
+    const g=av.g;
+    if(av.target){
+      const dx=av.target.x-g.position.x, dz=av.target.z-g.position.z;
+      const dist=Math.hypot(dx,dz);
+      if(dist>0.15){
+        const speed=0.025;
+        g.position.x+=dx/dist*speed; g.position.z+=dz/dist*speed;
+        g.rotation.y=Math.atan2(dx,dz);
+        const s=Math.sin(now*0.02+i)*0.3; av.legL.rotation.x=s; av.legR.rotation.x=-s;
+        g.position.y=Math.abs(Math.sin(now*0.02+i))*0.05;
+      } else {
+        av.target=null; av.legL.rotation.x=0; av.legR.rotation.x=0; g.position.y=0;
+        av.wait=2500+Math.random()*3500;
+        if(av.state==='water') setBubble(av,'💧🥤');
+        if(av.state==='coffee') setBubble(av,'☕😋');
+        if(av.state==='window') setBubble(av,'🪟😌');
+        if(av.state==='toilet') setBubble(av,'🚽😅');
+        if(av.state==='sofa') setBubble(av,'😴💤');
+        if(av.state==='work') setBubble(av,'💻');
+      }
+    } else {
+      av.wait-=dt;
+      g.position.y=Math.sin(now*0.002+i)*0.02;
+      if(av.wait<=0) pickNewTask(av);
+    }
+    av.bubble.lookAt(camera.position);
+  });
+  controls.update(); renderer.render(scene,camera);
+}
+animate();
+new ResizeObserver(()=>{ const w=host.clientWidth,h=host.clientHeight; camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); }).observe(host);
 </script>
 </body>
 </html>
