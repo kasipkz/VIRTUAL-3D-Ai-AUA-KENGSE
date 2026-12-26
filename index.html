@@ -68,8 +68,8 @@ nav button{background:none;border:0;color:#c6c9d0;font-size:10px;font-weight:800
 <section class="panel" id="secIdea"><h3>🎯 Видео тақырыбы</h3><p class="sub">Бос қалдырсаң, Айсұлтан өзі табады 💡</p>
 <div class="topicRow"><input id="topic" placeholder="Тақырып жазыңыз..." oninput="showAudience()"><button class="mic" id="micBtn" onclick="listenTopic()">🎤</button></div>
 <div class="audChip" id="audChip"></div>
-<select class="sel" id="styleSel"><option value="">🎭 Сценарий стилі: Авто (60 стиль)</option></select>
-<select class="sel" id="montageSel"><option value="">🎬 Монтаж стилі: Авто (75 стиль)</option></select>
+<select class="sel" hidden id="styleSel"><option value="">🎭 Сценарий стилі: Авто (60 стиль)</option></select>
+<select class="sel" hidden id="montageSel"><option value="">🎬 Монтаж стилі: Авто (75 стиль)</option></select>
 <button class="big go" id="go" onclick="run()">👥 Команда, өздерің жасаңдар!</button>
 <button class="big fire" id="go3" onclick="run3()">🔥 Бүгінгі 3 видеоны жасаңдар!</button>
 <button class="big" style="background:#334155" onclick="testAI()">🔍 AI тексеру</button></section>
@@ -87,11 +87,10 @@ nav button{background:none;border:0;color:#c6c9d0;font-size:10px;font-weight:800
 <div class="row"><button class="btn" onclick="copyCap()">📋 Атау+сипаттама көшіру</button><button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button></div></div>
 <div id="queue"></div></section>
 <section class="panel" id="secBg"><h3>🖼️ AI ФОН ЖАСАУ</h3><p class="sub" id="bgStatus">Фон жасау үшін төлем коды және Worker-де Workers AI байланысы керек.</p>
-<select class="sel" id="bgStyle"></select>
+<select class="sel" hidden id="bgStyle"></select>
 <select class="sel" id="bgFormat"><option value="720x1280">TikTok / Reels / Shorts 9:16</option><option value="1280x720">YouTube 16:9</option><option value="1080x1080">Instagram 1:1</option></select>
 <label class="check"><input type="checkbox" id="bgAuto" checked>Видео жасағанда фонды өзі жасасын</label>
 <div class="row"><button class="btn gold" onclick="bgMake(this)">✨ AI фон жасау</button><button class="btn" onclick="bgMake(this)">➕ Тағы фон жасау</button></div>
-<div class="row"><button class="btn red" onclick="bgStyle.selectedIndex=(bgStyle.selectedIndex+1)%bgStyle.length">🎨 Стильді өзгерту</button><button class="btn red" onclick="bgPick(this)">🤖 Автоматты таңдау</button></div>
 <div id="bgLib" class="bgLib"></div>
 <div class="row"><button class="btn" onclick="bgSave()">💾 Фонды сақтау</button><button class="btn green" onclick="bgSend()">🎬 Монтажға жіберу</button></div></section>
 <section class="panel" id="secCam"><h3>📸 Камера — Ержан</h3><p class="sub">TikTok камерасы: суфлер, таймер, әрлеу.</p>
@@ -320,41 +319,33 @@ function approve(){after.style.display='block';showStage(3,true);
 async function copyCap(){try{await navigator.clipboard.writeText(R.publish);alert('Көшірілді!')}catch(e){prompt('Көшіріп ал:',R.publish)}}
 function dl(){let b=new Blob([pack.textContent],{type:'text/plain'}),a=document.createElement('a');
  a.href=URL.createObjectURL(b);a.download='aua-kontent.txt';a.click();}
-const BG=[['Қара-алтын Luxury','dark black silk with subtle gold edges'],['Изумруд жасыл','deep emerald velvet, soft shadows'],['Көк неон','dark navy room, soft blue neon glow at the edges'],['Күлгін ғарыш','dark purple night sky and nebula'],['Кинематографиялық','dark cinematic landscape, fog, warm horizon'],['Алтын бөлшектер','dark background, golden bokeh particles'],['Жарық сәулелері','mountain sunrise, soft light rays'],['Романтикалық','warm pink bokeh, rose petals at the edges'],['Қазақы ою-өрнек','dark turquoise with Kazakh koshkar muiiz ornament as a thin gold frame'],['Драмалық түтін','black background, slow red and grey smoke']];
-bgStyle.innerHTML=BG.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('');
 let bgItems=[],bgCur=null,montageBg=[],bgScene='';
 const bgDb=new Promise((res,rej)=>{const q=indexedDB.open('aua_bg',1);q.onupgradeneeded=()=>q.result.createObjectStore('b',{autoIncrement:true});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});
 function bgShow(){bgLib.innerHTML='';bgItems.slice().reverse().forEach(it=>{const im=new Image();im.src=it.url;im.className=it===bgCur?'on':'';im.onclick=()=>{bgCur=it;bgShow();};bgLib.appendChild(im);});}
 function bgAdd(blob){const it={blob,url:URL.createObjectURL(blob)};bgItems.push(it);bgCur=it;bgShow();return it;}
 bgDb.then(d=>{const q=d.transaction('b').objectStore('b').getAll();q.onsuccess=()=>{q.result.forEach(bgAdd);};}).catch(()=>{});
-const BGSETS=[[/қайғы|жоғалт|мұң|көз жас/i,[9,4,3]],[/махаббат|сүй|жүрек|отбасы/i,[7,5,3]],[/бизнес|кәсіп|ақша|сату|клиент/i,[0,1,2]],[/тарих|хан|батыр|ежелгі|дәстүр/i,[8,4,0]],[/мақсат|жеңіс|алға|арман|табыс/i,[6,5,4]],[/қызық|оқиға|құпия|тренд|телефон/i,[2,3,9]]];
-function bgSet(t){const f=BGSETS.find(x=>x[0].test(t));return f?f[1]:[0,1,3,6,4];}
-let bgTurn=Math.floor(Math.random()*60);
-function bgGuess(t){const a=bgSet(t);return a[bgTurn++%a.length];}
-async function bgPick(btn){const t=(R.voice||topic.value||lines.value).slice(0,900);if(btn)btn.disabled=true;bgScene='';
- try{const o=await ai('Мәтін: '+t+'\nОсыған фон таңда. Жауапты тек бір жолда бер: стиль нөмірі|фон көрінісінің ағылшынша қысқа сипаттамасы. Қайғылыға қараңғы, тыныш фон. Стильдер: '+BG.map((b,i)=>i+'='+b[0]).join(', '));
-  const [n,d]=o.split('\n')[0].split('|');const i=parseInt(String(n).replace(/\D/g,''),10);bgStyle.value=BG[i]?i:bgGuess(t);bgScene=(d||'').trim();
- }catch(e){bgStyle.value=bgGuess(t);}
- bgStatus.textContent='Таңдалған стиль: '+BG[bgStyle.value][0];if(btn)btn.disabled=false;}
-async function bgGen(){const v=['wide view','close-up texture','side lighting from left','light from above','layered depth','soft focus','diagonal composition','low angle','symmetrical composition','misty atmosphere','glowing lower corners','minimal flat surface'];
- const prompt=`Background image, ${BG[bgStyle.value][1]}. ${bgScene}. ${v[Math.floor(Math.random()*v.length)]}. Empty calm space in the center for captions, high detail, no text, no letters, no logos, no watermark, no people faces.`;
+async function bgIdeas(n){const t=(R.voice||topic.value||lines.value).slice(0,900);
+ try{const o=await ai('Мәтін: '+t+'\nСен монтажерсің. Дайын шаблонсыз, осы мәтіннің мазмұны мен көңіл күйіне сай '+n+' түрлі фон ойлап тап. Әрқайсысының орны, түсі, жарығы бөлек болсын. Әр жолға тек бір ағылшынша сипаттама жаз, нөмірсіз.');
+  const a=o.split('\n').map(x=>x.replace(/^[-•*\d.)\s]+/,'').trim()).filter(x=>/^[A-Za-z]/.test(x)&&x.length>25);if(a.length)return a.slice(0,n);
+ }catch(e){}
+ return ['dark cinematic landscape with fog','deep blue neon glow','warm golden bokeh','mountain sunrise light rays'].sort(()=>Math.random()-.5).slice(0,n);}
+async function bgGen(desc){const v=['wide view','close-up texture','side lighting from left','light from above','layered depth','soft focus','diagonal composition','low angle','symmetrical composition','misty atmosphere','glowing lower corners','minimal flat surface'];
+ const prompt=`Background image: ${desc}. ${v[Math.floor(Math.random()*v.length)]}. Empty calm space in the center for captions, high detail, no text, no letters, no logos, no watermark, no people faces.`;
  const r=await fetch(W+'/bg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:myCode,prompt})});
  const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||'Worker фон жасамады, код '+r.status);
  const blob=await (await fetch('data:image/jpeg;base64,'+d.image)).blob();
  try{(await bgDb).transaction('b','readwrite').objectStore('b').add(blob);}catch(e){}
  return bgAdd(blob);}
 async function bgMake(btn){if(!await requirePremium())return;btn.disabled=true;bgStatus.textContent='Фон жасалып жатыр...';
- try{await bgGen();bgStatus.textContent='Фон дайын және кітапханаға сақталды.';}catch(e){bgStatus.textContent='⚠️ '+e.message;}btn.disabled=false;}
+ try{await bgGen((await bgIdeas(1))[0]);bgStatus.textContent='Фон дайын және кітапханаға сақталды.';}catch(e){bgStatus.textContent='⚠️ '+e.message;}btn.disabled=false;}
 function bgSave(){if(!bgCur)return alert('Алдымен фон жасаңыз');const a=document.createElement('a');a.href=bgCur.url;a.download='aua-fon.jpg';a.click();}
 function bgSend(){if(!bgCur)return alert('Алдымен фон жасаңыз');montageBg=[bgCur.blob];bgStatus.textContent='Бұл фон келесі видеоларға қойылады.';}
 async function bgBitmap(blob){const b=await createImageBitmap(blob),c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(b,0,0,16,16);
  const p=x.getImageData(4,4,8,8).data;let s=0;for(let i=0;i<p.length;i+=4)s+=.3*p[i]+.6*p[i+1]+.1*p[i+2];b.dim=Math.max(.05,Math.min(.55,s/64/255-.25));return b;}
 async function bgForVideo(){const own=window.bgPics&&bgPics.files.length;if(own)return;
  let list=montageBg;montageBg=[];
- if(!list.length&&bgAuto.checked){list=[];try{msg(3,'Фонды ойлап, жасап жатырмын 🖼️');await bgPick();
-   const t=R.voice||topic.value||lines.value,first=+bgStyle.value,styles=[first,...bgSet(t).filter(i=>i!==first),...BG.map((b,i)=>i).sort(()=>Math.random()-.5)];
-   const use=[...new Set(styles)].slice(0,4);
-   for(const i of use){bgStyle.value=i;list.push((await bgGen()).blob);bgScene='';}
+ if(!list.length&&bgAuto.checked){list=[];try{msg(3,'Фонды ойлап, жасап жатырмын 🖼️');
+   for(const d of await bgIdeas(4))list.push((await bgGen(d)).blob);
   }catch(e){bgStatus.textContent='⚠️ '+e.message;if(!list.length)msg(3,'AI фон шықпады, қарапайым фонмен жасаймын',true);}}
  if(list.length)userPhotos=await Promise.all(list.map(bgBitmap));}
 const ctx=cv.getContext('2d'),rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -371,7 +362,7 @@ async function directorPlan(parts){const cams=['жақындау','солға','
  try{let out=await Promise.race([ai(
 `Сен бас режиссерсің. Диктор мәтіні ${parts.length} көрініске бөлінген:
 ${parts.map((p,i)=>(i+1)+'. '+p).join('\n')}
-Әр көрініске мына 75 стильдің ішінен қолайлысын таңда: ${MONTAGE.join(', ')}
+Дайын шаблон қолданба. Әр көріністің мазмұнына қарай монтаж стилін өзің ойлап тап, атауы қазақша, 1-3 сөз.
 Әр жолды дәл былай жаз, басқа ештеңе жазба:
 КӨРІНІС|стиль аты|камера|ауысу
 Камера: жақындау, алыстау, солға, оңға, тұрақты. Ауысу: жұмсақ, жылжу, үлкею, жарқыл.`),
@@ -388,7 +379,7 @@ function draw(txt,p,scene,idx){const Wd=cv.width,H=cv.height;ctx.save();
  else if(scene.camera==='оңға')ctx.translate(p*46-46,0);
  let g=ctx.createLinearGradient(0,0,Wd,H);g.addColorStop(0,'#160a2e');g.addColorStop(.55,'#0b1b33');g.addColorStop(1,'#3b0f5e');
  ctx.fillStyle=g;ctx.fillRect(-80,-80,Wd+160,H+160);
- let im=userPhotos.length?userPhotos[idx%userPhotos.length]:agentImgs[idx%agentImgs.length];
+ let im=userPhotos.length?userPhotos[idx%userPhotos.length]:null;
  if(im&&(im.complete===undefined||im.complete)&&(im.naturalWidth||im.width)){
   const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
   const k=Math.max(Wd/iw,H/ih)*(1.05+p*.08);ctx.globalAlpha=.92;
