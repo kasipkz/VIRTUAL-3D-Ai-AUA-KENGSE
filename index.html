@@ -280,7 +280,7 @@ async function renderVideo(voiceText){
  cv.style.display='block';prog.style.display='block';
  for(let i=0;i<parts.length;i++){progBar.style.width=Math.round(i/parts.length*40)+'%';
   msg(3,'Дауыс жазып жатырмын: '+(i+1)+'/'+parts.length+' 🎤');
-  let r=await fetch(W+'/speak-video',{method:'POST',headers:{'Content-Type':'application/json'},
+  let r=await fetch(W+'/speak',{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({text:kkText(parts[i]).slice(0,190)})});
   if(!r.ok)throw new Error('дауыс алынбады, код '+r.status);
   audios.push(URL.createObjectURL(await r.blob()));}
