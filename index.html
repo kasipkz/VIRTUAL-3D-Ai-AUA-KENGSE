@@ -430,7 +430,7 @@ function draw(txt,p,scene,idx){const Wd=cv.width,H=cv.height;ctx.save();
  else if(scene.camera==='оңға')ctx.translate(p*46-46,0);
  let g=ctx.createLinearGradient(0,0,Wd,H);g.addColorStop(0,'#160a2e');g.addColorStop(.55,'#0b1b33');g.addColorStop(1,'#3b0f5e');
  ctx.fillStyle=g;ctx.fillRect(-80,-80,Wd+160,H+160);
- let im=userPhotos.length?userPhotos[idx%userPhotos.length]:agentImgs[idx%agentImgs.length];
+ let im=userPhotos.length?userPhotos[idx%userPhotos.length]:(scenePhotos.length?scenePhotos[idx%scenePhotos.length]:null);
  if(im&&(im.complete===undefined||im.complete)&&(im.naturalWidth||im.width)){
   const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
   const k=Math.max(Wd/iw,H/ih)*(1.05+p*.08);ctx.globalAlpha=.92;
@@ -466,12 +466,37 @@ function startMusic(ac,dest){let gain=ac.createGain();gain.gain.value=.1;gain.co
   o.connect(g);g.connect(gain);o.start();o.stop(ac.currentTime+.38);step++;},520);
  return ()=>clearInterval(timer);}
 let vid='',vidText='';
+
+let scenePhotos=[];
+// ⚠️ ЕСКЕРТУ монтажорға: ЖИ команданың (Айсұлтан, Мөлдір, Ержан, СяоСяо, Медина) фотоларын видеоға ҚОЛДАНБА!
+// Әр көрініске тақырыпқа сай суретті интернеттен өзің іздеп тап.
+async function fetchScenePhotos(parts){
+ scenePhotos=[];msg(3,'Команда фотоларын салмаймын! Тақырыпқа сай суретті интернеттен іздеп жатырмын 🔍');
+ let queries=[];
+ try{let out=await Promise.race([ai('Әр жолға ағылшынша 2-3 сөздік сурет іздеу сұрауын жаз, тек сұраулар, әрқайсысы бөлек жолда:\n'+parts.map((x,i)=>(i+1)+'. '+x).join('\n')),
+  new Promise((_,rej)=>setTimeout(()=>rej(new Error('уақыт')),15000))]);
+  queries=out.split('\n').map(x=>x.replace(/^[\d.\-\s]+/,'').trim()).filter(Boolean);
+ }catch(e){}
+ while(queries.length<parts.length)queries.push(TOPIC||'kazakhstan nature');
+ for(let i=0;i<parts.length;i++){
+  try{let r=await fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(queries[i])+'&page_size=6&size=large');
+   let d=await r.json();let urls=(d.results||[]).map(x=>x.url).filter(Boolean);
+   let loaded=null;
+   for(const u of urls){loaded=await new Promise(res=>{let im=new Image();im.crossOrigin='anonymous';
+     im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u;
+     setTimeout(()=>res(null),6000);});if(loaded)break;}
+   if(loaded)scenePhotos.push(loaded);
+  }catch(e){}
+ }
+ msg(3,scenePhotos.length?('Интернеттен '+scenePhotos.length+' сурет таптым! 🖼️'):'Сурет табылмады, әдемі фонмен жасаймын 🎨');
+}
 async function renderVideo(voiceText,paid){
  if(vidText!==voiceText){vidText=voiceText;vid=Date.now().toString(36)+Math.random().toString(36).slice(2);}
  let parts=chunks(voiceText),audios=[];userPhotos=[];
  if(window.bgPics&&bgPics.files.length)userPhotos=await Promise.all([...bgPics.files].map(f=>createImageBitmap(f)));
  showStage(3,true);msg(3,'Режиссер ретінде сценарийді талдап жатырмын 🎬');
  await bgForVideo();
+ if(!userPhotos.length)await fetchScenePhotos(parts);
  const [fw,fh]=bgFormat.value.split('x').map(Number);cv.width=fw;cv.height=fh;cv.style.aspectRatio=preview.style.aspectRatio=fw+'/'+fh;
  let plan=await directorPlan(parts);designName=plan.map(p=>p.style).join(' → ');
  msg(3,'Жоспар дайын: '+plan.length+' көрініс 🎬 '+plan[0].style);
