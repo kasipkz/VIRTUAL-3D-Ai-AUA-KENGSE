@@ -11,7 +11,6 @@ h1{font-size:19px;margin:0}h1 span{color:#60a5fa}.sub{color:#9ba1ad;font-size:12
 .hot{position:absolute;z-index:6;width:58px;height:58px;margin:-29px;border-radius:50%;border:3px solid transparent;background:transparent;cursor:pointer}
 .hot.on{border-color:#22c55e;box-shadow:0 0 0 6px #22c55e44,0 0 24px #22c55e;animation:bob .5s infinite alternate}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-#officeBubble{position:absolute;z-index:7;max-width:52%;background:#fff;color:#111;border-radius:16px;padding:9px 12px;font-size:13px;font-weight:800;transform:translate(-50%,-50%);display:none;box-shadow:0 8px 20px #0008}
 .ticker{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;background:#00000099;border:1px solid #ffffff33;border-radius:16px}
 .track{padding:8px 12px}.tmsg{font-size:15px;font-weight:800;text-shadow:0 2px 6px #000}.tmsg b{color:#f4d58a}.tmsg .w.on{color:#4ade80}
 .topicRow{display:flex;gap:8px;margin-top:14px}
@@ -49,11 +48,9 @@ select.sel,input.in{width:100%;background:#0b0f15;border:1px solid #343b47;borde
 <div class="sub">5 ЖИ көмекші бірге <b>● онлайн</b></div></div>
 <div class="credits">🎫 тегін</div></header>
 <div class="stage" id="stage"><img class="main" id="stageImg" src="office.jpg">
-<div id="officeBubble"></div>
 <div class="ticker"><div class="track" id="track"></div></div></div>
 <div class="topicRow"><input id="topic" placeholder="Тақырып жазыңыз...">
 <button id="go" onclick="run()">Жіберу ➤</button></div>
-<button class="big" style="background:#334155" onclick="testAI()">🔍 AI тексеру</button>
 <div class="calls">
 <div><button id="micBtn" onclick="listenTopic()">🎤</button><small>микрофон</small></div>
 <div><button onclick="startCamera()">📹</button><small>камера</small></div>
@@ -121,13 +118,9 @@ function kkNum(n){n=Number(n);if(n===0)return 'нөл';let o=[];
 function kkText(t){return cleanDisplay(t).replace(/TikTok/gi,'ТикТок').replace(/Instagram/gi,'Инстаграм').replace(/ WhatsApp/gi,'Уатсап')
  .replace(/(^|[^A-Za-z0-9#_-])(\d+)(?![A-Za-z0-9_])/g,(m,p,a)=>a.length>12?m:p+kkNum(a)).replace(/\s*%/g,' пайыз');}
 function showStage(i,sp){cur=i;
- pos.forEach((xy,j)=>document.getElementById('hot'+j).classList.toggle('on',j===i&&!!sp));
- officeBubble.style.left=Math.min(72,Math.max(28,pos[i][0]))+'%';
- officeBubble.style.top='20%';
- officeBubble.style.display=sp?'block':'none';
- if(sp)officeBubble.textContent=A[i].name+' сөйлеп тұр 🎤';}
+ pos.forEach((xy,j)=>document.getElementById('hot'+j).classList.toggle('on',j===i&&!!sp));}
 function msg(i,text){let clean=String(text).replace(/\s+/g,' ').trim();
- showStage(i,true);officeBubble.textContent=clean.slice(0,70);
+ showStage(i,true);
  const words=clean.split(' ');
  track.innerHTML='<span class="tmsg"><b>'+A[i].name+':</b> '+words.map(w=>'<span class="w">'+esc(w)+'</span>').join(' ')+'</span>';
  const spans=track.querySelectorAll('.w');let n=0;clearInterval(window._subTimer);
@@ -154,10 +147,6 @@ async function ai(t){let r=await fetch(W+'/',{method:'POST',headers:{'Content-Ty
   return d.candidates[0].content.parts.map(p=>p.text||'').join('').replace(/\*\*/g,'').trim();
  if(r.status===429)throw new Error('AI лимиті бітті');
  throw new Error('код '+r.status+': '+txt.slice(0,120));}
-async function testAI(){msg(0,'AI тексеріп жатырмын... 🔍');
- try{let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'Сәлем деп бір сөз жаз'})});
-  alert('Код: '+r.status+'\n\nЖауап:\n'+(await r.text()).slice(0,500));
- }catch(e){alert('Қосылу қатесі: '+e.message);}}
 const AUTO_TOPICS=['үйде ақша үнемдеудің оңай жолы',' WhatsApp чат ботпен клиент көбейту','телефонмен әдемі видео түсіру құпиясы','таңертең сергек оянудың жолы'];
 const FORMATS=[['❌ Қателіктер','Көп адам {t} кезінде мына қателіктерді қайталай береді.','Үш қателікті атап, түзетуін айт.'],
 ['🤔 Миф пен шындық','{t} туралы айтылатынның көбі миф екенін білесің бе?','Үш мифті атап, шындығын айт.'],
@@ -177,8 +166,7 @@ function fallback(i){const t=cleanDisplay(TOPIC);return [
  'Кадрлар жылдам ауысады. Әр сөйлемге үлкен субтитр. Фонға жеңіл музыка.',
  t+' 🔥 Соңына дейін қарадың ба? Пікір жаз!\n#қазақша #тикток #пайдалы #кеңес'][i];}
 async function ensureTopic(){TOPIC=cleanDisplay(topic.value.trim());
- if(!TOPIC){msg(0,'Тақырып жоқ па? Өзім ойлап табамын! 💡');
-  await speak(0,'Тақырып жоқ па? Өзім ойлап табамын!');
+ if(!TOPIC){await speak(0,'Тақырып жоқ па? Өзім ойлап табамын!');
   try{let t=await ai('TikTok-қа бүгін өтімді бір тақырып ұсын. Тек тақырыпты жаз, бір жол, тырнақшасыз.');
    TOPIC=cleanDisplay(t.split('\n')[0].replace(/^[-•\d.\s]+/,'').slice(0,80));
   }catch(e){TOPIC=AUTO_TOPICS[Math.floor(Math.random()*AUTO_TOPICS.length)];}}
@@ -186,7 +174,7 @@ async function ensureTopic(){TOPIC=cleanDisplay(topic.value.trim());
 async function run(){go.disabled=true;final.style.display='none';after.style.display='none';
  dlRow.style.display='none';preview.style.display='none';cv.style.display='none';
  await ensureTopic();pickStyle();
- msg(0,'Стиль: '+STYLE[0]+' 🎭');await speak(0,'Команда, тыңдаңдар! Мен идея таптым!');
+ await speak(0,'Команда, тыңдаңдар! Мен идея таптым!');
  let r={};
  try{let out=await ai('Тақырып: '+TOPIC+'. Стиль: '+STYLE[0]+'. Ілмек: '+hookText(TOPIC)+' Тапсырма: '+STYLE[2]+
  '\nTikTok видеоға нақты мазмұн жаз. Дәл мына белгілермен бөл:\n[ИДЕЯ]\nІлмектен басталатын 2 сөйлем.\n[ДАУЫС]\nДиктор мәтіні шамамен 380 сөз. Ілмек, қадамдар, мысалдар, қорытынды, пікір жазуға шақыру.\n[МОНТАЖ]\nМонтаж жоспары қысқа тізім.\n[ЖАРИЯЛАУ]\nTikTok атауы, сипаттама, 5 хэштег.');
@@ -258,7 +246,7 @@ function startMusic(ac,dest){let gain=ac.createGain();gain.gain.value=.1;gain.co
  return ()=>clearInterval(timer);}
 // ⚠️ ЖИ команда фотоларын видеоға ҚОЛДАНБА! Суретті интернеттен іздеп тап.
 async function fetchScenePhotos(parts){scenePhotos=[];
- msg(3,'Команда фотоларын салмаймын! Суретті интернеттен іздеп жатырмын 🔍');
+ msg(3,'Суретті интернеттен іздеп жатырмын 🔍');
  let queries=[];try{let out=await Promise.race([ai('Әр жолға ағылшынша 2-3 сөздік сурет іздеу сұрауын жаз, тек сұраулар:\n'+parts.map((x,i)=>(i+1)+'. '+x).join('\n')),new Promise((_,rej)=>setTimeout(()=>rej(0),15000))]);
  queries=out.split('\n').map(x=>x.replace(/^[\d.\-\s]+/,'').trim()).filter(Boolean);}catch(e){}
  while(queries.length<parts.length)queries.push(TOPIC||'kazakhstan nature');
@@ -314,7 +302,7 @@ async function makeVideo(){if(!R.voice){alert('Алдымен команда к�
  try{videoBlob=await renderVideo(R.voice);
   if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(videoBlob);
   preview.src=videoUrl;preview.style.display='block';dlRow.style.display='flex';prog.style.display='none';
-  msg(3,'Видео дайын! 🎬');await speak(3,'Видео дайын! Көріністерді өзім жоспарладым!');
+  await speak(3,'Видео дайын! Көріністерді өзім жоспарладым!');
   showStage(3,false);preview.scrollIntoView({behavior:'smooth'});
  }catch(e){msg(3,'⚠️ Видео қатесі: '+e.message);alert('Видео қатесі: '+e.message);prog.style.display='none';}
  videoBtn.disabled=false;videoBtn.textContent='🎬 Басқа жоспармен қайта жасау';}
