@@ -102,6 +102,12 @@ details summary{padding:17px;font-weight:900;font-size:17px;cursor:pointer;list-
 details .panel{margin:0;border:0;background:none}
 #secCam,#secPub{display:none}
 .panel{background:#0d1526;border-color:#1e3a8a}
+
+.stage .ticker{position:absolute;left:10px;right:10px;bottom:64px;z-index:5;margin:0;min-height:0;background:#00000099;border:1px solid #ffffff33;border-radius:16px}
+.stage .track{padding:8px 12px}
+.stage .tmsg{background:none;border:0;padding:0;font-size:16px;font-weight:800;text-shadow:0 2px 6px #000}
+.stage .tmsg img{display:none}
+.stage .tmsg .w.on{color:#4ade80}
 </style></head><body><div class="app">
 <header><div class="logo" onclick="secret()">💡</div><div><h1>Менің ЖИ <span>командам</span></h1><div class="sub">5 ЖИ көмекші бірге <b>● онлайн</b></div></div><div class="credits" id="credits">🎫 0 видео</div></header>
 <div class="kaspi">🎫 1 код = 2 видео = 990 тг &nbsp;|&nbsp; 💳 Kaspi: +77082418836</div>
@@ -169,6 +175,7 @@ details .panel{margin:0;border:0;background:none}
 <button class="camBtn" style="right:12px;top:80px" onclick="flipCam()">🔄</button>
 <button class="camBtn" style="right:12px;top:145px" onclick="beauty=!beauty;this.style.background=beauty?'#fff':'#0009'">✨</button>
 <button class="camBtn" style="right:12px;top:210px" onclick="cycleTimer()" id="timerBtn">⏱</button>
+<button class="camBtn" style="right:12px;top:275px;font-size:15px;font-weight:900" id="speedBtn" onclick="cycleSpeed()">1x</button>
 <button class="camBtn" id="recBtn" onclick="toggleRec()"></button></div>
 <div class="modal" id="modal" onclick="this.classList.remove('show')"><div class="card" onclick="event.stopPropagation()">
 <img id="mImg"><div><b id="mName" style="font-size:25px"></b><div id="mRole" style="color:#b8860b;font-weight:800"></div>
@@ -314,14 +321,14 @@ TikTok видеоға нақты мазмұн жаз, нақты мысал ме
 [СЦЕНАРИЙ]
 Кадрларға бөлінген қысқа сценарий.
 [ДАУЫС]
-Диктор мәтіні, 70 сөзден аспасын. Ілмек, нақты қадамдар, пікір жазуға шақыру.
+Диктор мәтіні ұзақ болсын: шамамен 380 сөз, яғни 3 минутқа дейін сөйленетін мәтін. Ілмек, нақты қадамдар, мысалдар, қорытынды. Ілмек, нақты қадамдар, пікір жазуға шақыру.
 [МОНТАЖ]
 Монтаж жоспары қысқа тізім.
 [ЖАРИЯЛАУ]
 TikTok атауы, сипаттама, 5 хэштег.`);
   const part=n=>{let m=out.split('['+n+']')[1];return m?cleanDisplay(m.split('[')[0].trim()):'';};
   r={idea:part('ИДЕЯ'),script:part('СЦЕНАРИЙ'),voice:part('ДАУЫС'),montage:part('МОНТАЖ'),publish:part('ЖАРИЯЛАУ')};
-  if(!r.voice){let o2=cleanDisplay(await ai('Тақырып: '+TOPIC+'. Стиль: '+STYLE.name+'. TikTok диктор мәтіні, 60 сөз, үш қадам. Тек мәтін.'));
+  if(!r.voice){let o2=cleanDisplay(await ai('Тақырып: '+TOPIC+'. Стиль: '+STYLE.name+'. TikTok диктор мәтіні, шамамен 380 сөз (3 минут), нақты қадамдар мен мысалдар. Тек мәтін.'));
    r.voice=o2;r.idea=r.idea||o2;r.script=r.script||o2;r.montage=r.montage||'Режиссер жоспарлайды';r.publish=r.publish||TOPIC+' 🔥 #қазақша #тикток';}
  }catch(e){msg(0,'⚠️ AI: '+e.message+'. Үлгімен жалғастырамын!',true);
   await new Promise(res=>setTimeout(res,1800));
@@ -549,6 +556,8 @@ async function makeVideo(){if(!R.voice){alert('Алдымен команда к�
 function dlVideo(){if(!videoBlob)return;let a=document.createElement('a');a.href=videoUrl;
  a.download='aua-creative-studio.'+videoExt;a.click();
  if(videoExt==='webm')alert('⚠️ WEBM шықты. CapCut-пен MP4 қыл.');}
+let camSpeed=1;
+function cycleSpeed(){camSpeed={0.5:1,1:1.5,1.5:2,2:0.5}[camSpeed];speedBtn.textContent=camSpeed+'x';}
 let camStream=null,camRec=null,camParts=[],camTimer=null,facing='user',beauty=true,recording=false,recStart=0,timerSec=0;
 const ttCtx=ttCv.getContext('2d');
 async function startCamera(){stopCam();
@@ -572,7 +581,7 @@ function drawCam(){const v=camV,vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;
  const el=recording?(Date.now()-recStart)/1000:0;
  camTime.textContent=String(Math.floor(el/60)).padStart(2,'0')+':'+String(Math.floor(el%60)).padStart(2,'0');
  if(!words.length)return;
- const idx=Math.min(words.length-1,Math.floor(el*2.2)),start=idx-idx%8,part=words.slice(start,start+8);
+ const idx=Math.min(words.length-1,Math.floor(el*2.2*camSpeed)),start=idx-idx%8,part=words.slice(start,start+8);
  ttCtx.font='bold 40px system-ui';ttCtx.textBaseline='middle';ttCtx.textAlign='left';
  const rows=[[]];let width=0;
  part.forEach((w,i)=>{const n=ttCtx.measureText(w+' ').width;
@@ -631,4 +640,16 @@ async function selfToggle(){const v=document.getElementById('selfV');
  try{selfStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
   v.srcObject=selfStream;v.style.display='block';selfHint.style.display='none';
  }catch(e){alert('Камераға рұқсат бер!');}}
+</script>
+<script>
+// Чат панелі агенттің үстіне қосылды: сөйлегенде астында субтитр сияқты жүреді
+(function(){const t=document.querySelector('.ticker');if(t)stage.appendChild(t);})();
+const _msg=msg;msg=function(i,text,err){_msg(i,text,err);
+ const el=document.querySelector('.tmsg span:last-child');if(!el)return;
+ const words=String(text).replace(/\s+/g,' ').trim().split(' ');
+ el.innerHTML='<b>'+A[i].name+':</b> '+words.map(w=>'<span class="w">'+esc(w)+'</span>').join(' ');
+ const spans=el.querySelectorAll('.w');let n=0;
+ clearInterval(window._subTimer);
+ window._subTimer=setInterval(()=>{spans.forEach((sp,j)=>sp.classList.toggle('on',j===n));
+  n++;if(n>=spans.length)clearInterval(window._subTimer);},380);};
 </script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
