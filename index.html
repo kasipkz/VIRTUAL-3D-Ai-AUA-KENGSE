@@ -6,8 +6,8 @@
 .logo{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dd3fc,#1d4ed8);display:grid;place-items:center;font-size:24px;box-shadow:0 0 22px #2563eb}
 h1{font-size:19px;margin:0}h1 span{color:#60a5fa}.sub{color:#9ba1ad;font-size:12px}.sub b{color:#22c55e}
 .credits{margin-left:auto;border:1px solid #334155;color:#f4d58a;background:#0d1424;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:800}
-.stage{position:relative;margin-top:14px;border-radius:26px;overflow:hidden;border:3px solid #22c55e;background:#0d0f14;aspect-ratio:3/4;box-shadow:0 0 26px #22c55e66}
-.stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.stage{position:relative;margin-top:14px;border-radius:26px;overflow:hidden;border:3px solid #22c55e;background:#0d0f14;aspect-ratio:16/10;box-shadow:0 0 26px #22c55e66}
+.stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hot{position:absolute;z-index:6;width:58px;height:58px;margin:-29px;border-radius:50%;border:3px solid transparent;background:transparent;cursor:pointer}
 .hot.on{border-color:#22c55e;box-shadow:0 0 0 6px #22c55e44,0 0 24px #22c55e;animation:bob .5s infinite alternate}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
@@ -27,7 +27,7 @@ details{margin-top:12px;background:#0d1b3d;border:1px solid #1e3a8a;border-radiu
 details summary{padding:17px;font-weight:900;font-size:17px;cursor:pointer;list-style:none}
 .panel{background:#0d1526;border:1px solid #1e3a8a;border-radius:20px;padding:14px;margin-top:14px}
 details .panel{margin:0;border:0;background:none}
-select.sel,input.in,textarea.in{width:100%;background:#0b0f15;border:1px solid #343b47;border-radius:12px;color:#fff;padding:12px;margin-top:8px}
+select.sel,input.in{width:100%;background:#0b0f15;border:1px solid #343b47;border-radius:12px;color:#fff;padding:12px;margin-top:8px}
 .big{width:100%;margin-top:10px;border:0;border-radius:16px;padding:16px;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
 .big.fire{background:linear-gradient(90deg,#f97316,#fe2c55)}.big:disabled{opacity:.5}
 .final{display:none}.final pre{white-space:pre-wrap;font:14px system-ui;line-height:1.55}
@@ -113,10 +113,10 @@ const A=[
 {name:'Айсұлтан',role:'💡 Идея',img:'aisultan.jpg',ep:'/speak-boy',hi:'Сәлем! Мен Айсұлтан! Тақырып айт, мен саған тамаша идея табамын!'},
 {name:'Мөлдір',role:'✒️ Сценарий',img:'moldir.jpg',ep:'/speak',hi:'Сәлем! Мен Мөлдір! Идеяны әдемі сценарийге айналдырамын!'},
 {name:'Ержан',role:'🎤 Дауыс',img:'erzhan.jpg',ep:'/speak-male',hi:'Сәлем! Мен Ержан! Камера алдында сөйлеймін!'},
-{name:'СяоСяо',role:'🎬 Режиссер',img:'xiaoxiao.jpg',ep:'/speak',hi:'Сәлем! Мен Сяо Сяо! Видеоңды керемет қылып монтаждаймын!'},
+{name:'Сяосяо',role:'🎬 Режиссер',img:'xiaoxiao.jpg',ep:'/speak',hi:'Сәлем! Мен Сяо Сяо! Видеоңды керемет қылып монтаждаймын!'},
 {name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak',hi:'Сәлем! Мен Медина! Видеоңды ТикТокқа саламын!'}];
-let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',cur=0,logoImg=null,userPhotos=[],scenePhotos=[],designName='';
-const pos=[[10,42],[29,45],[46,48],[69,57],[89,62]];
+let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',cur=0,logoImg=null,userPhotos=[],scenePhotos=[];
+const pos=[[14,55],[26,38],[50,52],[66,45],[92,48]];
 pos.forEach((xy,i)=>{const b=document.createElement('button');b.className='hot';b.id='hot'+i;
  b.style.left=xy[0]+'%';b.style.top=xy[1]+'%';b.onclick=()=>pick(i);stage.appendChild(b);});
 stageImg.onerror=function(){this.onerror=null;this.src=A[cur].img;};
@@ -286,7 +286,6 @@ async function renderVideo(voiceText){
  cv.style.aspectRatio=preview.style.aspectRatio=fw+'/'+fh;
  const cams=['жақындау','солға','алыстау','оңға','тұрақты'];
  let plan=parts.map((p,i)=>({style:MONTAGE[i%MONTAGE.length],camera:cams[i%5]}));
- designName=plan.map(p=>p.style).join(' → ');
  cv.style.display='block';prog.style.display='block';
  for(let i=0;i<parts.length;i++){progBar.style.width=Math.round(i/parts.length*40)+'%';
   msg(3,'Дауыс жазып жатырмын: '+(i+1)+'/'+parts.length+' 🎤');
