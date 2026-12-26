@@ -320,20 +320,23 @@ function approve(){after.style.display='block';showStage(3,true);
 async function copyCap(){try{await navigator.clipboard.writeText(R.publish);alert('Көшірілді!')}catch(e){prompt('Көшіріп ал:',R.publish)}}
 function dl(){let b=new Blob([pack.textContent],{type:'text/plain'}),a=document.createElement('a');
  a.href=URL.createObjectURL(b);a.download='aua-kontent.txt';a.click();}
-const BG=[['Қара-алтын Luxury','black and gold luxury, silk and marble'],['Изумруд жасыл','deep emerald green velvet'],['Көк неон','blue neon lights in a dark room'],['Күлгін ғарыш','purple galaxy and nebula'],['Қызыл драмалық','dramatic red light and deep shadows'],['Қызғылт эстетикалық','soft pink aesthetic clouds'],['Ақ минимализм','clean white minimalism, soft shadows'],['Кинематографиялық','cinematic film scene, anamorphic light'],['Футуристік','futuristic architecture'],['Абстрактілі толқындар','abstract flowing waves'],['Жарық сәулелері','volumetric light rays'],['Алтын бөлшектер','floating golden particles bokeh'],['Түтін эффектісі','elegant colored smoke'],['Табиғи градиент','natural sunset gradient landscape'],['3D геометриялық','3D geometric shapes'],['Технологиялық цифрлық','digital technology network'],['Жаңалықтар стилі','broadcast news studio backdrop, blue and red'],['Мотивациялық стиль','mountain peak at sunrise, epic'],['Романтикалық стиль','warm romantic bokeh, rose petals'],['Қазақы ұлттық ою-өрнек','Kazakh national ornament koshkar muiiz pattern as a frame, turquoise and gold']];
+const BG=[['Қара-алтын Luxury','dark black silk with subtle gold edges'],['Изумруд жасыл','deep emerald velvet, soft shadows'],['Көк неон','dark navy room, soft blue neon glow at the edges'],['Күлгін ғарыш','dark purple night sky and nebula'],['Кинематографиялық','dark cinematic landscape, fog, warm horizon'],['Алтын бөлшектер','dark background, golden bokeh particles'],['Жарық сәулелері','mountain sunrise, soft light rays'],['Романтикалық','warm pink bokeh, rose petals at the edges'],['Қазақы ою-өрнек','dark turquoise with Kazakh koshkar muiiz ornament as a thin gold frame'],['Драмалық түтін','black background, slow red and grey smoke']];
 bgStyle.innerHTML=BG.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('');
 let bgItems=[],bgCur=null,montageBg=[],bgScene='';
 const bgDb=new Promise((res,rej)=>{const q=indexedDB.open('aua_bg',1);q.onupgradeneeded=()=>q.result.createObjectStore('b',{autoIncrement:true});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});
 function bgShow(){bgLib.innerHTML='';bgItems.slice().reverse().forEach(it=>{const im=new Image();im.src=it.url;im.className=it===bgCur?'on':'';im.onclick=()=>{bgCur=it;bgShow();};bgLib.appendChild(im);});}
 function bgAdd(blob){const it={blob,url:URL.createObjectURL(blob)};bgItems.push(it);bgCur=it;bgShow();return it;}
 bgDb.then(d=>{const q=d.transaction('b').objectStore('b').getAll();q.onsuccess=()=>{q.result.forEach(bgAdd);};}).catch(()=>{});
-function bgGuess(t){const r=[[/қайғы|жоғалт|мұң|көз жас/i,4],[/махаббат|сүй|жүрек|отбасы/i,18],[/бизнес|кәсіп|ақша|сату|клиент/i,0],[/тарих|хан|батыр|ежелгі/i,7],[/мақсат|жеңіс|алға|арман|табыс/i,17],[/қызық|оқиға|құпия|тренд/i,9]];const f=r.find(x=>x[0].test(t));return f?f[1]:7;}
+const BGSETS=[[/қайғы|жоғалт|мұң|көз жас/i,[9,4,3]],[/махаббат|сүй|жүрек|отбасы/i,[7,5,3]],[/бизнес|кәсіп|ақша|сату|клиент/i,[0,1,2]],[/тарих|хан|батыр|ежелгі|дәстүр/i,[8,4,0]],[/мақсат|жеңіс|алға|арман|табыс/i,[6,5,4]],[/қызық|оқиға|құпия|тренд|телефон/i,[2,3,9]]];
+function bgSet(t){const f=BGSETS.find(x=>x[0].test(t));return f?f[1]:[0,1,3,6,4];}
+let bgTurn=Math.floor(Math.random()*60);
+function bgGuess(t){const a=bgSet(t);return a[bgTurn++%a.length];}
 async function bgPick(btn){const t=(R.voice||topic.value||lines.value).slice(0,900);if(btn)btn.disabled=true;bgScene='';
  try{const o=await ai('Мәтін: '+t+'\nОсыған фон таңда. Жауапты тек бір жолда бер: стиль нөмірі|фон көрінісінің ағылшынша қысқа сипаттамасы. Қайғылыға қараңғы, тыныш фон. Стильдер: '+BG.map((b,i)=>i+'='+b[0]).join(', '));
   const [n,d]=o.split('\n')[0].split('|');const i=parseInt(String(n).replace(/\D/g,''),10);bgStyle.value=BG[i]?i:bgGuess(t);bgScene=(d||'').trim();
  }catch(e){bgStyle.value=bgGuess(t);}
  bgStatus.textContent='Таңдалған стиль: '+BG[bgStyle.value][0];if(btn)btn.disabled=false;}
-async function bgGen(){const v=['wide view','close-up texture','side lighting','top light','layered depth','soft focus'];
+async function bgGen(){const v=['wide view','close-up texture','side lighting from left','light from above','layered depth','soft focus','diagonal composition','low angle','symmetrical composition','misty atmosphere','glowing lower corners','minimal flat surface'];
  const prompt=`Background image, ${BG[bgStyle.value][1]}. ${bgScene}. ${v[Math.floor(Math.random()*v.length)]}. Empty calm space in the center for captions, high detail, no text, no letters, no logos, no watermark, no people faces.`;
  const r=await fetch(W+'/bg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:myCode,prompt})});
  const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||'Worker фон жасамады, код '+r.status);
@@ -347,8 +350,12 @@ function bgSend(){if(!bgCur)return alert('Алдымен фон жасаңыз')
 async function bgBitmap(blob){const b=await createImageBitmap(blob),c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(b,0,0,16,16);
  const p=x.getImageData(4,4,8,8).data;let s=0;for(let i=0;i<p.length;i+=4)s+=.3*p[i]+.6*p[i+1]+.1*p[i+2];b.dim=Math.max(.05,Math.min(.55,s/64/255-.25));return b;}
 async function bgForVideo(){const own=window.bgPics&&bgPics.files.length;if(own)return;
- let list=montageBg;
- if(!list.length&&bgAuto.checked){try{msg(3,'Фонды ойлап, жасап жатырмын 🖼️');await bgPick();list=[(await bgGen()).blob,(await bgGen()).blob];}catch(e){bgStatus.textContent='⚠️ '+e.message;msg(3,'AI фон шықпады, қарапайым фонмен жасаймын',true);}}
+ let list=montageBg;montageBg=[];
+ if(!list.length&&bgAuto.checked){list=[];try{msg(3,'Фонды ойлап, жасап жатырмын 🖼️');await bgPick();
+   const t=R.voice||topic.value||lines.value,first=+bgStyle.value,styles=[first,...bgSet(t).filter(i=>i!==first),...BG.map((b,i)=>i).sort(()=>Math.random()-.5)];
+   const use=[...new Set(styles)].slice(0,4);
+   for(const i of use){bgStyle.value=i;list.push((await bgGen()).blob);bgScene='';}
+  }catch(e){bgStatus.textContent='⚠️ '+e.message;if(!list.length)msg(3,'AI фон шықпады, қарапайым фонмен жасаймын',true);}}
  if(list.length)userPhotos=await Promise.all(list.map(bgBitmap));}
 const ctx=cv.getContext('2d'),rnd=a=>a[Math.floor(Math.random()*a.length)];
 let agentImgs=[];A.forEach(a=>{let im=new Image();im.src=a.img;agentImgs.push(im);});
