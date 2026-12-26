@@ -141,14 +141,10 @@ details .panel{margin:0;border:0;background:none}
 <button class="btn green" onclick="window.open('https://www.tiktok.com/upload','_blank')">🎵 TikTok-қа жүктеу</button></div>
 <div class="row"><button class="btn" onclick="copyCap()">📋 Атау+сипаттама көшіру</button><button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button></div></div>
 <div id="queue"></div></section>
-<section class="panel" id="secBg"><h3>🖼️ AI ФОН ЖАСАУ</h3><p class="sub" id="bgStatus">Фон жасау үшін төлем коды және Worker-де Workers AI байланысы керек.</p>
-<select class="sel" id="bgStyle"></select>
+<section class="panel" id="secBg"><h3>📐 Формат</h3>
+<p class="sub">Монтажды ЖИ өзі авто іздеп табады 🎬 Суреттерді де интернеттен өзі алады.</p>
 <select class="sel" id="bgFormat"><option value="720x1280">TikTok / Reels / Shorts 9:16</option><option value="1280x720">YouTube 16:9</option><option value="1080x1080">Instagram 1:1</option></select>
-<label class="check"><input type="checkbox" id="bgAuto" checked>Видео жасағанда фонды өзі жасасын</label>
-<div class="row"><button class="btn gold" onclick="bgMake(this)">✨ AI фон жасау</button><button class="btn" onclick="bgMake(this)">➕ Тағы фон жасау</button></div>
-<div class="row"><button class="btn red" onclick="bgStyle.selectedIndex=(bgStyle.selectedIndex+1)%bgStyle.length">🎨 Стильді өзгерту</button><button class="btn red" onclick="bgPick(this)">🤖 Автоматты таңдау</button></div>
-<div id="bgLib" class="bgLib"></div>
-<div class="row"><button class="btn" onclick="bgSave()">💾 Фонды сақтау</button><button class="btn green" onclick="bgSend()">🎬 Монтажға жіберу</button></div></section>
+<span hidden><select id="bgStyle"></select><input type="checkbox" id="bgAuto"><span id="bgStatus"></span><span id="bgLib"></span></span></section>
 <section class="panel" id="secCam"><h3>📸 Камера — Ержан</h3><p class="sub">TikTok камерасы: суфлер, таймер, әрлеу.</p>
 <textarea class="in" id="lines" rows="3" placeholder="Суфлер мәтіні...">Сәлем! Бұл менің жаңа видеом!</textarea>
 <button class="big gold" onclick="startCamera()">📸 Камераны қосу</button></section>
@@ -622,7 +618,7 @@ async function saveStats(){let v=+stV.value||0,l=+stL.value||0,c=+stC.value||0,s
  // Фон және Нәтиже бөлімдерін жабық қорапқа салу
  function wrap(id,label){const el=document.getElementById(id);const d=document.createElement('details');
   d.innerHTML='<summary>▶ '+label+'</summary>';el.parentNode.insertBefore(d,el);d.appendChild(el);return d;}
- const detBg=wrap('secBg','🖼️ Фон және формат');
+ const detBg=wrap('secBg','📐 Формат');
  // Видео монтаж: after бөлігін бөлек қорапқа
  const after=document.getElementById('after');const detM=document.createElement('details');detM.id='detMontage';
  detM.innerHTML='<summary>▶ 🎬 Видео монтаж</summary>';
