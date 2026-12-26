@@ -11,7 +11,7 @@ h1{font-size:19px;margin:0}h1 span{color:#60a5fa}.sub{color:#9ba1ad;font-size:12
 .hot{position:absolute;z-index:6;width:58px;height:58px;margin:-29px;border-radius:50%;border:3px solid transparent;background:transparent;cursor:pointer}
 .hot.on{border-color:#22c55e;box-shadow:0 0 0 6px #22c55e44,0 0 24px #22c55e;animation:bob .5s infinite alternate}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-#officeBubble{position:absolute;z-index:7;max-width:52%;background:#fff;color:#111;border-radius:16px;padding:9px 12px;font-size:13px;font-weight:800;transform:translate(-50%,-120%);display:none;box-shadow:0 8px 20px #0008}
+#officeBubble{position:absolute;z-index:7;max-width:52%;background:#fff;color:#111;border-radius:16px;padding:9px 12px;font-size:13px;font-weight:800;transform:translate(-50%,-50%);display:none;box-shadow:0 8px 20px #0008}
 .ticker{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;background:#00000099;border:1px solid #ffffff33;border-radius:16px}
 .track{padding:8px 12px}.tmsg{font-size:15px;font-weight:800;text-shadow:0 2px 6px #000}.tmsg b{color:#f4d58a}.tmsg .w.on{color:#4ade80}
 .topicRow{display:flex;gap:8px;margin-top:14px}
@@ -48,32 +48,26 @@ select.sel,input.in{width:100%;background:#0b0f15;border:1px solid #343b47;borde
 <header><div class="logo">💡</div><div><h1>Менің ЖИ <span>командам</span></h1>
 <div class="sub">5 ЖИ көмекші бірге <b>● онлайн</b></div></div>
 <div class="credits">🎫 тегін</div></header>
-
 <div class="stage" id="stage"><img class="main" id="stageImg" src="office.jpg">
 <div id="officeBubble"></div>
 <div class="ticker"><div class="track" id="track"></div></div></div>
-
 <div class="topicRow"><input id="topic" placeholder="Тақырып жазыңыз...">
 <button id="go" onclick="run()">Жіберу ➤</button></div>
 <button class="big" style="background:#334155" onclick="testAI()">🔍 AI тексеру</button>
-
 <div class="calls">
 <div><button id="micBtn" onclick="listenTopic()">🎤</button><small>микрофон</small></div>
 <div><button onclick="startCamera()">📹</button><small>камера</small></div>
 <div><button class="me" onclick="selfToggle()"><video id="selfV" autoplay playsinline muted></video><span id="selfHint">🙂</span></button><small>Мен</small></div>
 </div>
-
 <section class="panel final" id="final"><h3>✅ Дайын контент! Мақұлдайсың ба?</h3><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button>
 <button class="btn red" onclick="run()">🔄 Қайта жаса</button></div></section>
-
 <details><summary>▶ 📐 Формат</summary><section class="panel">
 <select class="sel" id="bgFormat">
 <option value="720x1280">TikTok / Reels / Shorts 9:16</option>
 <option value="1280x720">YouTube 16:9</option>
 <option value="1080x1080">Instagram 1:1</option></select>
 </section></details>
-
 <details id="detMontage"><summary>▶ 🎬 Видео монтаж</summary><section class="panel">
 <div id="after" style="display:none">
 <div class="fileBox"><label>🖼️ Өз фотоларың</label><input id="bgPics" type="file" accept="image/*" multiple><small>Салсаң көріністерде шығады. Салмасаң интернеттен іздейді.</small></div>
@@ -89,7 +83,6 @@ select.sel,input.in{width:100%;background:#0b0f15;border:1px solid #343b47;borde
 <div class="row"><button class="btn" onclick="copyCap()">📋 Атау+сипаттама көшіру</button>
 <button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button></div>
 </div></section></details>
-
 <details><summary>▶ 📊 Нәтиже</summary><section class="panel">
 <div class="grid2"><input class="in" id="stV" type="number" placeholder="Қаралым">
 <input class="in" id="stL" type="number" placeholder="Лайк">
@@ -98,23 +91,21 @@ select.sel,input.in{width:100%;background:#0b0f15;border:1px solid #343b47;borde
 <button class="big" style="background:linear-gradient(90deg,#16a34a,#0284c7)" onclick="saveStats()">Сақтау және талдау</button>
 <pre id="report" style="white-space:pre-wrap"></pre></section></details>
 </div>
-
 <div id="camWrap"><canvas id="ttCv" width="720" height="1280"></canvas>
 <video id="camV" autoplay playsinline muted style="position:absolute;width:2px;height:2px;opacity:.01"></video>
 <div id="camTime">00:00</div>
 <button class="camBtn" style="left:12px;top:18px" onclick="closeCam()">✕</button>
 <button class="camBtn" style="right:12px;top:80px" onclick="flipCam()">🔄</button>
 <button class="camBtn" id="recBtn" onclick="toggleRec()"></button></div>
-
 <script>
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};
 const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 const A=[
-{name:'Айсұлтан',role:'💡 Идея',img:'aisultan.jpg',ep:'/speak-boy',hi:'Сәлем! Мен Айсұлтан! Тақырып айт, мен саған тамаша идея табамын!'},
-{name:'Мөлдір',role:'✒️ Сценарий',img:'moldir.jpg',ep:'/speak',hi:'Сәлем! Мен Мөлдір! Идеяны әдемі сценарийге айналдырамын!'},
-{name:'Ержан',role:'🎤 Дауыс',img:'erzhan.jpg',ep:'/speak-male',hi:'Сәлем! Мен Ержан! Камера алдында сөйлеймін!'},
-{name:'Сяосяо',role:'🎬 Режиссер',img:'xiaoxiao.jpg',ep:'/speak',hi:'Сәлем! Мен Сяо Сяо! Видеоңды керемет қылып монтаждаймын!'},
-{name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak',hi:'Сәлем! Мен Медина! Видеоңды ТикТокқа саламын!'}];
+{name:'Айсұлтан',img:'aisultan.jpg',ep:'/speak-boy',hi:'Сәлем! Мен Айсұлтан! Тақырып айт, мен саған тамаша идея табамын!'},
+{name:'Мөлдір',img:'moldir.jpg',ep:'/speak',hi:'Сәлем! Мен Мөлдір! Идеяны әдемі сценарийге айналдырамын!'},
+{name:'Ержан',img:'erzhan.jpg',ep:'/speak-male',hi:'Сәлем! Мен Ержан! Камера алдында сөйлеймін!'},
+{name:'Сяосяо',img:'xiaoxiao.jpg',ep:'/speak',hi:'Сәлем! Мен Сяо Сяо! Видеоңды керемет қылып монтаждаймын!'},
+{name:'Медина',img:'medina.jpg',ep:'/speak',hi:'Сәлем! Мен Медина! Видеоңды ТикТокқа саламын!'}];
 let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',cur=0,logoImg=null,userPhotos=[],scenePhotos=[];
 const pos=[[14,55],[26,38],[50,52],[66,45],[92,48]];
 pos.forEach((xy,i)=>{const b=document.createElement('button');b.className='hot';b.id='hot'+i;
@@ -132,7 +123,7 @@ function kkText(t){return cleanDisplay(t).replace(/TikTok/gi,'ТикТок').rep
 function showStage(i,sp){cur=i;
  pos.forEach((xy,j)=>document.getElementById('hot'+j).classList.toggle('on',j===i&&!!sp));
  officeBubble.style.left=Math.min(72,Math.max(28,pos[i][0]))+'%';
- officeBubble.style.top=pos[i][1]+'%';
+ officeBubble.style.top='20%';
  officeBubble.style.display=sp?'block':'none';
  if(sp)officeBubble.textContent=A[i].name+' сөйлеп тұр 🎤';}
 function msg(i,text){let clean=String(text).replace(/\s+/g,' ').trim();
@@ -167,7 +158,7 @@ async function testAI(){msg(0,'AI тексеріп жатырмын... 🔍');
  try{let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'Сәлем деп бір сөз жаз'})});
   alert('Код: '+r.status+'\n\nЖауап:\n'+(await r.text()).slice(0,500));
  }catch(e){alert('Қосылу қатесі: '+e.message);}}
-const AUTO_TOPICS=['үйде ақша үнемдеудің оңай жолы',' WhatsApp чат ботпен клиент көбейту','телефонмен әдемі видео түсіру құпиясы','таңертең сергек оянудың жолы','TikTok-та қаралым көбейтудің үш қателігі'];
+const AUTO_TOPICS=['үйде ақша үнемдеудің оңай жолы',' WhatsApp чат ботпен клиент көбейту','телефонмен әдемі видео түсіру құпиясы','таңертең сергек оянудың жолы'];
 const FORMATS=[['❌ Қателіктер','Көп адам {t} кезінде мына қателіктерді қайталай береді.','Үш қателікті атап, түзетуін айт.'],
 ['🤔 Миф пен шындық','{t} туралы айтылатынның көбі миф екенін білесің бе?','Үш мифті атап, шындығын айт.'],
 ['📖 Жеке оқиға','Мен де бұрын {t} мәселесінен қиналып жүрдім.','Оқиға түрінде айт.'],
