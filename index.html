@@ -21,7 +21,11 @@ h1{font-size:19px;margin:0}h1 span{color:#60a5fa}.sub{color:#9ba1ad;font-size:12
 .calls button{width:76px;height:76px;border-radius:50%;border:2px solid #2563eb;background:#0d1b3d;color:#fff;font-size:30px;cursor:pointer;position:relative;overflow:hidden}
 .calls small{display:block;margin-top:6px;color:#bfdbfe}
 .calls .me{border-color:#22c55e;box-shadow:0 0 18px #22c55e88}
+.calls .me.listening{animation:bob .4s infinite alternate;box-shadow:0 0 0 8px #22c55e55,0 0 30px #22c55e}
 .calls video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#chatPanel{display:none;background:#0d1526;border:1px solid #1e3a8a;border-radius:20px;padding:12px;margin-top:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.chips button{flex:0 0 auto;border:1px solid #2563eb;background:#0d1b3d;color:#bfdbfe;border-radius:99px;padding:9px 13px;font-weight:800;cursor:pointer}
 details{margin-top:12px;background:#0d1b3d;border:1px solid #1e3a8a;border-radius:18px;overflow:hidden}
 details summary{padding:17px;font-weight:900;font-size:17px;cursor:pointer;list-style:none}
 .panel{background:#0d1526;border:1px solid #1e3a8a;border-radius:20px;padding:14px;margin-top:14px}
@@ -52,10 +56,25 @@ select.sel,input.in{width:100%;background:#0b0f15;border:1px solid #343b47;borde
 <div class="topicRow"><input id="topic" placeholder="Тақырып жазыңыз...">
 <button id="go" onclick="run()">Жіберу ➤</button></div>
 <div class="calls">
-<div><button id="micBtn" onclick="listenTopic()">🎤</button><small>микрофон</small></div>
+<div><button onclick="toggleChat()">💬</button><small>чат</small></div>
 <div><button onclick="startCamera()">📹</button><small>камера</small></div>
-<div><button class="me" onclick="selfToggle()"><video id="selfV" autoplay playsinline muted></video><span id="selfHint">🙂</span></button><small>Мен</small></div>
+<div><button class="me" id="meBtn" onclick="selfListen()"><video id="selfV" autoplay playsinline muted></video><span id="selfHint">🙂</span></button><small id="meLabel">Мен · сөйле</small></div>
 </div>
+<section id="chatPanel">
+<div class="chips">
+<button onclick="askTeam('Бүгін қандай видео түсірейін? Бір өтімді тақырып ұсын')">🔥 Бүгін не түсірейін?</button>
+<button onclick="askTeam('TikTok-та қаралымды қалай көбейтем?')">📈 Қаралым көбейту</button>
+<button onclick="askTeam('Монтаж бойынша бір күшті кеңес бер')">🎬 Монтаж кеңесі</button>
+<button onclick="askTeam('Камера алдында ұялмай қалай сөйлеймін?')">🎤 Ұялмай сөйлеу</button>
+<button onclick="askTeam('Сценарийдің басын қалай қызық қылам?')">✍️ Сценарий басы</button>
+</div>
+<div class="topicRow" style="margin-top:0"><input id="chatQ" placeholder="Сұрақ жаз немесе Мен арқылы айт..."
+ onkeydown="if(event.key==='Enter')askTeam(chatQ.value)">
+<button id="go2" style="flex:0 0 92px;border:0;background:linear-gradient(90deg,#2563eb,#0ea5e9);color:#fff;font-weight:900;border-radius:16px;cursor:pointer" onclick="askTeam(chatQ.value)">Сұра ➤</button></div>
+<div class="row">
+<button class="btn red" onclick="replayAnswer()">🔁 Қайта тыңдау</button>
+<button class="btn green" onclick="chatToVideo()">🎬 Осыны видео қыл</button>
+</div></section>
 <section class="panel final" id="final"><h3>✅ Дайын контент! Мақұлдайсың ба?</h3><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button>
 <button class="btn red" onclick="run()">🔄 Қайта жаса</button></div></section>
@@ -107,12 +126,13 @@ select.sel,input.in{width:100%;background:#0b0f15;border:1px solid #343b47;borde
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};
 const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 const A=[
-{name:'Айсұлтан',img:'aisultan.jpg',ep:'/speak-boy',hi:'Сәлем! Мен Айсұлтан! Тақырып айт, мен саған тамаша идея табамын!'},
-{name:'Мөлдір',img:'moldir.jpg',ep:'/speak',hi:'Сәлем! Мен Мөлдір! Идеяны әдемі сценарийге айналдырамын!'},
-{name:'Ержан',img:'erzhan.jpg',ep:'/speak-male',hi:'Сәлем! Мен Ержан! Камера алдында сөйлеймін!'},
-{name:'Сяосяо',img:'xiaoxiao.jpg',ep:'/speak',hi:'Сәлем! Мен Сяо Сяо! Видеоңды керемет қылып монтаждаймын!'},
-{name:'Медина',img:'medina.jpg',ep:'/speak',hi:'Сәлем! Мен Медина! Видеоңды ТикТокқа саламын!'}];
+{name:'Айсұлтан',role:'идея және тақырып маманы',img:'aisultan.jpg',ep:'/speak-boy',hi:'Сәлем! Мен Айсұлтан! Тақырып айт, мен саған тамаша идея табамын!'},
+{name:'Мөлдір',role:'сценарий және мәтін маманы',img:'moldir.jpg',ep:'/speak',hi:'Сәлем! Мен Мөлдір! Идеяны әдемі сценарийге айналдырамын!'},
+{name:'Ержан',role:'камера алдында сөйлеу маманы',img:'erzhan.jpg',ep:'/speak-male',hi:'Сәлем! Мен Ержан! Камера алдында сөйлеймін!'},
+{name:'Сяосяо',role:'видео монтаж режиссері',img:'xiaoxiao.jpg',ep:'/speak',hi:'Сәлем! Мен Сяо Сяо! Видеоңды керемет қылып монтаждаймын!'},
+{name:'Медина',role:'TikTok жариялау және статистика маманы',img:'medina.jpg',ep:'/speak',hi:'Сәлем! Мен Медина! Видеоңды ТикТокқа саламын!'}];
 let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',cur=0,logoImg=null,userPhotos=[],scenePhotos=[];
+let lastAnswer='',lastAnswerWho=0,lastChatTopic='';
 const pos=[[14,55],[26,38],[50,52],[66,45],[92,48]];
 pos.forEach((xy,i)=>{const b=document.createElement('button');b.className='hot';b.id='hot'+i;
  b.style.left=xy[0]+'%';b.style.top=xy[1]+'%';b.onclick=()=>pick(i);stage.appendChild(b);});
@@ -133,6 +153,7 @@ function msg(i,text){let clean=String(text).replace(/\s+/g,' ').trim();showStage
  const spans=track.querySelectorAll('.w');let n=0;clearInterval(window._subTimer);
  window._subTimer=setInterval(()=>{spans.forEach((sp,j)=>sp.classList.toggle('on',j===n));n++;
   if(n>=spans.length)clearInterval(window._subTimer);},380);}
+function userMsg(text){track.innerHTML='<span class="tmsg"><b>Мен:</b> '+esc(text)+'</span>';}
 let speakDone=null;
 async function speak(i,t){msg(i,t);if(speakDone)speakDone();
  try{if(audio)audio.pause();
@@ -142,11 +163,55 @@ async function speak(i,t){msg(i,t);if(speakDone)speakDone();
    audio.onended=speakDone;audio.onerror=speakDone;audio.play().catch(speakDone);});
  }catch(e){}}
 async function pick(i){await speak(i,A[i].hi);showStage(i,false);}
-function listenTopic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert('Бұл браузерде микрофонмен жазу жоқ. Chrome-мен аш.');return;}
- let rec=new SR();rec.lang='kk-KZ';rec.interimResults=true;micBtn.textContent='🔴';msg(0,'Тыңдап тұрмын, тақырыпты айт 🎤');
- rec.onresult=e=>{topic.value=[...e.results].map(r=>r[0].transcript).join('');};
- rec.onend=()=>micBtn.textContent='🎤';rec.onerror=()=>micBtn.textContent='🎤';rec.start();}
+function toggleChat(){chatPanel.style.display=chatPanel.style.display==='block'?'none':'block';
+ if(chatPanel.style.display==='block')speak(0,'Сұрағыңды жаз немесе Мен батырмасымен айт!');}
+function routeWho(q){q=q.toLowerCase();
+ if(/монтаж|кадр|музыка|субтитр|эффект/.test(q))return 3;
+ if(/тикток|tiktok|қаралым|лайк|статистика|жарияла|хэштег|аудитория/.test(q))return 4;
+ if(/сценарий|мәтін|жаз|басы|ілмек/.test(q))return 1;
+ if(/камера|сөйле|ұял|дауыс|диктор/.test(q))return 2;
+ return 0;}
+async function askTeam(q){q=String(q||'').trim();if(!q)return;
+ chatQ.value='';userMsg(q);let who=routeWho(q);
+ msg(who,'Ойланып жатырмын... 💭');
+ try{let out=await ai('Сен '+A[who].name+'сың, '+A[who].role+'. Пайдаланушы сұрағы: '+q+
+  '\nДауыспен айтылатын жауап бер: 2-3 қысқа сөйлем, жылы, нақты кеңес. Тізім, белгі қойма.'+
+  '\nСоңғы жолға міндетті түрде жаз: ТАҚЫРЫП: осы кеңестен шығатын бір видео тақырыбы');
+  let m=out.match(/ТАҚЫРЫП:\s*(.+)/i);
+  lastChatTopic=m?cleanDisplay(m[1].trim().slice(0,80)):'';
+  lastAnswer=cleanDisplay(out.replace(/ТАҚЫРЫП:.*/i,'').trim());
+ }catch(e){lastAnswer='Қазір байланыс нашар болып тұр. Бірақ кеңесім: бүгін бір ғана тақырып алып, алғашқы үш секундта қызықтырып баста.';
+  lastChatTopic='алғашқы үш секундта көрерменді ұстау';}
+ lastAnswerWho=who;
+ for(const part of chunks(lastAnswer))await speak(who,part);
+ showStage(who,false);}
+async function replayAnswer(){if(!lastAnswer){await speak(0,'Әлі сұрақ қойған жоқсың!');return;}
+ for(const part of chunks(lastAnswer))await speak(lastAnswerWho,part);showStage(lastAnswerWho,false);}
+function chatToVideo(){if(lastChatTopic)topic.value=lastChatTopic;
+ chatPanel.style.display='none';run();}
+let selfStream=null,selfRec=null;
+async function selfListen(){
+ if(selfRec){try{selfRec.stop()}catch(e){}return;}
+ try{if(!selfStream){selfStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+  selfV.srcObject=selfStream;selfV.style.display='block';selfHint.style.display='none';}
+ }catch(e){alert('Камераға рұқсат бер!');}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){msg(0,'Бұл браузер дауысты танымайды. Chrome-мен аш немесе тақырыпты жаз.');
+  await speak(0,'Бұл браузер дауысты танымайды. Chrome мен аш немесе тақырыпты жаз.');topic.focus();return;}
+ let rec=new SR();selfRec=rec;rec.lang='kk-KZ';rec.interimResults=true;rec.continuous=false;
+ let heard='',timer=null,sent=false;
+ meBtn.classList.add('listening');meLabel.textContent='🎤 тыңдап тұрмын...';
+ msg(0,'Тақырыпты немесе сұрақты айт 🎤');
+ rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join('').trim();
+  userMsg(heard||'...');
+  clearTimeout(timer);timer=setTimeout(()=>{try{rec.stop()}catch(err){}},1800);};
+ rec.onerror=e=>{meBtn.classList.remove('listening');meLabel.textContent='Мен · сөйле';selfRec=null;
+  if(e.error==='not-allowed')msg(0,'Микрофонға рұқсат бер 🎤');};
+ rec.onend=async()=>{meBtn.classList.remove('listening');meLabel.textContent='Мен · сөйле';selfRec=null;
+  if(sent||!heard)return;sent=true;
+  if(chatPanel.style.display==='block'&&/[?]|қалай|неге|қандай|кеңес/.test(heard.toLowerCase())){askTeam(heard);return;}
+  topic.value=cleanDisplay(heard);run();};
+ try{rec.start()}catch(e){selfRec=null;meBtn.classList.remove('listening');}}
 async function ai(t){let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({text:'Тек таза, сауатты қазақ тілінде жаз. Сандарды қазақша сөзбен жаз. Чат бот деп жаз, бод деп жазба. '+t})});
  let txt=await r.text(),d=null;try{d=JSON.parse(txt)}catch(e){}
@@ -313,12 +378,6 @@ async function makeVideo(){if(!R.voice){alert('Алдымен команда к�
 function dlVideo(){if(!videoBlob)return;let a=document.createElement('a');a.href=videoUrl;
  a.download='aua-creative-studio.'+videoExt;a.click();
  if(videoExt==='webm')alert('⚠️ WEBM шықты. CapCut-пен MP4 қыл.');}
-let selfStream=null;
-async function selfToggle(){const v=document.getElementById('selfV');
- if(selfStream){selfStream.getTracks().forEach(t=>t.stop());selfStream=null;v.style.display='none';selfHint.style.display='block';return;}
- try{selfStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-  v.srcObject=selfStream;v.style.display='block';selfHint.style.display='none';
- }catch(e){alert('Камераға рұқсат бер!');}}
 let camStream=null,camRec=null,camParts=[],camTimer=null,facing='user',recording=false,recStart=0,pauseAt=0,pausedMs=0;
 let camLines=[],camLine=0,camSpeed=.5,camZoom=1,filterIdx=0,hearts=[],filler=0,wordsSaid=0,recog=null,analyser=null,silenceAt=0,musicStop=null,transLines=[],subSize=44;
 const F={count:1,pause:1,scene:0,bg:0,logo:1,voice:0,music:0,duet:0,word:1,silence:0,noise:1,grid:0,face:0,palm:0,slow:0,limit:0,sticker:0,title:1,broll:0,beauty:1,ring:0,director:1,check:1,interview:0,alternate:0,reaction:1,cartoon:0,translate:0,latin:0,hard:1,hook:1,endq:1,live:0};
@@ -480,5 +539,5 @@ async function saveStats(){let v=+stV.value||0,l=+stL.value||0,c=+stC.value||0,s
  try{let out=await ai('TikTok аналитиксің. Қазақша талда. Қаралым '+v+', Лайк '+l+', Пікір '+c+', Бөлісу '+s+'. 1. Видео жақсы ма? 2. Мықты жері? 3. Әлсіз жері? 4. Келесіге 3 кеңес.');
   report.textContent+='\n\n🤖 Медина:\n'+out;
  }catch(e){report.textContent+='\n\nКеңес: лайк аз болса эмоция қос, пікір аз болса соңында сұрақ қой.';}}
-msg(0,'Команда дайын! Тақырып жазыңыз 🚀');
+msg(0,'Команда дайын! Тақырып жазыңыз немесе Мен арқылы айтыңыз 🚀');
 </script></body></html>
